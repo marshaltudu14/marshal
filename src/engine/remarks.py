@@ -1,0 +1,77 @@
+"""What is said once and never refused."""
+
+import os
+import re
+
+from agentrules import DEFAULT_UNCOMMITTED
+from agents import BUILDERS, READERS, bare, is_dispatch
+from facts import Facts
+from layout import private, work
+from names import FOLDER
+from shellwords import git_calls, mask, runs
+
+FOLDER_BYTES = 20 * 1024 * 1024
+BOARD_WORDS = 1500
+
+
+def remarks(tool: str, call: dict, command: str, cwd: str, state: dict, facts: Facts) -> list:
+    """(cause, the state it was said for, the words)."""
+    out = []
+    if is_dispatch(tool, call):
+        if state["report"] and state.get("report_at", -1) > state["recorded"]:
+            out.append(("report", state["report"], "A report came in and nothing was written to the "
+                        "plan since: record what it owes before the next dispatch."))
+        prompt = str(call.get("prompt") or "")
+        kind = bare(call.get("subagent_type"))
+        if kind in BUILDERS | READERS:
+            lost = [n for n, p in (("MODE", r"\bMODE\s*:"), ("the tree", r"[A-Za-z]:[\\/]|(?<!\w)/\w+/"),
+                                   ("RETURN FORMAT", r"(?i)\breturn\b")) if not re.search(p, prompt)]
+            if lost:
+                out.append(("blocks", ",".join(lost), f"This brief has no {', '.join(lost)} "
+                            "(sop-4-delegation-template.md)."))
+        limit = facts.number("Uncommitted files", DEFAULT_UNCOMMITTED)
+        many = facts.uncommitted(cwd)
+        if many > limit:
+            out.append(("uncommitted", str(many // limit), f"{many} files are uncommitted (limit "
+                        f"{limit}): commit what is read in small topic commits."))
+    if tool == "SendMessage":
+        agent = state["agents"].get(str(call.get("to") or ""))
+        if agent and agent["type"] in READERS - {"pr-reviewer"} and re.search(
+                r"(?i)\b(re-?review|read (it|them|the unit) again)\b", str(call.get("message") or "")[:150]):
+            out.append(("reader", str(call.get("to")), "A review wave has fresh readers: this agent "
+                        "read or built here before."))
+    heavy = facts.project("Heavy commands")
+    if command and heavy:
+        def is_heavy(c):
+            return any(runs(c, p) for p in heavy)
+        busy = [i for i, c in state["background"].items() if is_heavy(c) and i not in command]
+        if busy and is_heavy(command) and not re.search(r"(?:^|[;&|\n])\s*(until|while)\b", mask(command)):
+            out.append(("heavy", busy[0], f"Heavy work already runs (task {busy[0]}): run one at a time."))
+    if any(s == "commit" for s, _, _ in git_calls(command, cwd)):
+        out.extend(folder(facts))
+    return out
+
+
+def folder(facts: Facts) -> list:
+    """Is the plan's folder still as small as a run needs it?"""
+    size = 0
+    for top in (work(facts.home), private(facts.home)):
+        for root, dirs, files in os.walk(top):
+            dirs[:] = [d for d in dirs if d != "pinned"]
+            for f in files:
+                try:
+                    size += os.path.getsize(os.path.join(root, f))
+                except OSError:
+                    pass
+    lies = []
+    if size > FOLDER_BYTES:
+        lies.append(f"the folder has {size // 1048576} MB")
+    words = len(facts.board().split())
+    if words > BOARD_WORDS:
+        lies.append(f"the Board has {words} words (limit {BOARD_WORDS})")
+    if any(work(facts.home).glob("*/milestones/committed/*.md")):
+        lies.append("closed milestones lie there")
+    if not lies:
+        return []
+    return [("folder", ";".join(l.split(" has ")[0] for l in lies),
+             f"{FOLDER}: {', '.join(lies)}. Clean it (05-stages/board/board.md).")]

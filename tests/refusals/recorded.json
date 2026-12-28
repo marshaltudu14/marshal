@@ -1,0 +1,206 @@
+{
+ "releases: push to the release branch": {
+  "decision": "deny",
+  "words": "This is a push to the release branch release, which needs the user's word. Ask, then record it: orch allow release \"<what the user said>\"."
+ },
+ "releases: push from PowerShell": {
+  "decision": "deny",
+  "words": "This is a push to the release branch release, which needs the user's word. Ask, then record it: orch allow release \"<what the user said>\"."
+ },
+ "releases: release command of the project": {
+  "decision": "deny",
+  "words": "This is a deployment (./tools/ship-it.sh), which needs the user's word. Ask, then record it: orch allow release \"<what the user said>\"."
+ },
+ "releases: migration of a deployed database": {
+  "decision": "deny",
+  "words": "This is a migration of the database on db.example.com, which needs the user's word. Ask, then record it: orch allow release \"<what the user said>\"."
+ },
+ "releases: a local database is free": {
+  "decision": "",
+  "words": ""
+ },
+ "releases: with the recorded word it passes": {
+  "decision": "",
+  "words": ""
+ },
+ "waves: pull request without a ledger": {
+  "decision": "deny",
+  "words": "Branch feat/pay changes code and has no review ledger. To begin: ORCH_ID=<id> orch rounds init <feature> --branch feat/pay, then run the review wave and record it. Read .claude/workflows/orchestrate/05-stages/review-rounds.md"
+ },
+ "waves: pull request without a wave": {
+  "decision": "deny",
+  "words": "Branch feat/pay needs a green review wave on the code that would ship. After a repair or a code change, read again what it touched, until a wave finds nothing. Read <repo>\\.claude\\orch\\<run>\\f\\REVIEWS.md and .claude/workflows/orchestrate/05-stages/review-rounds.md"
+ },
+ "waves: merge by number": {
+  "decision": "deny",
+  "words": "The review wave is checked by branch: name the branch, as in gh pr merge <branch>."
+ },
+ "waves: after a green wave": {
+  "decision": "",
+  "words": ""
+ },
+ "waves: a later code change": {
+  "decision": "deny",
+  "words": "Branch feat/pay needs a green review wave on the code that would ship. After a repair or a code change, read again what it touched, until a wave finds nothing. Read <repo>\\.claude\\orch\\<run>\\f\\REVIEWS.md and .claude/workflows/orchestrate/05-stages/review-rounds.md"
+ },
+ "waves: a changed file in no unit": {
+  "decision": "deny",
+  "words": "These changed files of feat/pay belong to no unit, so nobody reads them: orphan.py. Give each a unit in <repo>\\.claude\\orch\\<run>\\f\\REVIEWS.md. Read .claude/workflows/orchestrate/05-stages/review-rounds.md"
+ },
+ "waves: a ledger that cannot be read": {
+  "decision": "deny",
+  "words": "The review ledger of feat/pay cannot be read (| 1 | half a row). Mend <repo>\\.claude\\orch\\<run>\\f\\REVIEWS.md after the template in 05-stages/artifacts/reviews-ledger.md."
+ },
+ "owed_at_stop: stop with a review owed": {
+  "decision": "block",
+  "words": "1 task(s) open: f: green review wave owed (REVIEWS.md).\nGo on with them (RESUME.md if unsure), or ask the user with the asking tool."
+ },
+ "after_a_reset: agent after a reset": {
+  "decision": "deny",
+  "words": "The context was compacted and these were not read since: .claude/workflows/orchestrate/RESUME.md, .claude/orch/<run>/BOARD.md, .claude/orch/<run>/f/milestones/f-m01.md. Read them, then repeat the call."
+ },
+ "after_a_reset: write after a reset": {
+  "decision": "deny",
+  "words": "The context was compacted and these were not read since: .claude/workflows/orchestrate/RESUME.md, .claude/orch/<run>/BOARD.md, .claude/orch/<run>/f/milestones/f-m01.md. Read them, then repeat the call."
+ },
+ "after_a_reset: commit after a reset": {
+  "decision": "deny",
+  "words": "The context was compacted and these were not read since: .claude/workflows/orchestrate/RESUME.md, .claude/orch/<run>/BOARD.md, .claude/orch/<run>/f/milestones/f-m01.md. Read them, then repeat the call."
+ },
+ "after_a_reset: after the reads": {
+  "decision": "",
+  "words": ""
+ },
+ "step_file: costly act before the step file": {
+  "decision": "deny",
+  "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read .claude/workflows/orchestrate/05-stages/step-9-validate.md, then repeat the call."
+ },
+ "step_file: plain act before the step file": {
+  "decision": "",
+  "words": "SPADR: Read .claude/workflows/orchestrate/05-stages/step-9-validate.md: this act belongs to the step on the NOW line."
+ },
+ "step_file: after the step file is read": {
+  "decision": "",
+  "words": ""
+ },
+ "closing: batch check ticked without its record": {
+  "decision": "deny",
+  "words": "M01-CHECK is ticked without its record. Write the line 'BATCH <n>: PASS ...' in the milestone file or the Board first, then tick."
+ },
+ "closing: walk ticked without its record": {
+  "decision": "deny",
+  "words": "M01-G01 is ticked without its record. Write the line 'QA M01: PASS ...' in the milestone file or the Board first, then tick."
+ },
+ "closing: no pages file is remarked": {
+  "decision": "",
+  "words": "SPADR: f has no PAGES.md, so no page look is held for M01."
+ },
+ "closing: review gate ticked while a look is owed": {
+  "decision": "deny",
+  "words": "M01-G02 is ticked while a review wave or a page look is owed: feature. Record it, then tick."
+ },
+ "closing: plan row committed with a page unseen": {
+  "decision": "deny",
+  "words": "M01 cannot close: no look is recorded for /a. Look at them and fill their web and phone cells in f/PAGES.md."
+ },
+ "closing: milestone file removed with a page unseen": {
+  "decision": "deny",
+  "words": "M01 cannot close: no look is recorded for /a. Look at them and fill their web and phone cells in f/PAGES.md."
+ },
+ "helpers: helper stashes": {
+  "decision": "deny",
+  "words": "Agents never change repository state, and this is git stash. Leave the files as they are and report what is to be committed or undone."
+ },
+ "helpers: helper reads the repository": {
+  "decision": "",
+  "words": ""
+ },
+ "helpers: helper releases": {
+  "decision": "deny",
+  "words": "This is a push to the release branch release, which needs the user's word. Ask, then record it: orch allow release \"<what the user said>\"."
+ },
+ "scripts: one file changed by script": {
+  "decision": "deny",
+  "words": "This changes one.ts by script. Use Read, then Edit or Write. A script is for one same change across 10 files or more."
+ },
+ "scripts: by an inline program": {
+  "decision": "deny",
+  "words": "This changes one.ts by script. Use Read, then Edit or Write. A script is for one same change across 10 files or more."
+ },
+ "limits_on_agents: a second writer at a limit of one": {
+  "decision": "deny",
+  "words": "1 writing agents are running and the limit is 1. Wait for one to hand in or stop one, then send this one."
+ },
+ "limits_on_agents: at the limit of agents": {
+  "decision": "deny",
+  "words": "2 agents are running and the limit is 2. Wait for one to hand in or stop one, then send this one."
+ },
+ "builder_without_brief: builder without a brief": {
+  "decision": "deny",
+  "words": "This builder has no business brief and mends nothing. Put the brief between <brief> tags (or 'SERVES: BB-<nn>', or 'NO DECISION: why nobody notices') in the prompt, then repeat the call."
+ },
+ "builder_without_brief: brief without example and reason": {
+  "decision": "deny",
+  "words": "This brief has no example or no BECAUSE: BUSINESS BRIEF BB-01 - pay today. The user reads it as you give it here, so give it whole, without an empty line inside (sop-10-business-brief.md), then repeat the call."
+ },
+ "builder_without_brief: brief card": {
+  "decision": "",
+  "words": "DECISION BB-01  pay today\n  Example: a clinic pays\n  Why: they can"
+ },
+ "remarks: report not recorded": {
+  "decision": "",
+  "words": "SPADR: A report came in and nothing was written to the plan since: record what it owes before the next dispatch."
+ },
+ "remarks: brief with missing blocks": {
+  "decision": "",
+  "words": "SPADR: This brief has no MODE, the tree, RETURN FORMAT (sop-4-delegation-template.md)."
+ },
+ "remarks: uncommitted files piling up": {
+  "decision": "",
+  "words": "SPADR: 5 files are uncommitted (limit 3): commit what is read in small topic commits."
+ },
+ "remarks: heavy work beside heavy work": {
+  "decision": "",
+  "words": "SPADR: Heavy work already runs (task bgjob0001): run one at a time."
+ },
+ "remarks: a reader asked to read again": {
+  "decision": "",
+  "words": "SPADR: A review wave has fresh readers: this agent read or built here before."
+ },
+ "remarks: folder not cleaned": {
+  "decision": "",
+  "words": "SPADR: .claude/orch: closed milestones lie there. Clean it (05-stages/board/board.md)."
+ },
+ "overlap: a file another session declared": {
+  "decision": "",
+  "words": "SPADR: 'src/a.py' is declared by the live session <peer>: check 'orch contracts' and send it a CONFLICT before relying on a shape you did not agree."
+ },
+ "stops: stop with open work": {
+  "decision": "block",
+  "words": "4 task(s) open: f-M01: M01-T01 a; f-M01: M01-CHECK batch check; f-M01: M01-G01 QA walk (+1 more).\nGo on with them (RESUME.md if unsure), or ask the user with the asking tool."
+ },
+ "stops: stop of a helper": {
+  "decision": "",
+  "words": ""
+ },
+ "stops: stop at the ceiling": {
+  "decision": "",
+  "words": "spadr: 4 task(s) still open, but the continue-hook ceiling (6 stops with no task ticked) was reached, so it is standing down rather than looping. Something is stuck: read the active milestone file. The hook re-arms by itself as soon as a task is ticked."
+ },
+ "stops: stop of an unbound session": {
+  "decision": "",
+  "words": "spadr: THIS SESSION IS NOT BOUND, so the Stop hook just resolved it to '<run>' from the working directory -- and '<run>' is already bound to a DIFFERENT session id. That id's milestone is NOT necessarily yours, so the hook is standing down rather than deciding about someone else's work. A restart hands a session a NEW session_id, which is how a previously correct binding stops matching without anything reporting an error. Fix it in one command, then continue:\n    orch bind unbound-session <YOUR-ORCH-ID>\nDo NOT overwrite the directory key (.me-<cwd>) instead -- that would make your hook work by breaking the other session's, which is currently the one that is right."
+ },
+ "stops: stop while the run is held": {
+  "decision": "",
+  "words": ""
+ },
+ "broken_input: input that is not JSON": {
+  "decision": "",
+  "words": ""
+ },
+ "broken_input: a session without a run": {
+  "decision": "",
+  "words": ""
+ }
+}

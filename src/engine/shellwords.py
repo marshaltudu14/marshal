@@ -1,0 +1,67 @@
+"""Reading a shell command: what it runs, which git calls it makes, what it prints."""
+
+import os
+import re
+
+from layout import norm
+
+_SHELL_READ = re.compile(r"(?:^|[;&|\n(])\s*(?:cat|sed|head|tail|less|type|Get-Content|gc)\s+([^;&|\n>]*)", re.I)
+_CD = re.compile(r"(?:^|[;&|\n])\s*(?:cd|Set-Location)\s+(\"[^\"]+\"|'[^']+'|[^\s;&|]+)")
+
+
+def shell_reads(command: str) -> list[str]:
+    moved = _CD.findall(command)
+    base = norm(moved[-1]).rstrip("/") if moved else ""
+    out = []
+    for m in _SHELL_READ.finditer(command):
+        for token in re.findall(r"\"[^\"]+\"|'[^']+'|[^\s]+", m.group(1)):
+            token = norm(token)
+            if token.endswith(".md") and "*" not in token:
+                out.append(token if not base or re.match(r"^([a-z]:)?/", token) else f"{base}/{token}")
+    return out
+
+
+def mask(command: str) -> str:
+    return re.sub(r"<<-?\s*['\"]?(\w+)['\"]?.*?^\s*\1\s*$|@'.*?^'@|'[^']*'|\"(?:\\.|[^\"\\])*\"",
+                  lambda m: "_" * len(m.group(0)), command, flags=re.S | re.M)
+
+
+_GIT = re.compile(r"(?:^|[;&|({\n])\s*(?:\w+=\S*\s+)*git(?:\.exe)?((?:\s+-[Cc]\s+(?:\"[^\"]*\"|'[^']*'|\S+))*(?:\s+--?[\w-]+(?:=\S+)?)*)\s+([a-z][\w-]*)")
+
+
+def git_calls(command: str, cwd: str) -> list[tuple[str, list[str], str]]:
+    """(subcommand, arguments, directory) of each git call a command makes."""
+    masked, out = mask(command), []
+    for hit in _GIT.finditer(masked):
+        end = re.search(r"[;&|\n)}]", masked[hit.end():])
+        stop = hit.end() + end.start() if end else len(command)
+        args = [w.strip("\"'") for w in re.findall(r"\"[^\"]*\"|'[^']*'|\S+", command[hit.end():stop])]
+        args = [a for a in args if not re.match(r"^\d?>", a)]
+        where = cwd or os.getcwd()
+        moved = _CD.findall(command[:hit.start() + 1])
+        dash = re.findall(r"-C\s+(\"[^\"]*\"|'[^']*'|\S+)", command[hit.start():hit.end()])
+        for target in moved + dash:
+            where = os.path.join(where, re.sub(r"^/([A-Za-z])/", r"\1:/", target.strip("\"'"))
+                                 if os.name == "nt" else target.strip("\"'"))
+        out.append((hit.group(2), args, where))
+    return out
+
+
+def changes_repository(sub: str, args: list[str]) -> bool:
+    if sub in ("commit", "push", "reset", "merge", "rebase", "cherry-pick", "revert", "switch",
+               "checkout", "restore", "pull", "am"):
+        return not ("--help" in args or "--dry-run" in args)
+    if sub == "stash":
+        return not args or args[0] not in ("list", "show")
+    if sub == "worktree":
+        return bool(args) and args[0] in ("add", "remove", "move", "prune")
+    if sub == "clean":
+        return any(re.match(r"^-[a-z]*f", a) for a in args)
+    return False
+
+
+def runs(command: str, pattern: str):
+    """A match of `pattern` where a command is run, not where it is only named."""
+    return re.search(r"(?:^|[;&|\n(])\s*(?:\w+=\S*\s+)*(?:(?:\w*np[mx]|node|yarn|bunx|sh|bash)\s+"
+                     r"(?:(?:run|exec|--\S+(?:\s+\S+)?)\s+)*)?(?:\./)?[\w./-]*?(?:" + pattern + ")",
+                     mask(command))

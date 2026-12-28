@@ -1,0 +1,26 @@
+#!/bin/sh
+# Starts the engine with whichever Python 3.9 or newer is here: launch <command> [arguments]
+here=${0%[/\\]*}
+[ "$here" = "$0" ] && here=.
+check='import sys; sys.exit(0 if sys.version_info >= (3, 9) else 1)'
+
+for name in python3 python "py -3"; do
+    # "py -3" is two words on purpose
+    if $name -c "$check" >/dev/null 2>&1; then
+        exec $name -B "$here/boot.py" "$@"
+    fi
+done
+
+found="Python 3.9 or newer was not found, so no step is being enforced."
+help="Install Python and start a new session. On Windows the hooks need Git Bash. A run does not start until that is fixed."
+case "$1" in
+    session-start|after-reset)
+        printf '{"systemMessage":"%s %s","hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":"%s %s"}}\n' \
+            "$found" "$help" "$found" "$help" ;;
+    guard|stopcheck)
+        ;;
+    *)
+        printf '%s %s\n' "$found" "$help" >&2
+        exit 1 ;;
+esac
+exit 0
