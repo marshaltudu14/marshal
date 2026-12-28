@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+import os
 import re
 import subprocess
 import time
 from pathlib import Path
 
+import gitfiles
 from layout import names_feature, norm, open_milestones, portfolio, run_dir, run_features, work
 from package import core
 from project import values
@@ -112,7 +114,7 @@ class Facts:
             out = subprocess.run(["git", "rev-parse", "--abbrev-ref", "HEAD"], cwd=cwd or None,
                                  capture_output=True, text=True, timeout=0.5, check=False)
         except (OSError, subprocess.TimeoutExpired):
-            return ""
+            return gitfiles.branch(cwd or os.getcwd())
         return out.stdout.strip()
 
     def in_repository(self, directory: str) -> bool:
@@ -121,7 +123,7 @@ class Facts:
             out = subprocess.run(["git", "rev-parse", "--git-common-dir"], cwd=directory,
                                  capture_output=True, text=True, timeout=0.5, check=False)
         except (OSError, subprocess.TimeoutExpired):
-            return False
+            return gitfiles.common(directory) == self.coord.parent.resolve()
         if out.returncode != 0:
             return False
         common = Path(out.stdout.strip())

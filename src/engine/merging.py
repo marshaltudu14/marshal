@@ -31,7 +31,7 @@ def _approved(seen: dict | None) -> bool:
                for r in seen.get("latestReviews") or [])
 
 
-def merge_act(command: str, cwd: str) -> str:
+def merge_act(command: str, cwd: str, ask=None) -> str:
     """"a merge of a pull request" when the command merges one that no person approved, else ""."""
     masked = mask(command)
     for hit in re.finditer(r"[^;&|\n]+", masked):
@@ -51,6 +51,6 @@ def merge_act(command: str, cwd: str) -> str:
             target = moved[-1].strip("\"'")
             target = re.sub(r"^/([A-Za-z])/", r"\1:/", target) if os.name == "nt" else target
             where = os.path.join(cwd or os.getcwd(), target)
-        if not _approved(view(args, where)):
+        if not _approved((ask or view)(args, where)):
             return "a merge of a pull request"
     return ""

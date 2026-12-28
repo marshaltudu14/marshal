@@ -7,7 +7,7 @@ from merging import merge_act
 from publishing import deployment
 from shellwords import git_calls, mask
 
-def _pushed(args: list[str], where: str, facts: Facts) -> str:
+def pushed(args: list[str], where: str, facts: Facts) -> str:
     """What a push releases: a release branch, everything, or a tag."""
     if "--dry-run" in args:
         return ""
@@ -30,7 +30,7 @@ def _pushed(args: list[str], where: str, facts: Facts) -> str:
 def release_act(command: str, cwd: str, facts: Facts) -> str:
     """What in a command ships something, or touches a deployed database; "" when nothing."""
     for sub, args, where in git_calls(command, cwd):
-        what = _pushed(args, where, facts) if sub == "push" else ""
+        what = pushed(args, where, facts) if sub == "push" else ""
         if what:
             return what
     what = merge_act(command, cwd)

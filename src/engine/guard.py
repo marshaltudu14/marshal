@@ -9,43 +9,48 @@ from allowing import log
 from binding import bound_run
 from brief import brief_check
 from claims import overlap_remark
-from hooklimit import unchecked
+import hooklimit
 from judge import check
 from names import TITLE
 from prcheck import pr_check
 from repo import root
+from shipwords import ships
 
-def _gate_check(r: Path, payload: dict, oid: str) -> tuple[str, list[str]]:
-    """(refusal, remarks) of the workflow's gates."""
+def _gate_check(r: Path, payload: dict, oid: str) -> tuple[str, list[str], bool]:
+    """(refusal, remarks, whether the check broke) of the workflow's gates."""
     try:
         sid = str(payload["session_id"]).strip()
         facts = runfacts.of(r, oid, sid, str(payload.get("transcript_path") or ""))
         if not facts:
-            return "", []
+            return "", [], False
         _, why, notes = check(payload, facts)
-        return why, notes
+        return why, notes, False
     except Exception as error:
-        log(r, "", "error", "let through", repr(error))
-        return "", [unchecked("guard")["systemMessage"].removeprefix(f"{TITLE}: ")]
+        log(r, "", "error", "check broke", repr(error))
+        return "", [hooklimit.unchecked("guard")["systemMessage"].removeprefix(f"{TITLE}: ")], True
 
 
 def cmd_guard(args) -> None:
     """PreToolUse. Silent outside a run. It refuses only the kinds of allowing.KINDS; overlap and the other remarks never
-    block. A hook that can block can halt all work when it misbehaves, so every error lets the call through."""
+    block. A hook that can block can halt all work when it misbehaves, so an error lets the call through, unless the
+    call would ship something: that one is refused."""
+    hooklimit.hold("")
     try:
         payload = json.load(sys.stdin)
     except Exception:
         return
     try:
+        hooklimit.hold(ships(payload))  # first, and from files alone: the rest may never finish
         oid = bound_run(payload)
         if not oid:
+            hooklimit.hold("")
             return
         r = root()
-        refusal, notes = _gate_check(r, payload, oid)
+        refusal, notes, broke = _gate_check(r, payload, oid)
         reminder = show = None
         if not refusal:
             refusal, reminder, show = brief_check(payload)
-        refusal = refusal or pr_check(payload)
+        refusal = refusal or pr_check(payload) or (hooklimit.refusal() if broke else "")
         if refusal:
             print(json.dumps({
                 "hookSpecificOutput": {
@@ -72,5 +77,5 @@ def cmd_guard(args) -> None:
             }
         if out:
             print(json.dumps(out))
-    except Exception:
-        print(json.dumps(unchecked("guard")))
+    except (Exception, SystemExit):  # a git that is missing ends the call with SystemExit
+        print(json.dumps(hooklimit.answer("guard")))
