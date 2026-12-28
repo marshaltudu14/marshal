@@ -1,0 +1,51 @@
+{
+  "$schema": "../../../schema/tool.schema.json",
+  "id": "claude-code",
+  "title": "Claude Code",
+  "checkedOn": "2026-12-28",
+  "typed": "/spadr, or /spadr:spadr when another command has the short name. The agent can also load it by itself.",
+  "capabilities": {
+    "read": { "support": "full", "how": "The Read tool, or a shell command that prints the file.", "whenMissing": "" },
+    "edit": { "support": "full", "how": "The Write and Edit tools.", "whenMissing": "" },
+    "run": { "support": "full", "how": "The Bash tool, or PowerShell on Windows.", "whenMissing": "" },
+    "send-agent": { "support": "full", "how": "The Agent tool. A packaged agent is named spadr:<agent>.", "whenMissing": "" },
+    "message-agent": { "support": "full", "how": "SendMessage with the agent's id or name; it keeps its history.", "whenMissing": "An agent the user stopped cannot be messaged: send a new one with the report." },
+    "ask-user": { "support": "full", "how": "AskUserQuestion or a question in chat. Only the lead can ask.", "whenMissing": "Ask in chat and wait." },
+    "refuse-step": { "support": "full", "how": "A PreToolUse hook answers deny. A Stop hook can keep the session going.", "whenMissing": "If the hook program cannot start, the action goes ahead with a notice." },
+    "survive-reset": { "support": "full", "how": "A SessionStart hook with matcher compact points to the carry-on step.", "whenMissing": "" }
+  },
+  "enforcement": {
+    "level": "full",
+    "userSees": "The steps that matter are refused until they are done.",
+    "hooks": [
+      { "event": "PreToolUse", "matcher": "Edit|Write|NotebookEdit|Agent|Task|SendMessage|Bash|PowerShell", "engine": "guard" },
+      { "event": "Stop", "matcher": "", "engine": "stopcheck" },
+      { "event": "SessionStart", "matcher": "startup|resume", "engine": "session-start" },
+      { "event": "SessionStart", "matcher": "compact", "engine": "after-reset" }
+    ]
+  },
+  "outputs": [
+    ".claude-plugin/marketplace.json : marketplace list at the repository root, pointing to dist/claude-code",
+    "dist/claude-code/.claude-plugin/plugin.json : manifest with the released version",
+    "dist/claude-code/skills/spadr/SKILL.md : the one command and skill, from the core router",
+    "dist/claude-code/agents/<agent>.md : from src/agents",
+    "dist/claude-code/hooks/hooks.json : from enforcement.hooks, each starting the launcher with shell bash",
+    "dist/claude-code/{core,kinds,engine}/ : copied, names filled in"
+  ],
+  "install": "Add the marketplace and install once. A project may list both in its settings; each person still installs once.",
+  "update": "A new version string is a new version; it loads at the next start or after /reload-plugins. Automatic updates are off for marketplaces like ours until the user or a trusted project turns autoUpdate on. A branch or tag on the marketplace holds a version.",
+  "forbiddenInCore": ["Claude", "CLAUDE\\.md", "\\.claude\\b", "SendMessage", "TaskStop", "AskUserQuestion", "subagent_type", "PreToolUse"],
+  "sources": [
+    "https://code.claude.com/docs/en/skills",
+    "https://code.claude.com/docs/en/plugins-reference",
+    "https://code.claude.com/docs/en/plugins/loading",
+    "https://code.claude.com/docs/en/hooks",
+    "https://code.claude.com/docs/en/sub-agents",
+    "https://code.claude.com/docs/en/commands"
+  ],
+  "notVerified": [
+    "Nothing was tried with this package.",
+    "Whether a short command name can clash with a bundled skill.",
+    "Two projects on one computer are expected to run the same installed version."
+  ]
+}

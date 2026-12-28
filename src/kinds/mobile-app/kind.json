@@ -1,0 +1,38 @@
+{
+  "$schema": "../../../schema/kind.schema.json",
+  "id": "mobile-app",
+  "title": "Mobile app",
+  "summary": "People install it on a phone or tablet.",
+  "signs": [
+    { "file": "**/android/app/src/main/AndroidManifest.xml" },
+    { "file": "**/ios/*.xcodeproj/project.pbxproj" },
+    { "file": "**/pubspec.yaml", "contains": "flutter:" },
+    { "file": "**/package.json", "contains": "\"react-native\"" }
+  ],
+  "checked": [
+    "The changed screens were walked on a phone or an emulator, not only in tests.",
+    "The same abilities, rights and words exist everywhere the product offers them.",
+    "The app was tried with no connection, a slow one, and after being closed and opened again.",
+    "Large text, the back action, the keyboard and screen edges hide and block nothing.",
+    "Tests of the changed files pass, and the type check, lint and app build pass."
+  ],
+  "readers": [
+    { "agent": "frontend-reviewer", "angle": "Phone platform habits: navigation, permissions, background work, store rules.", "when": "A change touches screens or device features." },
+    { "agent": "security-auditor", "angle": "What stays on the phone, sign-in, links into the app, permissions.", "when": "A change touches any of them." }
+  ],
+  "proofs": [
+    { "evidence": "One row per changed screen: device or emulator, system version, what was seen.", "when": "Before a milestone closes." },
+    { "evidence": "The last released app still works with the new server, or the change says why not.", "when": "A change touches what the server sends or accepts." }
+  ],
+  "fallsAway": ["browser"],
+  "questions": [
+    { "ask": "Which phones must it work on: Android, iPhone or both?", "suggest": "Both." }
+  ],
+  "standards": [
+    "Screens follow the phone's own habits. They are not a copy of a website.",
+    "Every screen has an empty, loading, error, no-connection and no-permission state.",
+    "Nothing a person typed is lost when the connection drops.",
+    "A device permission is asked only when needed, and the app works when the answer is no.",
+    "Older app versions stay in use, so the server keeps working for them."
+  ]
+}

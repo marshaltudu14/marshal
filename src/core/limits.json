@@ -1,0 +1,22 @@
+{
+  "totals": { "startRead": 35000, "afterReset": 80000, "rulesPerReport": 5000 },
+  "files": {
+    "router": 9500,
+    "carryOnStep": 3500,
+    "stepFile": 10000,
+    "projectFacts": 8000,
+    "productDocument": 12000,
+    "board": 8000,
+    "briefsIndex": 6000,
+    "brief": 4000,
+    "requirement": 10000,
+    "plan": 6000,
+    "reviewsIndex": 4000,
+    "finding": 3000,
+    "milestone": 7000,
+    "agentReport": 8000
+  },
+  "openMilestones": 2,
+  "claimMaybeFreeDays": 5,
+  "stepFileWords": 1500
+}

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Project kind",
+  "type": "object",
+  "required": ["$schema", "id", "title", "summary", "signs", "checked", "readers", "proofs", "fallsAway", "questions", "standards"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+    "title": { "type": "string" },
+    "summary": { "type": "string" },
+    "signs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["file"],
+        "additionalProperties": false,
+        "properties": { "file": { "type": "string" }, "contains": { "type": "string" } }
+      }
+    },
+    "checked": { "type": "array", "items": { "type": "string" } },
+    "readers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["agent", "angle", "when"],
+        "additionalProperties": false,
+        "properties": { "agent": { "type": "string" }, "angle": { "type": "string" }, "when": { "type": "string" } }
+      }
+    },
+    "proofs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["evidence", "when"],
+        "additionalProperties": false,
+        "properties": { "evidence": { "type": "string" }, "when": { "type": "string" } }
+      }
+    },
+    "fallsAway": { "type": "array", "items": { "type": "string", "enum": ["browser", "phone"] } },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["ask", "suggest"],
+        "additionalProperties": false,
+        "properties": { "ask": { "type": "string" }, "suggest": { "type": "string" } }
+      }
+    },
+    "standards": { "type": "array", "items": { "type": "string" } }
+  }
+}

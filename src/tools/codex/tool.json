@@ -1,0 +1,54 @@
+{
+  "$schema": "../../../schema/tool.schema.json",
+  "id": "codex",
+  "title": "OpenAI Codex CLI",
+  "checkedOn": "2026-12-28",
+  "typed": "$spadr:spadr, or pick it under /skills. The agent can also load it by itself.",
+  "capabilities": {
+    "read": { "support": "full", "how": "Shell commands.", "whenMissing": "" },
+    "edit": { "support": "full", "how": "apply_patch.", "whenMissing": "" },
+    "run": { "support": "full", "how": "Shell commands.", "whenMissing": "" },
+    "send-agent": { "support": "partial", "how": "Ask to spawn a custom agent. Agents are TOML files in .codex/agents or the user's folder; a plugin does not carry them.", "whenMissing": "The installer writes the agent files. Without them, stop: a team is required." },
+    "message-agent": { "support": "partial", "how": "Ask in plain words to steer a running agent; no named call is documented.", "whenMissing": "Send a new agent with the report." },
+    "ask-user": { "support": "partial", "how": "A question in chat.", "whenMissing": "Ask one or two questions and end the turn." },
+    "refuse-step": { "support": "partial", "how": "A PreToolUse hook answers deny. A Stop hook can continue the turn. Hooks run only after the user trusts them, and again after they change.", "whenMissing": "The step is still done and recorded, and the lead says that nothing but itself holds it there." },
+    "survive-reset": { "support": "full", "how": "A SessionStart hook with source compact.", "whenMissing": "Without trusted hooks, the user types the command with no words." }
+  },
+  "enforcement": {
+    "level": "partial",
+    "userSees": "Here some steps are not enforced: they are done and recorded, and only the lead holds them there. Trust the hooks when asked.",
+    "hooks": [
+      { "event": "PreToolUse", "matcher": "Bash|apply_patch|Agent", "engine": "guard" },
+      { "event": "Stop", "matcher": "", "engine": "stopcheck" },
+      { "event": "SessionStart", "matcher": "startup|resume", "engine": "session-start" },
+      { "event": "SessionStart", "matcher": "compact", "engine": "after-reset" }
+    ]
+  },
+  "outputs": [
+    ".agents/plugins/marketplace.json : marketplace list at the repository root, pointing to dist/codex",
+    "dist/codex/plugin.json : manifest with the released version",
+    "dist/codex/skills/spadr/SKILL.md : the one skill, from the core router",
+    "dist/codex/agents/spadr-<agent>.toml : from src/agents; put in place by the installer",
+    "dist/codex/hooks/hooks.json : from enforcement.hooks, with a Windows command",
+    "dist/codex/{core,kinds,engine}/ : copied, names filled in"
+  ],
+  "install": "codex plugin marketplace add, then install the plugin; the installer adds the agents.",
+  "update": "codex plugin marketplace upgrade. Automatic updating is not documented; do not promise it. --ref holds a version.",
+  "forbiddenInCore": ["Codex", "\\.codex\\b", "apply_patch", "openai"],
+  "sources": [
+    "https://learn.chatgpt.com/docs/build-skills.md",
+    "https://learn.chatgpt.com/docs/hooks.md",
+    "https://learn.chatgpt.com/docs/agent-configuration/subagents.md",
+    "https://developers.openai.com/codex/plugins/build.md",
+    "https://learn.chatgpt.com/docs/developer-commands?surface=cli",
+    "https://github.com/openai/codex/blob/main/codex-rs/ext/skills/src/loader/namespace.rs"
+  ],
+  "notVerified": [
+    "Nothing was tried with this package.",
+    "One page says plugin hooks apply only to the desktop app; the hooks page says enabled plugins load them.",
+    "Whether the short form $spadr finds the packaged skill, which is named spadr:spadr in the source code.",
+    "Whether marketplaces upgrade on their own.",
+    "Whether this tool also reads the other tool's marketplace list at the root and offers the wrong build.",
+    "The session log format is not stable, so rules that read it are not offered here."
+  ]
+}
