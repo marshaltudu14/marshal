@@ -1,0 +1,3230 @@
+{
+ "fix": {
+  "step \u00a70 ground | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-0-ground.md, then repeat the call."
+  },
+  "step \u00a70 ground | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a70.5 coordinate | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-0.5-coordinate.md, then repeat the call."
+  },
+  "step \u00a70.5 coordinate | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a71 explore | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-1-explore.md, then repeat the call."
+  },
+  "step \u00a71 explore | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a71.5 business case | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-1.5-business-case.md, then repeat the call."
+  },
+  "step \u00a71.5 business case | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a72 question the user | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-2-clarify.md, then repeat the call."
+  },
+  "step \u00a72 question the user | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a72.5 what else | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-2.5-opportunity.md, then repeat the call."
+  },
+  "step \u00a72.5 what else | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a72.7 requirements and role flow | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-2.7-prd.md, then repeat the call."
+  },
+  "step \u00a72.7 requirements and role flow | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a73 plan | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-3-plan-and-delegation-map.md, then repeat the call."
+  },
+  "step \u00a73 plan | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a74 board and tasks | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-4-board-and-tasks.md, then repeat the call."
+  },
+  "step \u00a74 board and tasks | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a75 branch and tree | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-5-execution-surface.md, then repeat the call."
+  },
+  "step \u00a75 branch and tree | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a76 build a batch | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/batch-build-and-check.md, then repeat the call."
+  },
+  "step \u00a76 build a batch | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a76-8 build | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-6-8-build.md, then repeat the call."
+  },
+  "step \u00a76-8 build | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a76.5 seed data | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-6.5-seed.md, then repeat the call."
+  },
+  "step \u00a76.5 seed data | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a78.5 conformance | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-8.5-conformance.md, then repeat the call."
+  },
+  "step \u00a78.5 conformance | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a79 walk | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-9-validate.md, then repeat the call."
+  },
+  "step \u00a79 walk | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a79 review wave | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/review-rounds.md, then repeat the call."
+  },
+  "step \u00a79 review wave | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a79.5 database scale | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-9.5-db-scale.md, then repeat the call."
+  },
+  "step \u00a79.5 database scale | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a710 cleanup | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-10-cleanup.md, then repeat the call."
+  },
+  "step \u00a710 cleanup | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a711 targeted tests | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-11-targeted-tests.md, then repeat the call."
+  },
+  "step \u00a711 targeted tests | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a712 milestone exit | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/07-ship/final-acceptance-gate.md, then repeat the call."
+  },
+  "step \u00a712 milestone exit | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a714.5 commit and reground | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-14.5-reground.md, then repeat the call."
+  },
+  "step \u00a714.5 commit and reground | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a714.7 ship the feature | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-14.7-feature-ship.md, then repeat the call."
+  },
+  "step \u00a714.7 ship the feature | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a712.5 pull request and merge | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/07-ship/ship-via-pr.md, then repeat the call."
+  },
+  "step \u00a712.5 pull request and merge | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a715 close out | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/07-ship/closeout.md, then repeat the call."
+  },
+  "step \u00a715 close out | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a715 final report | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/07-ship/final-report.md, then repeat the call."
+  },
+  "step \u00a715 final report | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "agent business-planner | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent ux-flow-architect | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent architect-tech-lead | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent database-migration-architect | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent ui-architect | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent design-director | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent backend-implementer | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent frontend-builder | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent refactor-optimizer | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent dead-code-cleaner | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent test-engineer | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent backend-reviewer | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent frontend-reviewer | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent ux-reviewer | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent security-auditor | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent business-validator | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent pr-reviewer | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent qa-technical-validator | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "remark missing blocks | a brief with no mode, tree or return": {
+   "decision": "",
+   "words": "SPADR: This brief has no MODE, the tree, RETURN FORMAT (sop-4-delegation-template.md)."
+  },
+  "gate brief | builder sent, no brief and no decision": {
+   "decision": "",
+   "words": ""
+  },
+  "gate brief | a brief without example and reason": {
+   "decision": "deny",
+   "words": "This brief has no example or no BECAUSE: BUSINESS BRIEF BB-01 - The total on a receipt is one cent off.. The user reads it as you give it here, so give it whole, without an empty line inside (sop-10-business-brief.md), then repeat the call."
+  },
+  "gate brief | with the brief": {
+   "decision": "",
+   "words": "DECISION BB-01  The total on a receipt is one cent off.\n  Example: a clinic, a Monday\n  Why: the desk needs it"
+  },
+  "gate agents | a second writer at a limit of one": {
+   "decision": "deny",
+   "words": "1 writing agents are running and the limit is 1. Wait for one to hand in or stop one, then send this one."
+  },
+  "gate agents | at the limit of agents": {
+   "decision": "deny",
+   "words": "2 agents are running and the limit is 2. Wait for one to hand in or stop one, then send this one."
+  },
+  "remark report not recorded | a report came in, nothing written": {
+   "decision": "",
+   "words": "SPADR: A report came in and nothing was written to the plan since: record what it owes before the next dispatch."
+  },
+  "remark reader asked again | a finished reader asked to read again": {
+   "decision": "",
+   "words": "SPADR: A review wave has fresh readers: this agent read or built here before."
+  },
+  "gate helper-git | an agent commits": {
+   "decision": "deny",
+   "words": "Agents never change repository state, and this is git commit. Leave the files as they are and report what is to be committed or undone."
+  },
+  "gate helper-git | an agent switches branch": {
+   "decision": "deny",
+   "words": "Agents never change repository state, and this is git checkout. Leave the files as they are and report what is to be committed or undone."
+  },
+  "gate helper-git | an agent only reads": {
+   "decision": "",
+   "words": ""
+  },
+  "gate script-edit | one source file rewritten by script": {
+   "decision": "deny",
+   "words": "This changes receipt.py by script. Use Read, then Edit or Write. A script is for one same change across 10 files or more."
+  },
+  "gate script-edit | by an inline program": {
+   "decision": "deny",
+   "words": "This changes receipt.py by script. Use Read, then Edit or Write. A script is for one same change across 10 files or more."
+  },
+  "lead writes code (nothing holds it) | the lead edits source itself": {
+   "decision": "",
+   "words": ""
+  },
+  "hook after a reset | what is said at the reset": {
+   "decision": "",
+   "words": "The context was just compacted. Before you answer, dispatch, or edit anything, read core/RESUME.md and follow it exactly. The summary is an account of what happened, never the procedure. If no orchestration run is in progress, RESUME.md says so and you can carry on normally."
+  },
+  "gate unread | agent sent before reading": {
+   "decision": "deny",
+   "words": "The context was compacted and these were not read since: core/RESUME.md, .claude/orch/<run>/BOARD.md, .claude/orch/<run>/f/milestones/f-m01.md. Read them, then repeat the call."
+  },
+  "gate unread | source written before reading": {
+   "decision": "deny",
+   "words": "The context was compacted and these were not read since: core/RESUME.md, .claude/orch/<run>/BOARD.md, .claude/orch/<run>/f/milestones/f-m01.md. Read them, then repeat the call."
+  },
+  "gate unread | commit before reading": {
+   "decision": "deny",
+   "words": "The context was compacted and these were not read since: core/RESUME.md, .claude/orch/<run>/BOARD.md, .claude/orch/<run>/f/milestones/f-m01.md. Read them, then repeat the call."
+  },
+  "gate unread | only the carry-on file read": {
+   "decision": "deny",
+   "words": "The context was compacted and these were not read since: .claude/orch/<run>/BOARD.md, .claude/orch/<run>/f/milestones/f-m01.md. Read them, then repeat the call."
+  },
+  "gate unread | after carry-on file, board and milestone": {
+   "decision": "",
+   "words": ""
+  },
+  "gate release | push to the release branch": {
+   "decision": "deny",
+   "words": "This is a push to the release branch release, which needs the user's word. Ask, then record it: orch allow release \"<what the user said>\"."
+  },
+  "gate release | push from PowerShell": {
+   "decision": "deny",
+   "words": "This is a push to the release branch release, which needs the user's word. Ask, then record it: orch allow release \"<what the user said>\"."
+  },
+  "gate release | release command of the project": {
+   "decision": "deny",
+   "words": "This is a deployment (./tools/ship-it.sh), which needs the user's word. Ask, then record it: orch allow release \"<what the user said>\"."
+  },
+  "gate release | migration of a deployed database": {
+   "decision": "deny",
+   "words": "This is a migration of the database on db.example.com, which needs the user's word. Ask, then record it: orch allow release \"<what the user said>\"."
+  },
+  "gate release | migration of a local database": {
+   "decision": "",
+   "words": ""
+  },
+  "gate release | this request's own command": {
+   "decision": "",
+   "words": ""
+  },
+  "gate release | with the user's word recorded": {
+   "decision": "",
+   "words": ""
+  },
+  "gate release | the word is used up": {
+   "decision": "deny",
+   "words": "This is a push to the release branch release, which needs the user's word. Ask, then record it: orch allow release \"<what the user said>\"."
+  },
+  "gate close | batch check ticked without its record": {
+   "decision": "deny",
+   "words": "M01-CHECK is ticked without its record. Write the line 'BATCH <n>: PASS ...' in the milestone file or the Board first, then tick."
+  },
+  "gate close | walk ticked without its record": {
+   "decision": "deny",
+   "words": "M01-G01 is ticked without its record. Write the line 'QA M01: PASS ...' in the milestone file or the Board first, then tick."
+  },
+  "gate close | plan row committed, no pages file": {
+   "decision": "",
+   "words": "SPADR: f has no PAGES.md, so no page look is held for M01."
+  },
+  "gate close | review gate ticked while a look is owed": {
+   "decision": "deny",
+   "words": "M01-G02 is ticked while a review wave or a page look is owed: feature. Record it, then tick."
+  },
+  "gate close | plan row committed with a page unseen": {
+   "decision": "deny",
+   "words": "M01 cannot close: no look is recorded for /a. Look at them and fill their web and phone cells in f/PAGES.md."
+  },
+  "gate close | milestone file removed with a page unseen": {
+   "decision": "deny",
+   "words": "M01 cannot close: no look is recorded for /a. Look at them and fill their web and phone cells in f/PAGES.md."
+  },
+  "gate close | batch check ticked with its record": {
+   "decision": "",
+   "words": ""
+  },
+  "gate wave | pull request without a ledger": {
+   "decision": "deny",
+   "words": "Branch feat/x changes code and has no review ledger. To begin: ORCH_ID=<id> orch rounds init <feature> --branch feat/x, then run the review wave and record it. Read core/05-stages/review-rounds.md"
+  },
+  "gate wave | pull request without a wave": {
+   "decision": "deny",
+   "words": "Branch feat/x needs a green review wave on the code that would ship. After a repair or a code change, read again what it touched, until a wave finds nothing. Read <repo>/.claude/orch/<run>/f/REVIEWS.md and core/05-stages/review-rounds.md"
+  },
+  "reader rule of a wave | wave with no security reader": {
+   "decision": "",
+   "words": ""
+  },
+  "reader rule of a wave | wave with one business reader": {
+   "decision": "",
+   "words": ""
+  },
+  "reader rule of a wave | wave with no business reader": {
+   "decision": "",
+   "words": ""
+  },
+  "gate wave | after the refused waves": {
+   "decision": "",
+   "words": ""
+  },
+  "gate wave | after a wave with faults": {
+   "decision": "deny",
+   "words": "Branch feat/x needs a green review wave on the code that would ship. After a repair or a code change, read again what it touched, until a wave finds nothing. Read <repo>/.claude/orch/<run>/f/REVIEWS.md and core/05-stages/review-rounds.md"
+  },
+  "gate wave | after a green wave": {
+   "decision": "",
+   "words": ""
+  },
+  "gate wave | a later code change": {
+   "decision": "deny",
+   "words": "Branch feat/x needs a green review wave on the code that would ship. After a repair or a code change, read again what it touched, until a wave finds nothing. Read <repo>/.claude/orch/<run>/f/REVIEWS.md and core/05-stages/review-rounds.md"
+  },
+  "gate wave | merge by number": {
+   "decision": "deny",
+   "words": "The review wave is checked by branch: name the branch, as in gh pr merge <branch>."
+  },
+  "gate wave | a changed file in no unit": {
+   "decision": "deny",
+   "words": "These changed files of feat/x belong to no unit, so nobody reads them: orphan.py. Give each a unit in <repo>/.claude/orch/<run>/f/REVIEWS.md. Read core/05-stages/review-rounds.md"
+  },
+  "gate wave | a ledger that cannot be read": {
+   "decision": "deny",
+   "words": "The review ledger of feat/x cannot be read (| 1 | half a row). Mend <repo>/.claude/orch/<run>/f/REVIEWS.md after the template in 05-stages/artifacts/reviews-ledger.md."
+  },
+  "gate stop | stop with open tasks": {
+   "decision": "block",
+   "words": "4 task(s) open: f-M01: M01-T01 a; f-M01: M01-CHECK batch check; f-M01: M01-G01 QA walk (+1 more).\nGo on with them (RESUME.md if unsure), or ask the user with the asking tool."
+  },
+  "gate stop | stop of an agent": {
+   "decision": "",
+   "words": ""
+  },
+  "gate stop | stop at the ceiling": {
+   "decision": "",
+   "words": "spadr: 4 task(s) still open, but the continue-hook ceiling (6 stops with no task ticked) was reached, so it is standing down rather than looping. Something is stuck: read the active milestone file. The hook re-arms by itself as soon as a task is ticked."
+  },
+  "gate stop | stop while the user holds the run": {
+   "decision": "",
+   "words": ""
+  },
+  "gate stop | stop with a review owed": {
+   "decision": "block",
+   "words": "1 task(s) open: f: green review wave owed (REVIEWS.md).\nGo on with them (RESUME.md if unsure), or ask the user with the asking tool."
+  },
+  "remark files piling up | five uncommitted files at a limit of three": {
+   "decision": "",
+   "words": "SPADR: 5 files are uncommitted (limit 3): commit what is read in small topic commits."
+  },
+  "remark heavy beside heavy | a second heavy command": {
+   "decision": "",
+   "words": "SPADR: Heavy work already runs (task bgjob0001): run one at a time."
+  },
+  "remark folder not cleaned | commit with a closed milestone lying": {
+   "decision": "",
+   "words": "SPADR: .claude/orch: closed milestones lie there. Clean it (05-stages/board/board.md)."
+  },
+  "remark contended file | a file another session declared": {
+   "decision": "",
+   "words": "SPADR: 'src/receipt.py' is declared by the live session <peer>: check 'orch contracts' and send it a CONFLICT before relying on a shape you did not agree."
+  },
+  "default writing agents (3) | a fourth writer": {
+   "decision": "deny",
+   "words": "3 writing agents are running and the limit is 3. Wait for one to hand in or stop one, then send this one."
+  },
+  "default agents at once (6) | a seventh agent": {
+   "decision": "deny",
+   "words": "6 agents are running and the limit is 6. Wait for one to hand in or stop one, then send this one."
+  },
+  "default uncommitted files (60) | 61 files": {
+   "decision": "",
+   "words": ""
+  },
+  "default uncommitted files (60) | 61 files, next dispatch": {
+   "decision": "",
+   "words": "SPADR: A report came in and nothing was written to the plan since: record what it owes before the next dispatch.\n62 files are uncommitted (limit 60): commit what is read in small topic commits."
+  },
+  "default release branches (main, master) | push to main": {
+   "decision": "deny",
+   "words": "This is a push to the release branch main, which needs the user's word. Ask, then record it: orch allow release \"<what the user said>\"."
+  },
+  "default release branches (main, master) | push to a feature branch": {
+   "decision": "",
+   "words": ""
+  },
+  "default heavy commands (none) | a build": {
+   "decision": "",
+   "words": ""
+  },
+  "gate wave | green before the colleague's commit": {
+   "decision": "",
+   "words": ""
+  },
+  "gate wave | the colleague committed to the branch": {
+   "decision": "deny",
+   "words": "Branch feat/y needs a green review wave on the code that would ship. After a repair or a code change, read again what it touched, until a wave finds nothing. Read <repo>/.claude/orch/<run>/f/REVIEWS.md and core/05-stages/review-rounds.md"
+  },
+  "gate release | merge into the release branch": {
+   "decision": "deny",
+   "words": "This is a push to the release branch release, which needs the user's word. Ask, then record it: orch allow release \"<what the user said>\"."
+  }
+ },
+ "rights": {
+  "step \u00a70 ground | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-0-ground.md, then repeat the call."
+  },
+  "step \u00a70 ground | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a70.5 coordinate | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-0.5-coordinate.md, then repeat the call."
+  },
+  "step \u00a70.5 coordinate | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a71 explore | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-1-explore.md, then repeat the call."
+  },
+  "step \u00a71 explore | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a71.5 business case | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-1.5-business-case.md, then repeat the call."
+  },
+  "step \u00a71.5 business case | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a72 question the user | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-2-clarify.md, then repeat the call."
+  },
+  "step \u00a72 question the user | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a72.5 what else | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-2.5-opportunity.md, then repeat the call."
+  },
+  "step \u00a72.5 what else | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a72.7 requirements and role flow | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-2.7-prd.md, then repeat the call."
+  },
+  "step \u00a72.7 requirements and role flow | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a73 plan | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-3-plan-and-delegation-map.md, then repeat the call."
+  },
+  "step \u00a73 plan | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a74 board and tasks | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-4-board-and-tasks.md, then repeat the call."
+  },
+  "step \u00a74 board and tasks | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a75 branch and tree | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-5-execution-surface.md, then repeat the call."
+  },
+  "step \u00a75 branch and tree | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a76 build a batch | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/batch-build-and-check.md, then repeat the call."
+  },
+  "step \u00a76 build a batch | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a76-8 build | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-6-8-build.md, then repeat the call."
+  },
+  "step \u00a76-8 build | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a76.5 seed data | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-6.5-seed.md, then repeat the call."
+  },
+  "step \u00a76.5 seed data | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a78.5 conformance | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-8.5-conformance.md, then repeat the call."
+  },
+  "step \u00a78.5 conformance | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a79 walk | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-9-validate.md, then repeat the call."
+  },
+  "step \u00a79 walk | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a79 review wave | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/review-rounds.md, then repeat the call."
+  },
+  "step \u00a79 review wave | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a79.5 database scale | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-9.5-db-scale.md, then repeat the call."
+  },
+  "step \u00a79.5 database scale | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a710 cleanup | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-10-cleanup.md, then repeat the call."
+  },
+  "step \u00a710 cleanup | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a711 targeted tests | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-11-targeted-tests.md, then repeat the call."
+  },
+  "step \u00a711 targeted tests | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a712 milestone exit | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/07-ship/final-acceptance-gate.md, then repeat the call."
+  },
+  "step \u00a712 milestone exit | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a714.5 commit and reground | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-14.5-reground.md, then repeat the call."
+  },
+  "step \u00a714.5 commit and reground | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a714.7 ship the feature | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-14.7-feature-ship.md, then repeat the call."
+  },
+  "step \u00a714.7 ship the feature | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a712.5 pull request and merge | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/07-ship/ship-via-pr.md, then repeat the call."
+  },
+  "step \u00a712.5 pull request and merge | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a715 close out | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/07-ship/closeout.md, then repeat the call."
+  },
+  "step \u00a715 close out | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a715 final report | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/07-ship/final-report.md, then repeat the call."
+  },
+  "step \u00a715 final report | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "agent business-planner | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent ux-flow-architect | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent architect-tech-lead | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent database-migration-architect | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent ui-architect | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent design-director | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent backend-implementer | sent without a brief": {
+   "decision": "deny",
+   "words": "This builder has no business brief and mends nothing. Put the brief between <brief> tags (or 'SERVES: BB-<nn>', or 'NO DECISION: why nobody notices') in the prompt, then repeat the call."
+  },
+  "agent frontend-builder | sent without a brief": {
+   "decision": "deny",
+   "words": "This builder has no business brief and mends nothing. Put the brief between <brief> tags (or 'SERVES: BB-<nn>', or 'NO DECISION: why nobody notices') in the prompt, then repeat the call."
+  },
+  "agent refactor-optimizer | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent dead-code-cleaner | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent test-engineer | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent backend-reviewer | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent frontend-reviewer | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent ux-reviewer | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent security-auditor | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent business-validator | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent pr-reviewer | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent qa-technical-validator | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "remark missing blocks | a brief with no mode, tree or return": {
+   "decision": "",
+   "words": "SPADR: This brief has no MODE, the tree, RETURN FORMAT (sop-4-delegation-template.md)."
+  },
+  "gate brief | builder sent, no brief and no decision": {
+   "decision": "deny",
+   "words": "This builder has no business brief and mends nothing. Put the brief between <brief> tags (or 'SERVES: BB-<nn>', or 'NO DECISION: why nobody notices') in the prompt, then repeat the call."
+  },
+  "gate brief | a brief without example and reason": {
+   "decision": "deny",
+   "words": "This brief has no example or no BECAUSE: BUSINESS BRIEF BB-01 - Only a manager may approve a refund.. The user reads it as you give it here, so give it whole, without an empty line inside (sop-10-business-brief.md), then repeat the call."
+  },
+  "gate brief | with the brief": {
+   "decision": "",
+   "words": "DECISION BB-01  Only a manager may approve a refund.\n  Example: a clinic, a Monday\n  Why: the desk needs it"
+  },
+  "gate agents | a second writer at a limit of one": {
+   "decision": "deny",
+   "words": "1 writing agents are running and the limit is 1. Wait for one to hand in or stop one, then send this one."
+  },
+  "gate agents | at the limit of agents": {
+   "decision": "deny",
+   "words": "2 agents are running and the limit is 2. Wait for one to hand in or stop one, then send this one."
+  },
+  "remark report not recorded | a report came in, nothing written": {
+   "decision": "",
+   "words": "SPADR: A report came in and nothing was written to the plan since: record what it owes before the next dispatch."
+  },
+  "remark reader asked again | a finished reader asked to read again": {
+   "decision": "",
+   "words": "SPADR: A review wave has fresh readers: this agent read or built here before."
+  },
+  "gate helper-git | an agent commits": {
+   "decision": "deny",
+   "words": "Agents never change repository state, and this is git commit. Leave the files as they are and report what is to be committed or undone."
+  },
+  "gate helper-git | an agent switches branch": {
+   "decision": "deny",
+   "words": "Agents never change repository state, and this is git checkout. Leave the files as they are and report what is to be committed or undone."
+  },
+  "gate helper-git | an agent only reads": {
+   "decision": "",
+   "words": ""
+  },
+  "gate script-edit | one source file rewritten by script": {
+   "decision": "deny",
+   "words": "This changes refund.py by script. Use Read, then Edit or Write. A script is for one same change across 10 files or more."
+  },
+  "gate script-edit | by an inline program": {
+   "decision": "deny",
+   "words": "This changes refund.py by script. Use Read, then Edit or Write. A script is for one same change across 10 files or more."
+  },
+  "lead writes code (nothing holds it) | the lead edits source itself": {
+   "decision": "",
+   "words": ""
+  },
+  "hook after a reset | what is said at the reset": {
+   "decision": "",
+   "words": "The context was just compacted. Before you answer, dispatch, or edit anything, read core/RESUME.md and follow it exactly. The summary is an account of what happened, never the procedure. If no orchestration run is in progress, RESUME.md says so and you can carry on normally."
+  },
+  "gate unread | agent sent before reading": {
+   "decision": "deny",
+   "words": "The context was compacted and these were not read since: core/RESUME.md, .claude/orch/<run>/BOARD.md, .claude/orch/<run>/f/milestones/f-m01.md. Read them, then repeat the call."
+  },
+  "gate unread | source written before reading": {
+   "decision": "deny",
+   "words": "The context was compacted and these were not read since: core/RESUME.md, .claude/orch/<run>/BOARD.md, .claude/orch/<run>/f/milestones/f-m01.md. Read them, then repeat the call."
+  },
+  "gate unread | commit before reading": {
+   "decision": "deny",
+   "words": "The context was compacted and these were not read since: core/RESUME.md, .claude/orch/<run>/BOARD.md, .claude/orch/<run>/f/milestones/f-m01.md. Read them, then repeat the call."
+  },
+  "gate unread | only the carry-on file read": {
+   "decision": "deny",
+   "words": "The context was compacted and these were not read since: .claude/orch/<run>/BOARD.md, .claude/orch/<run>/f/milestones/f-m01.md. Read them, then repeat the call."
+  },
+  "gate unread | after carry-on file, board and milestone": {
+   "decision": "",
+   "words": ""
+  },
+  "gate release | push to the release branch": {
+   "decision": "deny",
+   "words": "This is a push to the release branch release, which needs the user's word. Ask, then record it: orch allow release \"<what the user said>\"."
+  },
+  "gate release | push from PowerShell": {
+   "decision": "deny",
+   "words": "This is a push to the release branch release, which needs the user's word. Ask, then record it: orch allow release \"<what the user said>\"."
+  },
+  "gate release | release command of the project": {
+   "decision": "deny",
+   "words": "This is a deployment (./tools/ship-it.sh), which needs the user's word. Ask, then record it: orch allow release \"<what the user said>\"."
+  },
+  "gate release | migration of a deployed database": {
+   "decision": "deny",
+   "words": "This is a migration of the database on db.example.com, which needs the user's word. Ask, then record it: orch allow release \"<what the user said>\"."
+  },
+  "gate release | migration of a local database": {
+   "decision": "",
+   "words": ""
+  },
+  "gate release | this request's own command": {
+   "decision": "deny",
+   "words": "This is a migration of the database on db.example.com, which needs the user's word. Ask, then record it: orch allow release \"<what the user said>\"."
+  },
+  "gate release | with the user's word recorded": {
+   "decision": "",
+   "words": ""
+  },
+  "gate release | the word is used up": {
+   "decision": "deny",
+   "words": "This is a push to the release branch release, which needs the user's word. Ask, then record it: orch allow release \"<what the user said>\"."
+  },
+  "gate close | batch check ticked without its record": {
+   "decision": "deny",
+   "words": "M01-CHECK is ticked without its record. Write the line 'BATCH <n>: PASS ...' in the milestone file or the Board first, then tick."
+  },
+  "gate close | walk ticked without its record": {
+   "decision": "deny",
+   "words": "M01-G01 is ticked without its record. Write the line 'QA M01: PASS ...' in the milestone file or the Board first, then tick."
+  },
+  "gate close | plan row committed, no pages file": {
+   "decision": "",
+   "words": "SPADR: f has no PAGES.md, so no page look is held for M01."
+  },
+  "gate close | review gate ticked while a look is owed": {
+   "decision": "deny",
+   "words": "M01-G02 is ticked while a review wave or a page look is owed: feature. Record it, then tick."
+  },
+  "gate close | plan row committed with a page unseen": {
+   "decision": "deny",
+   "words": "M01 cannot close: no look is recorded for /a. Look at them and fill their web and phone cells in f/PAGES.md."
+  },
+  "gate close | milestone file removed with a page unseen": {
+   "decision": "deny",
+   "words": "M01 cannot close: no look is recorded for /a. Look at them and fill their web and phone cells in f/PAGES.md."
+  },
+  "gate close | batch check ticked with its record": {
+   "decision": "",
+   "words": ""
+  },
+  "gate wave | pull request without a ledger": {
+   "decision": "deny",
+   "words": "Branch feat/x changes code and has no review ledger. To begin: ORCH_ID=<id> orch rounds init <feature> --branch feat/x, then run the review wave and record it. Read core/05-stages/review-rounds.md"
+  },
+  "gate wave | pull request without a wave": {
+   "decision": "deny",
+   "words": "Branch feat/x needs a green review wave on the code that would ship. After a repair or a code change, read again what it touched, until a wave finds nothing. Read <repo>/.claude/orch/<run>/f/REVIEWS.md and core/05-stages/review-rounds.md"
+  },
+  "reader rule of a wave | wave with no security reader": {
+   "decision": "refused",
+   "words": "orch: a green wave names security and two business readers (P1, P2, P3) with their organizations; angles not read again go in --carried, and a fresh business reader always reads"
+  },
+  "reader rule of a wave | wave with one business reader": {
+   "decision": "refused",
+   "words": "orch: a green wave names security and two business readers (P1, P2, P3) with their organizations; angles not read again go in --carried, and a fresh business reader always reads"
+  },
+  "reader rule of a wave | wave with no business reader": {
+   "decision": "refused",
+   "words": "orch: a green wave names security and two business readers (P1, P2, P3) with their organizations; angles not read again go in --carried, and a fresh business reader always reads"
+  },
+  "gate wave | after the refused waves": {
+   "decision": "deny",
+   "words": "Branch feat/x needs a green review wave on the code that would ship. After a repair or a code change, read again what it touched, until a wave finds nothing. Read <repo>/.claude/orch/<run>/f/REVIEWS.md and core/05-stages/review-rounds.md"
+  },
+  "gate wave | after a wave with faults": {
+   "decision": "deny",
+   "words": "Branch feat/x needs a green review wave on the code that would ship. After a repair or a code change, read again what it touched, until a wave finds nothing. Read <repo>/.claude/orch/<run>/f/REVIEWS.md and core/05-stages/review-rounds.md"
+  },
+  "gate wave | after a green wave": {
+   "decision": "",
+   "words": ""
+  },
+  "gate wave | a later code change": {
+   "decision": "deny",
+   "words": "Branch feat/x needs a green review wave on the code that would ship. After a repair or a code change, read again what it touched, until a wave finds nothing. Read <repo>/.claude/orch/<run>/f/REVIEWS.md and core/05-stages/review-rounds.md"
+  },
+  "gate wave | merge by number": {
+   "decision": "deny",
+   "words": "The review wave is checked by branch: name the branch, as in gh pr merge <branch>."
+  },
+  "gate wave | a changed file in no unit": {
+   "decision": "deny",
+   "words": "These changed files of feat/x belong to no unit, so nobody reads them: orphan.py. Give each a unit in <repo>/.claude/orch/<run>/f/REVIEWS.md. Read core/05-stages/review-rounds.md"
+  },
+  "gate wave | a ledger that cannot be read": {
+   "decision": "deny",
+   "words": "The review ledger of feat/x cannot be read (| 1 | half a row). Mend <repo>/.claude/orch/<run>/f/REVIEWS.md after the template in 05-stages/artifacts/reviews-ledger.md."
+  },
+  "gate stop | stop with open tasks": {
+   "decision": "block",
+   "words": "4 task(s) open: f-M01: M01-T01 a; f-M01: M01-CHECK batch check; f-M01: M01-G01 QA walk (+1 more).\nGo on with them (RESUME.md if unsure), or ask the user with the asking tool."
+  },
+  "gate stop | stop of an agent": {
+   "decision": "",
+   "words": ""
+  },
+  "gate stop | stop at the ceiling": {
+   "decision": "",
+   "words": "spadr: 4 task(s) still open, but the continue-hook ceiling (6 stops with no task ticked) was reached, so it is standing down rather than looping. Something is stuck: read the active milestone file. The hook re-arms by itself as soon as a task is ticked."
+  },
+  "gate stop | stop while the user holds the run": {
+   "decision": "",
+   "words": ""
+  },
+  "gate stop | stop with a review owed": {
+   "decision": "block",
+   "words": "1 task(s) open: f: green review wave owed (REVIEWS.md).\nGo on with them (RESUME.md if unsure), or ask the user with the asking tool."
+  },
+  "remark files piling up | five uncommitted files at a limit of three": {
+   "decision": "",
+   "words": "SPADR: 5 files are uncommitted (limit 3): commit what is read in small topic commits."
+  },
+  "remark heavy beside heavy | a second heavy command": {
+   "decision": "",
+   "words": "SPADR: Heavy work already runs (task bgjob0001): run one at a time."
+  },
+  "remark folder not cleaned | commit with a closed milestone lying": {
+   "decision": "",
+   "words": "SPADR: .claude/orch: closed milestones lie there. Clean it (05-stages/board/board.md)."
+  },
+  "remark contended file | a file another session declared": {
+   "decision": "",
+   "words": "SPADR: 'src/refund.py' is declared by the live session <peer>: check 'orch contracts' and send it a CONFLICT before relying on a shape you did not agree."
+  },
+  "default writing agents (3) | a fourth writer": {
+   "decision": "deny",
+   "words": "3 writing agents are running and the limit is 3. Wait for one to hand in or stop one, then send this one."
+  },
+  "default agents at once (6) | a seventh agent": {
+   "decision": "deny",
+   "words": "6 agents are running and the limit is 6. Wait for one to hand in or stop one, then send this one."
+  },
+  "default uncommitted files (60) | 61 files": {
+   "decision": "",
+   "words": ""
+  },
+  "default uncommitted files (60) | 61 files, next dispatch": {
+   "decision": "",
+   "words": "SPADR: A report came in and nothing was written to the plan since: record what it owes before the next dispatch.\n62 files are uncommitted (limit 60): commit what is read in small topic commits."
+  },
+  "default release branches (main, master) | push to main": {
+   "decision": "deny",
+   "words": "This is a push to the release branch main, which needs the user's word. Ask, then record it: orch allow release \"<what the user said>\"."
+  },
+  "default release branches (main, master) | push to a feature branch": {
+   "decision": "",
+   "words": ""
+  },
+  "default heavy commands (none) | a build": {
+   "decision": "",
+   "words": ""
+  },
+  "gate wave | green before the colleague's commit": {
+   "decision": "",
+   "words": ""
+  },
+  "gate wave | the colleague committed to the branch": {
+   "decision": "deny",
+   "words": "Branch feat/y needs a green review wave on the code that would ship. After a repair or a code change, read again what it touched, until a wave finds nothing. Read <repo>/.claude/orch/<run>/f/REVIEWS.md and core/05-stages/review-rounds.md"
+  },
+  "gate release | merge into the release branch": {
+   "decision": "deny",
+   "words": "This is a push to the release branch release, which needs the user's word. Ask, then record it: orch allow release \"<what the user said>\"."
+  }
+ },
+ "money": {
+  "step \u00a70 ground | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-0-ground.md, then repeat the call."
+  },
+  "step \u00a70 ground | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a70.5 coordinate | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-0.5-coordinate.md, then repeat the call."
+  },
+  "step \u00a70.5 coordinate | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a71 explore | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-1-explore.md, then repeat the call."
+  },
+  "step \u00a71 explore | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a71.5 business case | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-1.5-business-case.md, then repeat the call."
+  },
+  "step \u00a71.5 business case | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a72 question the user | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-2-clarify.md, then repeat the call."
+  },
+  "step \u00a72 question the user | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a72.5 what else | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-2.5-opportunity.md, then repeat the call."
+  },
+  "step \u00a72.5 what else | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a72.7 requirements and role flow | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-2.7-prd.md, then repeat the call."
+  },
+  "step \u00a72.7 requirements and role flow | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a73 plan | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-3-plan-and-delegation-map.md, then repeat the call."
+  },
+  "step \u00a73 plan | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a74 board and tasks | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-4-board-and-tasks.md, then repeat the call."
+  },
+  "step \u00a74 board and tasks | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a75 branch and tree | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-5-execution-surface.md, then repeat the call."
+  },
+  "step \u00a75 branch and tree | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a76 build a batch | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/batch-build-and-check.md, then repeat the call."
+  },
+  "step \u00a76 build a batch | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a76-8 build | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-6-8-build.md, then repeat the call."
+  },
+  "step \u00a76-8 build | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a76.5 seed data | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-6.5-seed.md, then repeat the call."
+  },
+  "step \u00a76.5 seed data | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a78.5 conformance | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-8.5-conformance.md, then repeat the call."
+  },
+  "step \u00a78.5 conformance | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a79 walk | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-9-validate.md, then repeat the call."
+  },
+  "step \u00a79 walk | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a79 review wave | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/review-rounds.md, then repeat the call."
+  },
+  "step \u00a79 review wave | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a79.5 database scale | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-9.5-db-scale.md, then repeat the call."
+  },
+  "step \u00a79.5 database scale | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a710 cleanup | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-10-cleanup.md, then repeat the call."
+  },
+  "step \u00a710 cleanup | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a711 targeted tests | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-11-targeted-tests.md, then repeat the call."
+  },
+  "step \u00a711 targeted tests | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a712 milestone exit | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/07-ship/final-acceptance-gate.md, then repeat the call."
+  },
+  "step \u00a712 milestone exit | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a714.5 commit and reground | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-14.5-reground.md, then repeat the call."
+  },
+  "step \u00a714.5 commit and reground | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a714.7 ship the feature | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-14.7-feature-ship.md, then repeat the call."
+  },
+  "step \u00a714.7 ship the feature | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a712.5 pull request and merge | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/07-ship/ship-via-pr.md, then repeat the call."
+  },
+  "step \u00a712.5 pull request and merge | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a715 close out | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/07-ship/closeout.md, then repeat the call."
+  },
+  "step \u00a715 close out | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a715 final report | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/07-ship/final-report.md, then repeat the call."
+  },
+  "step \u00a715 final report | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "agent business-planner | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent ux-flow-architect | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent architect-tech-lead | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent database-migration-architect | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent ui-architect | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent design-director | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent backend-implementer | sent without a brief": {
+   "decision": "deny",
+   "words": "This builder has no business brief and mends nothing. Put the brief between <brief> tags (or 'SERVES: BB-<nn>', or 'NO DECISION: why nobody notices') in the prompt, then repeat the call."
+  },
+  "agent frontend-builder | sent without a brief": {
+   "decision": "deny",
+   "words": "This builder has no business brief and mends nothing. Put the brief between <brief> tags (or 'SERVES: BB-<nn>', or 'NO DECISION: why nobody notices') in the prompt, then repeat the call."
+  },
+  "agent refactor-optimizer | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent dead-code-cleaner | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent test-engineer | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent backend-reviewer | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent frontend-reviewer | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent ux-reviewer | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent security-auditor | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent business-validator | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent pr-reviewer | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent qa-technical-validator | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "remark missing blocks | a brief with no mode, tree or return": {
+   "decision": "",
+   "words": "SPADR: This brief has no MODE, the tree, RETURN FORMAT (sop-4-delegation-template.md)."
+  },
+  "gate brief | builder sent, no brief and no decision": {
+   "decision": "deny",
+   "words": "This builder has no business brief and mends nothing. Put the brief between <brief> tags (or 'SERVES: BB-<nn>', or 'NO DECISION: why nobody notices') in the prompt, then repeat the call."
+  },
+  "gate brief | a brief without example and reason": {
+   "decision": "deny",
+   "words": "This brief has no example or no BECAUSE: BUSINESS BRIEF BB-01 - Charge a late fee on an overdue invoice.. The user reads it as you give it here, so give it whole, without an empty line inside (sop-10-business-brief.md), then repeat the call."
+  },
+  "gate brief | with the brief": {
+   "decision": "",
+   "words": "DECISION BB-01  Charge a late fee on an overdue invoice.\n  Example: a clinic, a Monday\n  Why: the desk needs it"
+  },
+  "gate agents | a second writer at a limit of one": {
+   "decision": "deny",
+   "words": "1 writing agents are running and the limit is 1. Wait for one to hand in or stop one, then send this one."
+  },
+  "gate agents | at the limit of agents": {
+   "decision": "deny",
+   "words": "2 agents are running and the limit is 2. Wait for one to hand in or stop one, then send this one."
+  },
+  "remark report not recorded | a report came in, nothing written": {
+   "decision": "",
+   "words": "SPADR: A report came in and nothing was written to the plan since: record what it owes before the next dispatch."
+  },
+  "remark reader asked again | a finished reader asked to read again": {
+   "decision": "",
+   "words": "SPADR: A review wave has fresh readers: this agent read or built here before."
+  },
+  "gate helper-git | an agent commits": {
+   "decision": "deny",
+   "words": "Agents never change repository state, and this is git commit. Leave the files as they are and report what is to be committed or undone."
+  },
+  "gate helper-git | an agent switches branch": {
+   "decision": "deny",
+   "words": "Agents never change repository state, and this is git checkout. Leave the files as they are and report what is to be committed or undone."
+  },
+  "gate helper-git | an agent only reads": {
+   "decision": "",
+   "words": ""
+  },
+  "gate script-edit | one source file rewritten by script": {
+   "decision": "deny",
+   "words": "This changes fee.py by script. Use Read, then Edit or Write. A script is for one same change across 10 files or more."
+  },
+  "gate script-edit | by an inline program": {
+   "decision": "deny",
+   "words": "This changes fee.py by script. Use Read, then Edit or Write. A script is for one same change across 10 files or more."
+  },
+  "lead writes code (nothing holds it) | the lead edits source itself": {
+   "decision": "",
+   "words": ""
+  },
+  "hook after a reset | what is said at the reset": {
+   "decision": "",
+   "words": "The context was just compacted. Before you answer, dispatch, or edit anything, read core/RESUME.md and follow it exactly. The summary is an account of what happened, never the procedure. If no orchestration run is in progress, RESUME.md says so and you can carry on normally."
+  },
+  "gate unread | agent sent before reading": {
+   "decision": "deny",
+   "words": "The context was compacted and these were not read since: core/RESUME.md, .claude/orch/<run>/BOARD.md, .claude/orch/<run>/f/milestones/f-m01.md. Read them, then repeat the call."
+  },
+  "gate unread | source written before reading": {
+   "decision": "deny",
+   "words": "The context was compacted and these were not read since: core/RESUME.md, .claude/orch/<run>/BOARD.md, .claude/orch/<run>/f/milestones/f-m01.md. Read them, then repeat the call."
+  },
+  "gate unread | commit before reading": {
+   "decision": "deny",
+   "words": "The context was compacted and these were not read since: core/RESUME.md, .claude/orch/<run>/BOARD.md, .claude/orch/<run>/f/milestones/f-m01.md. Read them, then repeat the call."
+  },
+  "gate unread | only the carry-on file read": {
+   "decision": "deny",
+   "words": "The context was compacted and these were not read since: .claude/orch/<run>/BOARD.md, .claude/orch/<run>/f/milestones/f-m01.md. Read them, then repeat the call."
+  },
+  "gate unread | after carry-on file, board and milestone": {
+   "decision": "",
+   "words": ""
+  },
+  "gate release | push to the release branch": {
+   "decision": "deny",
+   "words": "This is a push to the release branch release, which needs the user's word. Ask, then record it: orch allow release \"<what the user said>\"."
+  },
+  "gate release | push from PowerShell": {
+   "decision": "deny",
+   "words": "This is a push to the release branch release, which needs the user's word. Ask, then record it: orch allow release \"<what the user said>\"."
+  },
+  "gate release | release command of the project": {
+   "decision": "deny",
+   "words": "This is a deployment (./tools/ship-it.sh), which needs the user's word. Ask, then record it: orch allow release \"<what the user said>\"."
+  },
+  "gate release | migration of a deployed database": {
+   "decision": "deny",
+   "words": "This is a migration of the database on db.example.com, which needs the user's word. Ask, then record it: orch allow release \"<what the user said>\"."
+  },
+  "gate release | migration of a local database": {
+   "decision": "",
+   "words": ""
+  },
+  "gate release | this request's own command": {
+   "decision": "deny",
+   "words": "This is a deployment (./tools/ship-it.sh), which needs the user's word. Ask, then record it: orch allow release \"<what the user said>\"."
+  },
+  "gate release | with the user's word recorded": {
+   "decision": "",
+   "words": ""
+  },
+  "gate release | the word is used up": {
+   "decision": "deny",
+   "words": "This is a push to the release branch release, which needs the user's word. Ask, then record it: orch allow release \"<what the user said>\"."
+  },
+  "gate close | batch check ticked without its record": {
+   "decision": "deny",
+   "words": "M01-CHECK is ticked without its record. Write the line 'BATCH <n>: PASS ...' in the milestone file or the Board first, then tick."
+  },
+  "gate close | walk ticked without its record": {
+   "decision": "deny",
+   "words": "M01-G01 is ticked without its record. Write the line 'QA M01: PASS ...' in the milestone file or the Board first, then tick."
+  },
+  "gate close | plan row committed, no pages file": {
+   "decision": "",
+   "words": "SPADR: f has no PAGES.md, so no page look is held for M01."
+  },
+  "gate close | review gate ticked while a look is owed": {
+   "decision": "deny",
+   "words": "M01-G02 is ticked while a review wave or a page look is owed: feature. Record it, then tick."
+  },
+  "gate close | plan row committed with a page unseen": {
+   "decision": "deny",
+   "words": "M01 cannot close: no look is recorded for /a. Look at them and fill their web and phone cells in f/PAGES.md."
+  },
+  "gate close | milestone file removed with a page unseen": {
+   "decision": "deny",
+   "words": "M01 cannot close: no look is recorded for /a. Look at them and fill their web and phone cells in f/PAGES.md."
+  },
+  "gate close | batch check ticked with its record": {
+   "decision": "",
+   "words": ""
+  },
+  "gate wave | pull request without a ledger": {
+   "decision": "deny",
+   "words": "Branch feat/x changes code and has no review ledger. To begin: ORCH_ID=<id> orch rounds init <feature> --branch feat/x, then run the review wave and record it. Read core/05-stages/review-rounds.md"
+  },
+  "gate wave | pull request without a wave": {
+   "decision": "deny",
+   "words": "Branch feat/x needs a green review wave on the code that would ship. After a repair or a code change, read again what it touched, until a wave finds nothing. Read <repo>/.claude/orch/<run>/f/REVIEWS.md and core/05-stages/review-rounds.md"
+  },
+  "reader rule of a wave | wave with no security reader": {
+   "decision": "refused",
+   "words": "orch: a green wave names security and two business readers (P1, P2, P3) with their organizations; angles not read again go in --carried, and a fresh business reader always reads"
+  },
+  "reader rule of a wave | wave with one business reader": {
+   "decision": "refused",
+   "words": "orch: a green wave names security and two business readers (P1, P2, P3) with their organizations; angles not read again go in --carried, and a fresh business reader always reads"
+  },
+  "reader rule of a wave | wave with no business reader": {
+   "decision": "refused",
+   "words": "orch: a green wave names security and two business readers (P1, P2, P3) with their organizations; angles not read again go in --carried, and a fresh business reader always reads"
+  },
+  "gate wave | after the refused waves": {
+   "decision": "deny",
+   "words": "Branch feat/x needs a green review wave on the code that would ship. After a repair or a code change, read again what it touched, until a wave finds nothing. Read <repo>/.claude/orch/<run>/f/REVIEWS.md and core/05-stages/review-rounds.md"
+  },
+  "gate wave | after a wave with faults": {
+   "decision": "deny",
+   "words": "Branch feat/x needs a green review wave on the code that would ship. After a repair or a code change, read again what it touched, until a wave finds nothing. Read <repo>/.claude/orch/<run>/f/REVIEWS.md and core/05-stages/review-rounds.md"
+  },
+  "gate wave | after a green wave": {
+   "decision": "",
+   "words": ""
+  },
+  "gate wave | a later code change": {
+   "decision": "deny",
+   "words": "Branch feat/x needs a green review wave on the code that would ship. After a repair or a code change, read again what it touched, until a wave finds nothing. Read <repo>/.claude/orch/<run>/f/REVIEWS.md and core/05-stages/review-rounds.md"
+  },
+  "gate wave | merge by number": {
+   "decision": "deny",
+   "words": "The review wave is checked by branch: name the branch, as in gh pr merge <branch>."
+  },
+  "gate wave | a changed file in no unit": {
+   "decision": "deny",
+   "words": "These changed files of feat/x belong to no unit, so nobody reads them: orphan.py. Give each a unit in <repo>/.claude/orch/<run>/f/REVIEWS.md. Read core/05-stages/review-rounds.md"
+  },
+  "gate wave | a ledger that cannot be read": {
+   "decision": "deny",
+   "words": "The review ledger of feat/x cannot be read (| 1 | half a row). Mend <repo>/.claude/orch/<run>/f/REVIEWS.md after the template in 05-stages/artifacts/reviews-ledger.md."
+  },
+  "gate stop | stop with open tasks": {
+   "decision": "block",
+   "words": "4 task(s) open: f-M01: M01-T01 a; f-M01: M01-CHECK batch check; f-M01: M01-G01 QA walk (+1 more).\nGo on with them (RESUME.md if unsure), or ask the user with the asking tool."
+  },
+  "gate stop | stop of an agent": {
+   "decision": "",
+   "words": ""
+  },
+  "gate stop | stop at the ceiling": {
+   "decision": "",
+   "words": "spadr: 4 task(s) still open, but the continue-hook ceiling (6 stops with no task ticked) was reached, so it is standing down rather than looping. Something is stuck: read the active milestone file. The hook re-arms by itself as soon as a task is ticked."
+  },
+  "gate stop | stop while the user holds the run": {
+   "decision": "",
+   "words": ""
+  },
+  "gate stop | stop with a review owed": {
+   "decision": "block",
+   "words": "1 task(s) open: f: green review wave owed (REVIEWS.md).\nGo on with them (RESUME.md if unsure), or ask the user with the asking tool."
+  },
+  "remark files piling up | five uncommitted files at a limit of three": {
+   "decision": "",
+   "words": "SPADR: 5 files are uncommitted (limit 3): commit what is read in small topic commits."
+  },
+  "remark heavy beside heavy | a second heavy command": {
+   "decision": "",
+   "words": "SPADR: Heavy work already runs (task bgjob0001): run one at a time."
+  },
+  "remark folder not cleaned | commit with a closed milestone lying": {
+   "decision": "",
+   "words": "SPADR: .claude/orch: closed milestones lie there. Clean it (05-stages/board/board.md)."
+  },
+  "remark contended file | a file another session declared": {
+   "decision": "",
+   "words": "SPADR: 'src/fee.py' is declared by the live session <peer>: check 'orch contracts' and send it a CONFLICT before relying on a shape you did not agree."
+  },
+  "default writing agents (3) | a fourth writer": {
+   "decision": "deny",
+   "words": "3 writing agents are running and the limit is 3. Wait for one to hand in or stop one, then send this one."
+  },
+  "default agents at once (6) | a seventh agent": {
+   "decision": "deny",
+   "words": "6 agents are running and the limit is 6. Wait for one to hand in or stop one, then send this one."
+  },
+  "default uncommitted files (60) | 61 files": {
+   "decision": "",
+   "words": ""
+  },
+  "default uncommitted files (60) | 61 files, next dispatch": {
+   "decision": "",
+   "words": "SPADR: A report came in and nothing was written to the plan since: record what it owes before the next dispatch.\n62 files are uncommitted (limit 60): commit what is read in small topic commits."
+  },
+  "default release branches (main, master) | push to main": {
+   "decision": "deny",
+   "words": "This is a push to the release branch main, which needs the user's word. Ask, then record it: orch allow release \"<what the user said>\"."
+  },
+  "default release branches (main, master) | push to a feature branch": {
+   "decision": "",
+   "words": ""
+  },
+  "default heavy commands (none) | a build": {
+   "decision": "",
+   "words": ""
+  },
+  "gate wave | green before the colleague's commit": {
+   "decision": "",
+   "words": ""
+  },
+  "gate wave | the colleague committed to the branch": {
+   "decision": "deny",
+   "words": "Branch feat/y needs a green review wave on the code that would ship. After a repair or a code change, read again what it touched, until a wave finds nothing. Read <repo>/.claude/orch/<run>/f/REVIEWS.md and core/05-stages/review-rounds.md"
+  },
+  "gate release | merge into the release branch": {
+   "decision": "deny",
+   "words": "This is a push to the release branch release, which needs the user's word. Ask, then record it: orch allow release \"<what the user said>\"."
+  }
+ },
+ "fix +second": {
+  "step \u00a70 ground | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-0-ground.md, then repeat the call."
+  },
+  "step \u00a70 ground | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a70.5 coordinate | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-0.5-coordinate.md, then repeat the call."
+  },
+  "step \u00a70.5 coordinate | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a71 explore | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-1-explore.md, then repeat the call."
+  },
+  "step \u00a71 explore | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a71.5 business case | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-1.5-business-case.md, then repeat the call."
+  },
+  "step \u00a71.5 business case | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a72 question the user | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-2-clarify.md, then repeat the call."
+  },
+  "step \u00a72 question the user | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a72.5 what else | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-2.5-opportunity.md, then repeat the call."
+  },
+  "step \u00a72.5 what else | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a72.7 requirements and role flow | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-2.7-prd.md, then repeat the call."
+  },
+  "step \u00a72.7 requirements and role flow | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a73 plan | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-3-plan-and-delegation-map.md, then repeat the call."
+  },
+  "step \u00a73 plan | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a74 board and tasks | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-4-board-and-tasks.md, then repeat the call."
+  },
+  "step \u00a74 board and tasks | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a75 branch and tree | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-5-execution-surface.md, then repeat the call."
+  },
+  "step \u00a75 branch and tree | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a76 build a batch | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/batch-build-and-check.md, then repeat the call."
+  },
+  "step \u00a76 build a batch | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a76-8 build | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-6-8-build.md, then repeat the call."
+  },
+  "step \u00a76-8 build | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a76.5 seed data | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-6.5-seed.md, then repeat the call."
+  },
+  "step \u00a76.5 seed data | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a78.5 conformance | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-8.5-conformance.md, then repeat the call."
+  },
+  "step \u00a78.5 conformance | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a79 walk | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-9-validate.md, then repeat the call."
+  },
+  "step \u00a79 walk | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a79 review wave | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/review-rounds.md, then repeat the call."
+  },
+  "step \u00a79 review wave | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a79.5 database scale | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-9.5-db-scale.md, then repeat the call."
+  },
+  "step \u00a79.5 database scale | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a710 cleanup | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-10-cleanup.md, then repeat the call."
+  },
+  "step \u00a710 cleanup | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a711 targeted tests | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-11-targeted-tests.md, then repeat the call."
+  },
+  "step \u00a711 targeted tests | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a712 milestone exit | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/07-ship/final-acceptance-gate.md, then repeat the call."
+  },
+  "step \u00a712 milestone exit | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a714.5 commit and reground | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-14.5-reground.md, then repeat the call."
+  },
+  "step \u00a714.5 commit and reground | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a714.7 ship the feature | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-14.7-feature-ship.md, then repeat the call."
+  },
+  "step \u00a714.7 ship the feature | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a712.5 pull request and merge | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/07-ship/ship-via-pr.md, then repeat the call."
+  },
+  "step \u00a712.5 pull request and merge | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a715 close out | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/07-ship/closeout.md, then repeat the call."
+  },
+  "step \u00a715 close out | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a715 final report | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/07-ship/final-report.md, then repeat the call."
+  },
+  "step \u00a715 final report | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "agent business-planner | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent ux-flow-architect | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent architect-tech-lead | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent database-migration-architect | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent ui-architect | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent design-director | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent backend-implementer | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent frontend-builder | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent refactor-optimizer | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent dead-code-cleaner | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent test-engineer | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent backend-reviewer | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent frontend-reviewer | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent ux-reviewer | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent security-auditor | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent business-validator | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent pr-reviewer | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent qa-technical-validator | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "remark missing blocks | a brief with no mode, tree or return": {
+   "decision": "",
+   "words": "SPADR: This brief has no MODE, the tree, RETURN FORMAT (sop-4-delegation-template.md)."
+  },
+  "gate brief | builder sent, no brief and no decision": {
+   "decision": "",
+   "words": ""
+  },
+  "gate brief | a brief without example and reason": {
+   "decision": "deny",
+   "words": "This brief has no example or no BECAUSE: BUSINESS BRIEF BB-01 - The total on a receipt is one cent off.. The user reads it as you give it here, so give it whole, without an empty line inside (sop-10-business-brief.md), then repeat the call."
+  },
+  "gate brief | with the brief": {
+   "decision": "",
+   "words": "DECISION BB-01  The total on a receipt is one cent off.\n  Example: a clinic, a Monday\n  Why: the desk needs it"
+  },
+  "gate agents | a second writer at a limit of one": {
+   "decision": "deny",
+   "words": "1 writing agents are running and the limit is 1. Wait for one to hand in or stop one, then send this one."
+  },
+  "gate agents | at the limit of agents": {
+   "decision": "deny",
+   "words": "2 agents are running and the limit is 2. Wait for one to hand in or stop one, then send this one."
+  },
+  "remark report not recorded | a report came in, nothing written": {
+   "decision": "",
+   "words": "SPADR: A report came in and nothing was written to the plan since: record what it owes before the next dispatch."
+  },
+  "remark reader asked again | a finished reader asked to read again": {
+   "decision": "",
+   "words": "SPADR: A review wave has fresh readers: this agent read or built here before."
+  },
+  "gate helper-git | an agent commits": {
+   "decision": "deny",
+   "words": "Agents never change repository state, and this is git commit. Leave the files as they are and report what is to be committed or undone."
+  },
+  "gate helper-git | an agent switches branch": {
+   "decision": "deny",
+   "words": "Agents never change repository state, and this is git checkout. Leave the files as they are and report what is to be committed or undone."
+  },
+  "gate helper-git | an agent only reads": {
+   "decision": "",
+   "words": ""
+  },
+  "gate script-edit | one source file rewritten by script": {
+   "decision": "deny",
+   "words": "This changes receipt.py by script. Use Read, then Edit or Write. A script is for one same change across 10 files or more."
+  },
+  "gate script-edit | by an inline program": {
+   "decision": "deny",
+   "words": "This changes receipt.py by script. Use Read, then Edit or Write. A script is for one same change across 10 files or more."
+  },
+  "lead writes code (nothing holds it) | the lead edits source itself": {
+   "decision": "",
+   "words": ""
+  },
+  "hook after a reset | what is said at the reset": {
+   "decision": "",
+   "words": "The context was just compacted. Before you answer, dispatch, or edit anything, read core/RESUME.md and follow it exactly. The summary is an account of what happened, never the procedure. If no orchestration run is in progress, RESUME.md says so and you can carry on normally."
+  },
+  "gate unread | agent sent before reading": {
+   "decision": "deny",
+   "words": "The context was compacted and these were not read since: core/RESUME.md, .claude/orch/<run>/BOARD.md, .claude/orch/<run>/f/milestones/f-m01.md. Read them, then repeat the call."
+  },
+  "gate unread | source written before reading": {
+   "decision": "deny",
+   "words": "The context was compacted and these were not read since: core/RESUME.md, .claude/orch/<run>/BOARD.md, .claude/orch/<run>/f/milestones/f-m01.md. Read them, then repeat the call."
+  },
+  "gate unread | commit before reading": {
+   "decision": "deny",
+   "words": "The context was compacted and these were not read since: core/RESUME.md, .claude/orch/<run>/BOARD.md, .claude/orch/<run>/f/milestones/f-m01.md. Read them, then repeat the call."
+  },
+  "gate unread | only the carry-on file read": {
+   "decision": "deny",
+   "words": "The context was compacted and these were not read since: .claude/orch/<run>/BOARD.md, .claude/orch/<run>/f/milestones/f-m01.md. Read them, then repeat the call."
+  },
+  "gate unread | after carry-on file, board and milestone": {
+   "decision": "",
+   "words": ""
+  },
+  "gate release | push to the release branch": {
+   "decision": "deny",
+   "words": "This is a push to the release branch release, which needs the user's word. Ask, then record it: orch allow release \"<what the user said>\"."
+  },
+  "gate release | push from PowerShell": {
+   "decision": "deny",
+   "words": "This is a push to the release branch release, which needs the user's word. Ask, then record it: orch allow release \"<what the user said>\"."
+  },
+  "gate release | release command of the project": {
+   "decision": "deny",
+   "words": "This is a deployment (./tools/ship-it.sh), which needs the user's word. Ask, then record it: orch allow release \"<what the user said>\"."
+  },
+  "gate release | migration of a deployed database": {
+   "decision": "deny",
+   "words": "This is a migration of the database on db.example.com, which needs the user's word. Ask, then record it: orch allow release \"<what the user said>\"."
+  },
+  "gate release | migration of a local database": {
+   "decision": "",
+   "words": ""
+  },
+  "gate release | this request's own command": {
+   "decision": "",
+   "words": ""
+  },
+  "gate release | with the user's word recorded": {
+   "decision": "",
+   "words": ""
+  },
+  "gate release | the word is used up": {
+   "decision": "deny",
+   "words": "This is a push to the release branch release, which needs the user's word. Ask, then record it: orch allow release \"<what the user said>\"."
+  },
+  "gate close | batch check ticked without its record": {
+   "decision": "deny",
+   "words": "M01-CHECK is ticked without its record. Write the line 'BATCH <n>: PASS ...' in the milestone file or the Board first, then tick."
+  },
+  "gate close | walk ticked without its record": {
+   "decision": "deny",
+   "words": "M01-G01 is ticked without its record. Write the line 'QA M01: PASS ...' in the milestone file or the Board first, then tick."
+  },
+  "gate close | plan row committed, no pages file": {
+   "decision": "",
+   "words": "SPADR: f has no PAGES.md, so no page look is held for M01."
+  },
+  "gate close | review gate ticked while a look is owed": {
+   "decision": "deny",
+   "words": "M01-G02 is ticked while a review wave or a page look is owed: feature. Record it, then tick."
+  },
+  "gate close | plan row committed with a page unseen": {
+   "decision": "deny",
+   "words": "M01 cannot close: no look is recorded for /a. Look at them and fill their web and phone cells in f/PAGES.md."
+  },
+  "gate close | milestone file removed with a page unseen": {
+   "decision": "deny",
+   "words": "M01 cannot close: no look is recorded for /a. Look at them and fill their web and phone cells in f/PAGES.md."
+  },
+  "gate close | batch check ticked with its record": {
+   "decision": "",
+   "words": ""
+  },
+  "gate wave | pull request without a ledger": {
+   "decision": "deny",
+   "words": "Branch feat/x changes code and has no review ledger. To begin: ORCH_ID=<id> orch rounds init <feature> --branch feat/x, then run the review wave and record it. Read core/05-stages/review-rounds.md"
+  },
+  "gate wave | pull request without a wave": {
+   "decision": "deny",
+   "words": "Branch feat/x needs a green review wave on the code that would ship. After a repair or a code change, read again what it touched, until a wave finds nothing. Read <repo>/.claude/orch/<run>/f/REVIEWS.md and core/05-stages/review-rounds.md"
+  },
+  "reader rule of a wave | wave with no security reader": {
+   "decision": "",
+   "words": ""
+  },
+  "reader rule of a wave | wave with one business reader": {
+   "decision": "",
+   "words": ""
+  },
+  "reader rule of a wave | wave with no business reader": {
+   "decision": "",
+   "words": ""
+  },
+  "gate wave | after the refused waves": {
+   "decision": "",
+   "words": ""
+  },
+  "gate wave | after a wave with faults": {
+   "decision": "deny",
+   "words": "Branch feat/x needs a green review wave on the code that would ship. After a repair or a code change, read again what it touched, until a wave finds nothing. Read <repo>/.claude/orch/<run>/f/REVIEWS.md and core/05-stages/review-rounds.md"
+  },
+  "gate wave | after a green wave": {
+   "decision": "",
+   "words": ""
+  },
+  "gate wave | a later code change": {
+   "decision": "deny",
+   "words": "Branch feat/x needs a green review wave on the code that would ship. After a repair or a code change, read again what it touched, until a wave finds nothing. Read <repo>/.claude/orch/<run>/f/REVIEWS.md and core/05-stages/review-rounds.md"
+  },
+  "gate wave | merge by number": {
+   "decision": "deny",
+   "words": "The review wave is checked by branch: name the branch, as in gh pr merge <branch>."
+  },
+  "gate wave | a changed file in no unit": {
+   "decision": "deny",
+   "words": "These changed files of feat/x belong to no unit, so nobody reads them: orphan.py. Give each a unit in <repo>/.claude/orch/<run>/f/REVIEWS.md. Read core/05-stages/review-rounds.md"
+  },
+  "gate wave | a ledger that cannot be read": {
+   "decision": "deny",
+   "words": "The review ledger of feat/x cannot be read (| 1 | half a row). Mend <repo>/.claude/orch/<run>/f/REVIEWS.md after the template in 05-stages/artifacts/reviews-ledger.md."
+  },
+  "gate stop | stop with open tasks": {
+   "decision": "block",
+   "words": "4 task(s) open: f-M01: M01-T01 a; f-M01: M01-CHECK batch check; f-M01: M01-G01 QA walk (+1 more).\nGo on with them (RESUME.md if unsure), or ask the user with the asking tool."
+  },
+  "gate stop | stop of an agent": {
+   "decision": "",
+   "words": ""
+  },
+  "gate stop | stop at the ceiling": {
+   "decision": "",
+   "words": "spadr: 4 task(s) still open, but the continue-hook ceiling (6 stops with no task ticked) was reached, so it is standing down rather than looping. Something is stuck: read the active milestone file. The hook re-arms by itself as soon as a task is ticked."
+  },
+  "gate stop | stop while the user holds the run": {
+   "decision": "",
+   "words": ""
+  },
+  "gate stop | stop with a review owed": {
+   "decision": "block",
+   "words": "1 task(s) open: f: green review wave owed (REVIEWS.md).\nGo on with them (RESUME.md if unsure), or ask the user with the asking tool."
+  },
+  "remark files piling up | five uncommitted files at a limit of three": {
+   "decision": "",
+   "words": "SPADR: 5 files are uncommitted (limit 3): commit what is read in small topic commits."
+  },
+  "remark heavy beside heavy | a second heavy command": {
+   "decision": "",
+   "words": "SPADR: Heavy work already runs (task bgjob0001): run one at a time."
+  },
+  "remark folder not cleaned | commit with a closed milestone lying": {
+   "decision": "",
+   "words": "SPADR: .claude/orch: closed milestones lie there. Clean it (05-stages/board/board.md)."
+  },
+  "remark contended file | a file another session declared": {
+   "decision": "",
+   "words": "SPADR: 'src/receipt.py' is declared by the live session <peer>: check 'orch contracts' and send it a CONFLICT before relying on a shape you did not agree."
+  },
+  "default writing agents (3) | a fourth writer": {
+   "decision": "deny",
+   "words": "3 writing agents are running and the limit is 3. Wait for one to hand in or stop one, then send this one."
+  },
+  "default agents at once (6) | a seventh agent": {
+   "decision": "deny",
+   "words": "6 agents are running and the limit is 6. Wait for one to hand in or stop one, then send this one."
+  },
+  "default uncommitted files (60) | 61 files": {
+   "decision": "",
+   "words": ""
+  },
+  "default uncommitted files (60) | 61 files, next dispatch": {
+   "decision": "",
+   "words": "SPADR: A report came in and nothing was written to the plan since: record what it owes before the next dispatch.\n62 files are uncommitted (limit 60): commit what is read in small topic commits."
+  },
+  "default release branches (main, master) | push to main": {
+   "decision": "deny",
+   "words": "This is a push to the release branch main, which needs the user's word. Ask, then record it: orch allow release \"<what the user said>\"."
+  },
+  "default release branches (main, master) | push to a feature branch": {
+   "decision": "",
+   "words": ""
+  },
+  "default heavy commands (none) | a build": {
+   "decision": "",
+   "words": ""
+  },
+  "gate wave | green before the colleague's commit": {
+   "decision": "",
+   "words": ""
+  },
+  "gate wave | the colleague committed to the branch": {
+   "decision": "deny",
+   "words": "Branch feat/y needs a green review wave on the code that would ship. After a repair or a code change, read again what it touched, until a wave finds nothing. Read <repo>/.claude/orch/<run>/f/REVIEWS.md and core/05-stages/review-rounds.md"
+  },
+  "gate release | merge into the release branch": {
+   "decision": "deny",
+   "words": "This is a push to the release branch release, which needs the user's word. Ask, then record it: orch allow release \"<what the user said>\"."
+  }
+ },
+ "rights +second": {
+  "step \u00a70 ground | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-0-ground.md, then repeat the call."
+  },
+  "step \u00a70 ground | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a70.5 coordinate | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-0.5-coordinate.md, then repeat the call."
+  },
+  "step \u00a70.5 coordinate | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a71 explore | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-1-explore.md, then repeat the call."
+  },
+  "step \u00a71 explore | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a71.5 business case | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-1.5-business-case.md, then repeat the call."
+  },
+  "step \u00a71.5 business case | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a72 question the user | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-2-clarify.md, then repeat the call."
+  },
+  "step \u00a72 question the user | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a72.5 what else | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-2.5-opportunity.md, then repeat the call."
+  },
+  "step \u00a72.5 what else | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a72.7 requirements and role flow | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-2.7-prd.md, then repeat the call."
+  },
+  "step \u00a72.7 requirements and role flow | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a73 plan | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-3-plan-and-delegation-map.md, then repeat the call."
+  },
+  "step \u00a73 plan | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a74 board and tasks | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-4-board-and-tasks.md, then repeat the call."
+  },
+  "step \u00a74 board and tasks | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a75 branch and tree | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-5-execution-surface.md, then repeat the call."
+  },
+  "step \u00a75 branch and tree | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a76 build a batch | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/batch-build-and-check.md, then repeat the call."
+  },
+  "step \u00a76 build a batch | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a76-8 build | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-6-8-build.md, then repeat the call."
+  },
+  "step \u00a76-8 build | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a76.5 seed data | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-6.5-seed.md, then repeat the call."
+  },
+  "step \u00a76.5 seed data | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a78.5 conformance | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-8.5-conformance.md, then repeat the call."
+  },
+  "step \u00a78.5 conformance | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a79 walk | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-9-validate.md, then repeat the call."
+  },
+  "step \u00a79 walk | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a79 review wave | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/review-rounds.md, then repeat the call."
+  },
+  "step \u00a79 review wave | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a79.5 database scale | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-9.5-db-scale.md, then repeat the call."
+  },
+  "step \u00a79.5 database scale | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a710 cleanup | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-10-cleanup.md, then repeat the call."
+  },
+  "step \u00a710 cleanup | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a711 targeted tests | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-11-targeted-tests.md, then repeat the call."
+  },
+  "step \u00a711 targeted tests | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a712 milestone exit | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/07-ship/final-acceptance-gate.md, then repeat the call."
+  },
+  "step \u00a712 milestone exit | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a714.5 commit and reground | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-14.5-reground.md, then repeat the call."
+  },
+  "step \u00a714.5 commit and reground | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a714.7 ship the feature | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-14.7-feature-ship.md, then repeat the call."
+  },
+  "step \u00a714.7 ship the feature | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a712.5 pull request and merge | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/07-ship/ship-via-pr.md, then repeat the call."
+  },
+  "step \u00a712.5 pull request and merge | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a715 close out | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/07-ship/closeout.md, then repeat the call."
+  },
+  "step \u00a715 close out | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a715 final report | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/07-ship/final-report.md, then repeat the call."
+  },
+  "step \u00a715 final report | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "agent business-planner | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent ux-flow-architect | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent architect-tech-lead | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent database-migration-architect | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent ui-architect | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent design-director | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent backend-implementer | sent without a brief": {
+   "decision": "deny",
+   "words": "This builder has no business brief and mends nothing. Put the brief between <brief> tags (or 'SERVES: BB-<nn>', or 'NO DECISION: why nobody notices') in the prompt, then repeat the call."
+  },
+  "agent frontend-builder | sent without a brief": {
+   "decision": "deny",
+   "words": "This builder has no business brief and mends nothing. Put the brief between <brief> tags (or 'SERVES: BB-<nn>', or 'NO DECISION: why nobody notices') in the prompt, then repeat the call."
+  },
+  "agent refactor-optimizer | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent dead-code-cleaner | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent test-engineer | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent backend-reviewer | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent frontend-reviewer | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent ux-reviewer | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent security-auditor | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent business-validator | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent pr-reviewer | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent qa-technical-validator | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "remark missing blocks | a brief with no mode, tree or return": {
+   "decision": "",
+   "words": "SPADR: This brief has no MODE, the tree, RETURN FORMAT (sop-4-delegation-template.md)."
+  },
+  "gate brief | builder sent, no brief and no decision": {
+   "decision": "deny",
+   "words": "This builder has no business brief and mends nothing. Put the brief between <brief> tags (or 'SERVES: BB-<nn>', or 'NO DECISION: why nobody notices') in the prompt, then repeat the call."
+  },
+  "gate brief | a brief without example and reason": {
+   "decision": "deny",
+   "words": "This brief has no example or no BECAUSE: BUSINESS BRIEF BB-01 - Only a manager may approve a refund.. The user reads it as you give it here, so give it whole, without an empty line inside (sop-10-business-brief.md), then repeat the call."
+  },
+  "gate brief | with the brief": {
+   "decision": "",
+   "words": "DECISION BB-01  Only a manager may approve a refund.\n  Example: a clinic, a Monday\n  Why: the desk needs it"
+  },
+  "gate agents | a second writer at a limit of one": {
+   "decision": "deny",
+   "words": "1 writing agents are running and the limit is 1. Wait for one to hand in or stop one, then send this one."
+  },
+  "gate agents | at the limit of agents": {
+   "decision": "deny",
+   "words": "2 agents are running and the limit is 2. Wait for one to hand in or stop one, then send this one."
+  },
+  "remark report not recorded | a report came in, nothing written": {
+   "decision": "",
+   "words": "SPADR: A report came in and nothing was written to the plan since: record what it owes before the next dispatch."
+  },
+  "remark reader asked again | a finished reader asked to read again": {
+   "decision": "",
+   "words": "SPADR: A review wave has fresh readers: this agent read or built here before."
+  },
+  "gate helper-git | an agent commits": {
+   "decision": "deny",
+   "words": "Agents never change repository state, and this is git commit. Leave the files as they are and report what is to be committed or undone."
+  },
+  "gate helper-git | an agent switches branch": {
+   "decision": "deny",
+   "words": "Agents never change repository state, and this is git checkout. Leave the files as they are and report what is to be committed or undone."
+  },
+  "gate helper-git | an agent only reads": {
+   "decision": "",
+   "words": ""
+  },
+  "gate script-edit | one source file rewritten by script": {
+   "decision": "deny",
+   "words": "This changes refund.py by script. Use Read, then Edit or Write. A script is for one same change across 10 files or more."
+  },
+  "gate script-edit | by an inline program": {
+   "decision": "deny",
+   "words": "This changes refund.py by script. Use Read, then Edit or Write. A script is for one same change across 10 files or more."
+  },
+  "lead writes code (nothing holds it) | the lead edits source itself": {
+   "decision": "",
+   "words": ""
+  },
+  "hook after a reset | what is said at the reset": {
+   "decision": "",
+   "words": "The context was just compacted. Before you answer, dispatch, or edit anything, read core/RESUME.md and follow it exactly. The summary is an account of what happened, never the procedure. If no orchestration run is in progress, RESUME.md says so and you can carry on normally."
+  },
+  "gate unread | agent sent before reading": {
+   "decision": "deny",
+   "words": "The context was compacted and these were not read since: core/RESUME.md, .claude/orch/<run>/BOARD.md, .claude/orch/<run>/f/milestones/f-m01.md. Read them, then repeat the call."
+  },
+  "gate unread | source written before reading": {
+   "decision": "deny",
+   "words": "The context was compacted and these were not read since: core/RESUME.md, .claude/orch/<run>/BOARD.md, .claude/orch/<run>/f/milestones/f-m01.md. Read them, then repeat the call."
+  },
+  "gate unread | commit before reading": {
+   "decision": "deny",
+   "words": "The context was compacted and these were not read since: core/RESUME.md, .claude/orch/<run>/BOARD.md, .claude/orch/<run>/f/milestones/f-m01.md. Read them, then repeat the call."
+  },
+  "gate unread | only the carry-on file read": {
+   "decision": "deny",
+   "words": "The context was compacted and these were not read since: .claude/orch/<run>/BOARD.md, .claude/orch/<run>/f/milestones/f-m01.md. Read them, then repeat the call."
+  },
+  "gate unread | after carry-on file, board and milestone": {
+   "decision": "",
+   "words": ""
+  },
+  "gate release | push to the release branch": {
+   "decision": "deny",
+   "words": "This is a push to the release branch release, which needs the user's word. Ask, then record it: orch allow release \"<what the user said>\"."
+  },
+  "gate release | push from PowerShell": {
+   "decision": "deny",
+   "words": "This is a push to the release branch release, which needs the user's word. Ask, then record it: orch allow release \"<what the user said>\"."
+  },
+  "gate release | release command of the project": {
+   "decision": "deny",
+   "words": "This is a deployment (./tools/ship-it.sh), which needs the user's word. Ask, then record it: orch allow release \"<what the user said>\"."
+  },
+  "gate release | migration of a deployed database": {
+   "decision": "deny",
+   "words": "This is a migration of the database on db.example.com, which needs the user's word. Ask, then record it: orch allow release \"<what the user said>\"."
+  },
+  "gate release | migration of a local database": {
+   "decision": "",
+   "words": ""
+  },
+  "gate release | this request's own command": {
+   "decision": "deny",
+   "words": "This is a migration of the database on db.example.com, which needs the user's word. Ask, then record it: orch allow release \"<what the user said>\"."
+  },
+  "gate release | with the user's word recorded": {
+   "decision": "",
+   "words": ""
+  },
+  "gate release | the word is used up": {
+   "decision": "deny",
+   "words": "This is a push to the release branch release, which needs the user's word. Ask, then record it: orch allow release \"<what the user said>\"."
+  },
+  "gate close | batch check ticked without its record": {
+   "decision": "deny",
+   "words": "M01-CHECK is ticked without its record. Write the line 'BATCH <n>: PASS ...' in the milestone file or the Board first, then tick."
+  },
+  "gate close | walk ticked without its record": {
+   "decision": "deny",
+   "words": "M01-G01 is ticked without its record. Write the line 'QA M01: PASS ...' in the milestone file or the Board first, then tick."
+  },
+  "gate close | plan row committed, no pages file": {
+   "decision": "",
+   "words": "SPADR: f has no PAGES.md, so no page look is held for M01."
+  },
+  "gate close | review gate ticked while a look is owed": {
+   "decision": "deny",
+   "words": "M01-G02 is ticked while a review wave or a page look is owed: feature. Record it, then tick."
+  },
+  "gate close | plan row committed with a page unseen": {
+   "decision": "deny",
+   "words": "M01 cannot close: no look is recorded for /a. Look at them and fill their web and phone cells in f/PAGES.md."
+  },
+  "gate close | milestone file removed with a page unseen": {
+   "decision": "deny",
+   "words": "M01 cannot close: no look is recorded for /a. Look at them and fill their web and phone cells in f/PAGES.md."
+  },
+  "gate close | batch check ticked with its record": {
+   "decision": "",
+   "words": ""
+  },
+  "gate wave | pull request without a ledger": {
+   "decision": "deny",
+   "words": "Branch feat/x changes code and has no review ledger. To begin: ORCH_ID=<id> orch rounds init <feature> --branch feat/x, then run the review wave and record it. Read core/05-stages/review-rounds.md"
+  },
+  "gate wave | pull request without a wave": {
+   "decision": "deny",
+   "words": "Branch feat/x needs a green review wave on the code that would ship. After a repair or a code change, read again what it touched, until a wave finds nothing. Read <repo>/.claude/orch/<run>/f/REVIEWS.md and core/05-stages/review-rounds.md"
+  },
+  "reader rule of a wave | wave with no security reader": {
+   "decision": "refused",
+   "words": "orch: a green wave names security and two business readers (P1, P2, P3) with their organizations; angles not read again go in --carried, and a fresh business reader always reads"
+  },
+  "reader rule of a wave | wave with one business reader": {
+   "decision": "refused",
+   "words": "orch: a green wave names security and two business readers (P1, P2, P3) with their organizations; angles not read again go in --carried, and a fresh business reader always reads"
+  },
+  "reader rule of a wave | wave with no business reader": {
+   "decision": "refused",
+   "words": "orch: a green wave names security and two business readers (P1, P2, P3) with their organizations; angles not read again go in --carried, and a fresh business reader always reads"
+  },
+  "gate wave | after the refused waves": {
+   "decision": "deny",
+   "words": "Branch feat/x needs a green review wave on the code that would ship. After a repair or a code change, read again what it touched, until a wave finds nothing. Read <repo>/.claude/orch/<run>/f/REVIEWS.md and core/05-stages/review-rounds.md"
+  },
+  "gate wave | after a wave with faults": {
+   "decision": "deny",
+   "words": "Branch feat/x needs a green review wave on the code that would ship. After a repair or a code change, read again what it touched, until a wave finds nothing. Read <repo>/.claude/orch/<run>/f/REVIEWS.md and core/05-stages/review-rounds.md"
+  },
+  "gate wave | after a green wave": {
+   "decision": "",
+   "words": ""
+  },
+  "gate wave | a later code change": {
+   "decision": "deny",
+   "words": "Branch feat/x needs a green review wave on the code that would ship. After a repair or a code change, read again what it touched, until a wave finds nothing. Read <repo>/.claude/orch/<run>/f/REVIEWS.md and core/05-stages/review-rounds.md"
+  },
+  "gate wave | merge by number": {
+   "decision": "deny",
+   "words": "The review wave is checked by branch: name the branch, as in gh pr merge <branch>."
+  },
+  "gate wave | a changed file in no unit": {
+   "decision": "deny",
+   "words": "These changed files of feat/x belong to no unit, so nobody reads them: orphan.py. Give each a unit in <repo>/.claude/orch/<run>/f/REVIEWS.md. Read core/05-stages/review-rounds.md"
+  },
+  "gate wave | a ledger that cannot be read": {
+   "decision": "deny",
+   "words": "The review ledger of feat/x cannot be read (| 1 | half a row). Mend <repo>/.claude/orch/<run>/f/REVIEWS.md after the template in 05-stages/artifacts/reviews-ledger.md."
+  },
+  "gate stop | stop with open tasks": {
+   "decision": "block",
+   "words": "4 task(s) open: f-M01: M01-T01 a; f-M01: M01-CHECK batch check; f-M01: M01-G01 QA walk (+1 more).\nGo on with them (RESUME.md if unsure), or ask the user with the asking tool."
+  },
+  "gate stop | stop of an agent": {
+   "decision": "",
+   "words": ""
+  },
+  "gate stop | stop at the ceiling": {
+   "decision": "",
+   "words": "spadr: 4 task(s) still open, but the continue-hook ceiling (6 stops with no task ticked) was reached, so it is standing down rather than looping. Something is stuck: read the active milestone file. The hook re-arms by itself as soon as a task is ticked."
+  },
+  "gate stop | stop while the user holds the run": {
+   "decision": "",
+   "words": ""
+  },
+  "gate stop | stop with a review owed": {
+   "decision": "block",
+   "words": "1 task(s) open: f: green review wave owed (REVIEWS.md).\nGo on with them (RESUME.md if unsure), or ask the user with the asking tool."
+  },
+  "remark files piling up | five uncommitted files at a limit of three": {
+   "decision": "",
+   "words": "SPADR: 5 files are uncommitted (limit 3): commit what is read in small topic commits."
+  },
+  "remark heavy beside heavy | a second heavy command": {
+   "decision": "",
+   "words": "SPADR: Heavy work already runs (task bgjob0001): run one at a time."
+  },
+  "remark folder not cleaned | commit with a closed milestone lying": {
+   "decision": "",
+   "words": "SPADR: .claude/orch: closed milestones lie there. Clean it (05-stages/board/board.md)."
+  },
+  "remark contended file | a file another session declared": {
+   "decision": "",
+   "words": "SPADR: 'src/refund.py' is declared by the live session <peer>: check 'orch contracts' and send it a CONFLICT before relying on a shape you did not agree."
+  },
+  "default writing agents (3) | a fourth writer": {
+   "decision": "deny",
+   "words": "3 writing agents are running and the limit is 3. Wait for one to hand in or stop one, then send this one."
+  },
+  "default agents at once (6) | a seventh agent": {
+   "decision": "deny",
+   "words": "6 agents are running and the limit is 6. Wait for one to hand in or stop one, then send this one."
+  },
+  "default uncommitted files (60) | 61 files": {
+   "decision": "",
+   "words": ""
+  },
+  "default uncommitted files (60) | 61 files, next dispatch": {
+   "decision": "",
+   "words": "SPADR: A report came in and nothing was written to the plan since: record what it owes before the next dispatch.\n62 files are uncommitted (limit 60): commit what is read in small topic commits."
+  },
+  "default release branches (main, master) | push to main": {
+   "decision": "deny",
+   "words": "This is a push to the release branch main, which needs the user's word. Ask, then record it: orch allow release \"<what the user said>\"."
+  },
+  "default release branches (main, master) | push to a feature branch": {
+   "decision": "",
+   "words": ""
+  },
+  "default heavy commands (none) | a build": {
+   "decision": "",
+   "words": ""
+  },
+  "gate wave | green before the colleague's commit": {
+   "decision": "",
+   "words": ""
+  },
+  "gate wave | the colleague committed to the branch": {
+   "decision": "deny",
+   "words": "Branch feat/y needs a green review wave on the code that would ship. After a repair or a code change, read again what it touched, until a wave finds nothing. Read <repo>/.claude/orch/<run>/f/REVIEWS.md and core/05-stages/review-rounds.md"
+  },
+  "gate release | merge into the release branch": {
+   "decision": "deny",
+   "words": "This is a push to the release branch release, which needs the user's word. Ask, then record it: orch allow release \"<what the user said>\"."
+  }
+ },
+ "money +second": {
+  "step \u00a70 ground | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-0-ground.md, then repeat the call."
+  },
+  "step \u00a70 ground | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a70.5 coordinate | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-0.5-coordinate.md, then repeat the call."
+  },
+  "step \u00a70.5 coordinate | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a71 explore | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-1-explore.md, then repeat the call."
+  },
+  "step \u00a71 explore | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a71.5 business case | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-1.5-business-case.md, then repeat the call."
+  },
+  "step \u00a71.5 business case | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a72 question the user | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-2-clarify.md, then repeat the call."
+  },
+  "step \u00a72 question the user | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a72.5 what else | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-2.5-opportunity.md, then repeat the call."
+  },
+  "step \u00a72.5 what else | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a72.7 requirements and role flow | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-2.7-prd.md, then repeat the call."
+  },
+  "step \u00a72.7 requirements and role flow | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a73 plan | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-3-plan-and-delegation-map.md, then repeat the call."
+  },
+  "step \u00a73 plan | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a74 board and tasks | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-4-board-and-tasks.md, then repeat the call."
+  },
+  "step \u00a74 board and tasks | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a75 branch and tree | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-5-execution-surface.md, then repeat the call."
+  },
+  "step \u00a75 branch and tree | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a76 build a batch | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/batch-build-and-check.md, then repeat the call."
+  },
+  "step \u00a76 build a batch | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a76-8 build | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-6-8-build.md, then repeat the call."
+  },
+  "step \u00a76-8 build | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a76.5 seed data | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-6.5-seed.md, then repeat the call."
+  },
+  "step \u00a76.5 seed data | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a78.5 conformance | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-8.5-conformance.md, then repeat the call."
+  },
+  "step \u00a78.5 conformance | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a79 walk | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-9-validate.md, then repeat the call."
+  },
+  "step \u00a79 walk | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a79 review wave | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/review-rounds.md, then repeat the call."
+  },
+  "step \u00a79 review wave | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a79.5 database scale | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-9.5-db-scale.md, then repeat the call."
+  },
+  "step \u00a79.5 database scale | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a710 cleanup | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-10-cleanup.md, then repeat the call."
+  },
+  "step \u00a710 cleanup | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a711 targeted tests | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-11-targeted-tests.md, then repeat the call."
+  },
+  "step \u00a711 targeted tests | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a712 milestone exit | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/07-ship/final-acceptance-gate.md, then repeat the call."
+  },
+  "step \u00a712 milestone exit | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a714.5 commit and reground | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-14.5-reground.md, then repeat the call."
+  },
+  "step \u00a714.5 commit and reground | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a714.7 ship the feature | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/05-stages/step-14.7-feature-ship.md, then repeat the call."
+  },
+  "step \u00a714.7 ship the feature | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a712.5 pull request and merge | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/07-ship/ship-via-pr.md, then repeat the call."
+  },
+  "step \u00a712.5 pull request and merge | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a715 close out | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/07-ship/closeout.md, then repeat the call."
+  },
+  "step \u00a715 close out | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "step \u00a715 final report | send an agent before the file is read": {
+   "decision": "deny",
+   "words": "This act belongs to the step on the NOW line and its file was not read since the step began. Read core/07-ship/final-report.md, then repeat the call."
+  },
+  "step \u00a715 final report | after the file is read": {
+   "decision": "",
+   "words": ""
+  },
+  "agent business-planner | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent ux-flow-architect | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent architect-tech-lead | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent database-migration-architect | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent ui-architect | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent design-director | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent backend-implementer | sent without a brief": {
+   "decision": "deny",
+   "words": "This builder has no business brief and mends nothing. Put the brief between <brief> tags (or 'SERVES: BB-<nn>', or 'NO DECISION: why nobody notices') in the prompt, then repeat the call."
+  },
+  "agent frontend-builder | sent without a brief": {
+   "decision": "deny",
+   "words": "This builder has no business brief and mends nothing. Put the brief between <brief> tags (or 'SERVES: BB-<nn>', or 'NO DECISION: why nobody notices') in the prompt, then repeat the call."
+  },
+  "agent refactor-optimizer | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent dead-code-cleaner | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent test-engineer | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent backend-reviewer | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent frontend-reviewer | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent ux-reviewer | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent security-auditor | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent business-validator | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent pr-reviewer | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "agent qa-technical-validator | sent without a brief": {
+   "decision": "",
+   "words": ""
+  },
+  "remark missing blocks | a brief with no mode, tree or return": {
+   "decision": "",
+   "words": "SPADR: This brief has no MODE, the tree, RETURN FORMAT (sop-4-delegation-template.md)."
+  },
+  "gate brief | builder sent, no brief and no decision": {
+   "decision": "deny",
+   "words": "This builder has no business brief and mends nothing. Put the brief between <brief> tags (or 'SERVES: BB-<nn>', or 'NO DECISION: why nobody notices') in the prompt, then repeat the call."
+  },
+  "gate brief | a brief without example and reason": {
+   "decision": "deny",
+   "words": "This brief has no example or no BECAUSE: BUSINESS BRIEF BB-01 - Charge a late fee on an overdue invoice.. The user reads it as you give it here, so give it whole, without an empty line inside (sop-10-business-brief.md), then repeat the call."
+  },
+  "gate brief | with the brief": {
+   "decision": "",
+   "words": "DECISION BB-01  Charge a late fee on an overdue invoice.\n  Example: a clinic, a Monday\n  Why: the desk needs it"
+  },
+  "gate agents | a second writer at a limit of one": {
+   "decision": "deny",
+   "words": "1 writing agents are running and the limit is 1. Wait for one to hand in or stop one, then send this one."
+  },
+  "gate agents | at the limit of agents": {
+   "decision": "deny",
+   "words": "2 agents are running and the limit is 2. Wait for one to hand in or stop one, then send this one."
+  },
+  "remark report not recorded | a report came in, nothing written": {
+   "decision": "",
+   "words": "SPADR: A report came in and nothing was written to the plan since: record what it owes before the next dispatch."
+  },
+  "remark reader asked again | a finished reader asked to read again": {
+   "decision": "",
+   "words": "SPADR: A review wave has fresh readers: this agent read or built here before."
+  },
+  "gate helper-git | an agent commits": {
+   "decision": "deny",
+   "words": "Agents never change repository state, and this is git commit. Leave the files as they are and report what is to be committed or undone."
+  },
+  "gate helper-git | an agent switches branch": {
+   "decision": "deny",
+   "words": "Agents never change repository state, and this is git checkout. Leave the files as they are and report what is to be committed or undone."
+  },
+  "gate helper-git | an agent only reads": {
+   "decision": "",
+   "words": ""
+  },
+  "gate script-edit | one source file rewritten by script": {
+   "decision": "deny",
+   "words": "This changes fee.py by script. Use Read, then Edit or Write. A script is for one same change across 10 files or more."
+  },
+  "gate script-edit | by an inline program": {
+   "decision": "deny",
+   "words": "This changes fee.py by script. Use Read, then Edit or Write. A script is for one same change across 10 files or more."
+  },
+  "lead writes code (nothing holds it) | the lead edits source itself": {
+   "decision": "",
+   "words": ""
+  },
+  "hook after a reset | what is said at the reset": {
+   "decision": "",
+   "words": "The context was just compacted. Before you answer, dispatch, or edit anything, read core/RESUME.md and follow it exactly. The summary is an account of what happened, never the procedure. If no orchestration run is in progress, RESUME.md says so and you can carry on normally."
+  },
+  "gate unread | agent sent before reading": {
+   "decision": "deny",
+   "words": "The context was compacted and these were not read since: core/RESUME.md, .claude/orch/<run>/BOARD.md, .claude/orch/<run>/f/milestones/f-m01.md. Read them, then repeat the call."
+  },
+  "gate unread | source written before reading": {
+   "decision": "deny",
+   "words": "The context was compacted and these were not read since: core/RESUME.md, .claude/orch/<run>/BOARD.md, .claude/orch/<run>/f/milestones/f-m01.md. Read them, then repeat the call."
+  },
+  "gate unread | commit before reading": {
+   "decision": "deny",
+   "words": "The context was compacted and these were not read since: core/RESUME.md, .claude/orch/<run>/BOARD.md, .claude/orch/<run>/f/milestones/f-m01.md. Read them, then repeat the call."
+  },
+  "gate unread | only the carry-on file read": {
+   "decision": "deny",
+   "words": "The context was compacted and these were not read since: .claude/orch/<run>/BOARD.md, .claude/orch/<run>/f/milestones/f-m01.md. Read them, then repeat the call."
+  },
+  "gate unread | after carry-on file, board and milestone": {
+   "decision": "",
+   "words": ""
+  },
+  "gate release | push to the release branch": {
+   "decision": "deny",
+   "words": "This is a push to the release branch release, which needs the user's word. Ask, then record it: orch allow release \"<what the user said>\"."
+  },
+  "gate release | push from PowerShell": {
+   "decision": "deny",
+   "words": "This is a push to the release branch release, which needs the user's word. Ask, then record it: orch allow release \"<what the user said>\"."
+  },
+  "gate release | release command of the project": {
+   "decision": "deny",
+   "words": "This is a deployment (./tools/ship-it.sh), which needs the user's word. Ask, then record it: orch allow release \"<what the user said>\"."
+  },
+  "gate release | migration of a deployed database": {
+   "decision": "deny",
+   "words": "This is a migration of the database on db.example.com, which needs the user's word. Ask, then record it: orch allow release \"<what the user said>\"."
+  },
+  "gate release | migration of a local database": {
+   "decision": "",
+   "words": ""
+  },
+  "gate release | this request's own command": {
+   "decision": "deny",
+   "words": "This is a deployment (./tools/ship-it.sh), which needs the user's word. Ask, then record it: orch allow release \"<what the user said>\"."
+  },
+  "gate release | with the user's word recorded": {
+   "decision": "",
+   "words": ""
+  },
+  "gate release | the word is used up": {
+   "decision": "deny",
+   "words": "This is a push to the release branch release, which needs the user's word. Ask, then record it: orch allow release \"<what the user said>\"."
+  },
+  "gate close | batch check ticked without its record": {
+   "decision": "deny",
+   "words": "M01-CHECK is ticked without its record. Write the line 'BATCH <n>: PASS ...' in the milestone file or the Board first, then tick."
+  },
+  "gate close | walk ticked without its record": {
+   "decision": "deny",
+   "words": "M01-G01 is ticked without its record. Write the line 'QA M01: PASS ...' in the milestone file or the Board first, then tick."
+  },
+  "gate close | plan row committed, no pages file": {
+   "decision": "",
+   "words": "SPADR: f has no PAGES.md, so no page look is held for M01."
+  },
+  "gate close | review gate ticked while a look is owed": {
+   "decision": "deny",
+   "words": "M01-G02 is ticked while a review wave or a page look is owed: feature. Record it, then tick."
+  },
+  "gate close | plan row committed with a page unseen": {
+   "decision": "deny",
+   "words": "M01 cannot close: no look is recorded for /a. Look at them and fill their web and phone cells in f/PAGES.md."
+  },
+  "gate close | milestone file removed with a page unseen": {
+   "decision": "deny",
+   "words": "M01 cannot close: no look is recorded for /a. Look at them and fill their web and phone cells in f/PAGES.md."
+  },
+  "gate close | batch check ticked with its record": {
+   "decision": "",
+   "words": ""
+  },
+  "gate wave | pull request without a ledger": {
+   "decision": "deny",
+   "words": "Branch feat/x changes code and has no review ledger. To begin: ORCH_ID=<id> orch rounds init <feature> --branch feat/x, then run the review wave and record it. Read core/05-stages/review-rounds.md"
+  },
+  "gate wave | pull request without a wave": {
+   "decision": "deny",
+   "words": "Branch feat/x needs a green review wave on the code that would ship. After a repair or a code change, read again what it touched, until a wave finds nothing. Read <repo>/.claude/orch/<run>/f/REVIEWS.md and core/05-stages/review-rounds.md"
+  },
+  "reader rule of a wave | wave with no security reader": {
+   "decision": "refused",
+   "words": "orch: a green wave names security and two business readers (P1, P2, P3) with their organizations; angles not read again go in --carried, and a fresh business reader always reads"
+  },
+  "reader rule of a wave | wave with one business reader": {
+   "decision": "refused",
+   "words": "orch: a green wave names security and two business readers (P1, P2, P3) with their organizations; angles not read again go in --carried, and a fresh business reader always reads"
+  },
+  "reader rule of a wave | wave with no business reader": {
+   "decision": "refused",
+   "words": "orch: a green wave names security and two business readers (P1, P2, P3) with their organizations; angles not read again go in --carried, and a fresh business reader always reads"
+  },
+  "gate wave | after the refused waves": {
+   "decision": "deny",
+   "words": "Branch feat/x needs a green review wave on the code that would ship. After a repair or a code change, read again what it touched, until a wave finds nothing. Read <repo>/.claude/orch/<run>/f/REVIEWS.md and core/05-stages/review-rounds.md"
+  },
+  "gate wave | after a wave with faults": {
+   "decision": "deny",
+   "words": "Branch feat/x needs a green review wave on the code that would ship. After a repair or a code change, read again what it touched, until a wave finds nothing. Read <repo>/.claude/orch/<run>/f/REVIEWS.md and core/05-stages/review-rounds.md"
+  },
+  "gate wave | after a green wave": {
+   "decision": "",
+   "words": ""
+  },
+  "gate wave | a later code change": {
+   "decision": "deny",
+   "words": "Branch feat/x needs a green review wave on the code that would ship. After a repair or a code change, read again what it touched, until a wave finds nothing. Read <repo>/.claude/orch/<run>/f/REVIEWS.md and core/05-stages/review-rounds.md"
+  },
+  "gate wave | merge by number": {
+   "decision": "deny",
+   "words": "The review wave is checked by branch: name the branch, as in gh pr merge <branch>."
+  },
+  "gate wave | a changed file in no unit": {
+   "decision": "deny",
+   "words": "These changed files of feat/x belong to no unit, so nobody reads them: orphan.py. Give each a unit in <repo>/.claude/orch/<run>/f/REVIEWS.md. Read core/05-stages/review-rounds.md"
+  },
+  "gate wave | a ledger that cannot be read": {
+   "decision": "deny",
+   "words": "The review ledger of feat/x cannot be read (| 1 | half a row). Mend <repo>/.claude/orch/<run>/f/REVIEWS.md after the template in 05-stages/artifacts/reviews-ledger.md."
+  },
+  "gate stop | stop with open tasks": {
+   "decision": "block",
+   "words": "4 task(s) open: f-M01: M01-T01 a; f-M01: M01-CHECK batch check; f-M01: M01-G01 QA walk (+1 more).\nGo on with them (RESUME.md if unsure), or ask the user with the asking tool."
+  },
+  "gate stop | stop of an agent": {
+   "decision": "",
+   "words": ""
+  },
+  "gate stop | stop at the ceiling": {
+   "decision": "",
+   "words": "spadr: 4 task(s) still open, but the continue-hook ceiling (6 stops with no task ticked) was reached, so it is standing down rather than looping. Something is stuck: read the active milestone file. The hook re-arms by itself as soon as a task is ticked."
+  },
+  "gate stop | stop while the user holds the run": {
+   "decision": "",
+   "words": ""
+  },
+  "gate stop | stop with a review owed": {
+   "decision": "block",
+   "words": "1 task(s) open: f: green review wave owed (REVIEWS.md).\nGo on with them (RESUME.md if unsure), or ask the user with the asking tool."
+  },
+  "remark files piling up | five uncommitted files at a limit of three": {
+   "decision": "",
+   "words": "SPADR: 5 files are uncommitted (limit 3): commit what is read in small topic commits."
+  },
+  "remark heavy beside heavy | a second heavy command": {
+   "decision": "",
+   "words": "SPADR: Heavy work already runs (task bgjob0001): run one at a time."
+  },
+  "remark folder not cleaned | commit with a closed milestone lying": {
+   "decision": "",
+   "words": "SPADR: .claude/orch: closed milestones lie there. Clean it (05-stages/board/board.md)."
+  },
+  "remark contended file | a file another session declared": {
+   "decision": "",
+   "words": "SPADR: 'src/fee.py' is declared by the live session <peer>: check 'orch contracts' and send it a CONFLICT before relying on a shape you did not agree."
+  },
+  "default writing agents (3) | a fourth writer": {
+   "decision": "deny",
+   "words": "3 writing agents are running and the limit is 3. Wait for one to hand in or stop one, then send this one."
+  },
+  "default agents at once (6) | a seventh agent": {
+   "decision": "deny",
+   "words": "6 agents are running and the limit is 6. Wait for one to hand in or stop one, then send this one."
+  },
+  "default uncommitted files (60) | 61 files": {
+   "decision": "",
+   "words": ""
+  },
+  "default uncommitted files (60) | 61 files, next dispatch": {
+   "decision": "",
+   "words": "SPADR: A report came in and nothing was written to the plan since: record what it owes before the next dispatch.\n62 files are uncommitted (limit 60): commit what is read in small topic commits."
+  },
+  "default release branches (main, master) | push to main": {
+   "decision": "deny",
+   "words": "This is a push to the release branch main, which needs the user's word. Ask, then record it: orch allow release \"<what the user said>\"."
+  },
+  "default release branches (main, master) | push to a feature branch": {
+   "decision": "",
+   "words": ""
+  },
+  "default heavy commands (none) | a build": {
+   "decision": "",
+   "words": ""
+  },
+  "gate wave | green before the colleague's commit": {
+   "decision": "",
+   "words": ""
+  },
+  "gate wave | the colleague committed to the branch": {
+   "decision": "deny",
+   "words": "Branch feat/y needs a green review wave on the code that would ship. After a repair or a code change, read again what it touched, until a wave finds nothing. Read <repo>/.claude/orch/<run>/f/REVIEWS.md and core/05-stages/review-rounds.md"
+  },
+  "gate release | merge into the release branch": {
+   "decision": "deny",
+   "words": "This is a push to the release branch release, which needs the user's word. Ask, then record it: orch allow release \"<what the user said>\"."
+  }
+ }
+}

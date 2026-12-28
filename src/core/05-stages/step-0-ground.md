@@ -27,7 +27,8 @@ part-of: {{command}}
 
 ## Kinds of project
 
-`kinds:` in the project facts, confirmed by the user once, is not detected again. Read
+`kinds:` in the project facts, confirmed by the user once, is not detected again. With no `kinds:` line, find
+them from the `signs` of each `kinds/*/kind.json`, confirm them in one line and write them there. Read
 `kinds/<id>/kind.json` of the package for each one:
 
 - `checked` is what "checked" means here, `proofs` what must be shown, `readers` who reads besides the usual

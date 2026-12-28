@@ -25,7 +25,7 @@ This file only routes. Paths are relative to the package's `core/`; a run reads 
 | says `setup` after it | run [`setup/step.md`](setup/step.md), also again |
 
 With no project facts, find them yourself (`05-stages/step-0-ground.md`); no product document: offer
-setup once. A one-line fix or a question needs no run. No run starts without Python for the engine.
+setup once. A one-line fix goes the way of the steps too. No run starts without Python for the engine.
 
 ## How to read
 

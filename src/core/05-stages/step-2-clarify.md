@@ -23,7 +23,7 @@ part-of: orchestrate
 3. Interview with the `grill-me` skill until every branch that needs the user is resolved. Keep the
    back-and-forth compact (`caveman`); plans, briefs and reports stay in full prose. Each answer is judged
    like any message ([`../00-core/rules/business-authority.md`](../00-core/rules/business-authority.md)).
-4. Then, in one batched round of questions to the user: the mode if not given
+4. Then, in one batched round with the asking tool: the mode if not given
    ([`../04-modes/README.md`](../04-modes/README.md)); the open questions that are the user's. The run is
    **Autonomous** (you stop only for what blocks, and tell the plan in short form); **Checkpoint** (you wait for
    approval of the plan and at major gates) only when the user asked for it. You verify every step in either.
