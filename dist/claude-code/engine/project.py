@@ -16,7 +16,11 @@ _TAG = re.compile(r"\s*\[(?:unknown|assumed|confirmed|read)\b[^\]]*\]\s*$", re.I
 
 def values(key: str) -> list[str]:
     """The values of one 'Key: a, b' line of the project facts."""
-    top = home()
+    return values_in(home(), key)
+
+
+def values_in(top, key: str) -> list[str]:
+    """values() for a home checkout already known."""
     f = project_file(top) if top else None
     if not f or not f.is_file():
         return []

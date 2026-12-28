@@ -12,6 +12,7 @@ from pathlib import Path
 import facts as runfacts
 from binding import bound_run
 from channel import cmd_gc
+from hooklimit import unchecked
 from inflight import work_in_flight
 from layout import open_milestones
 from lifecycle import _reap_session
@@ -90,6 +91,7 @@ def cmd_stopcheck(args) -> None:
 
         inflight = work_in_flight(payload)
         if inflight is None:
+            print(json.dumps(unchecked("stopcheck")))
             return
 
         quiet = r / "read" / f".stopcheck-wait-{oid}"
@@ -123,15 +125,18 @@ def cmd_stopcheck(args) -> None:
             return
         idle = facts.idle_features()
         open_ms, unticked, ticked = _scan_milestones(facts.features(), idle)
+        unread = False
         try:
             owed, rounds_run = rounds_owed(facts.features(), idle)
         except Exception:
-            owed, rounds_run = [], 0
+            owed, rounds_run, unread = [], 0, True
         unticked, ticked = unticked + owed, ticked + rounds_run
         state = r / "read" / f".stopcheck-{oid}"
 
         if not unticked:
             state.unlink(missing_ok=True)
+            if unread:
+                print(json.dumps(unchecked("stopcheck")))
             return
         limit = STOP_BLOCK_LIMIT
 
@@ -176,4 +181,4 @@ def cmd_stopcheck(args) -> None:
                 "Go on with them (RESUME.md if unsure), or ask the user with the asking tool."),
         }))
     except Exception:
-        return
+        print(json.dumps(unchecked("stopcheck")))

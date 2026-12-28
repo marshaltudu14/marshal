@@ -76,18 +76,22 @@ def _findings(folder: Path, facts: Facts) -> list[Path]:
             if head(p, "kind").lower() == "finding" and not is_done(p)]
 
 
-def owed(folder: Path, facts: Facts) -> list[str]:
-    """What a feature still owes before nothing needs to hold it."""
+def owed(folder: Path, facts: Facts, enough: bool = False) -> list[str]:
+    """What a feature still owes before nothing needs to hold it.
+
+    `enough`: one reason will do, so the review, which reads the branch, is asked only when it is the
+    only thing that could be owed.
+    """
     out = [f"milestone {milestone_of(p.name) or p.stem} is open" for p in open_milestones(folder)]
     board = facts.board()
     for path in sorted((folder / "milestones").glob("*.md")):
         if is_done(path):
             out += unearned(facts.text(path), board)
-    out += _review(folder)
     pages = unlooked(folder, "", facts)
     if pages:
         out.append(f"a look at {', '.join(pages[:4])}")
-    return out + [f"the finding {p.name}" for p in _findings(folder, facts)]
+    out += [f"the finding {p.name}" for p in _findings(folder, facts)]
+    return out if enough and out else out + _review(folder)
 
 
 def _run_line(text: str) -> str:
@@ -180,7 +184,7 @@ def _run_commands(command: str, cwd: str, facts: Facts) -> str:
         milestones += opened
         owner.update({p: folder for p in [*mine, *opened]})
     for path in changed(command, cwd, records, milestones):
-        missing = owed(owner[path], facts)
+        missing = owed(owner[path], facts, enough=True)
         if missing:
             return (f"This command changes or removes {show(path, facts.home)} while {owner[path].name} "
                     f"still owes: {_listed(missing)}. Finish these first; a record is changed with Edit "

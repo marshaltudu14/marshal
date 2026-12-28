@@ -6,6 +6,8 @@ import os
 from allowing import log, take_allow
 from closing import close_refusal, closing
 from facts import Facts
+from hooklimit import unchecked
+from names import TITLE
 from lesson_rule import lesson_rule
 from ownfiles import touched
 from release import release_act
@@ -25,7 +27,7 @@ def judge(payload: dict, state: dict, facts: Facts, said: dict) -> tuple[str, st
     command = str(call.get("command") or "") if tool in ("Bash", "PowerShell") else ""
     helper = bool(payload.get("agent_id"))
 
-    own = touched(tool, call, command, cwd)
+    own = touched(tool, call, command, cwd, facts.trees())
     if own:
         return "own-files", own, []
 
@@ -100,6 +102,7 @@ def check(payload: dict, facts: Facts) -> tuple[str, str, list[str]]:
     kind, why, notes = judge(payload, state, facts, said)
     if state.get("unknown") and kind == "unread":
         kind, why = "", ""
+        notes = [unchecked("guard")["systemMessage"].removeprefix(f"{TITLE}: ")] + notes
     if kind and take_allow(facts.coord, kind, facts.transcript):
         kind, why = "", ""
     if said != before:

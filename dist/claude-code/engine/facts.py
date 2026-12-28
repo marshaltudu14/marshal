@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+import os
 import re
 import subprocess
 import time
 from pathlib import Path
 
+import gitfiles
 from layout import names_feature, norm, open_milestones, portfolio, run_dir, run_features, work
 from package import core
 from project import values
@@ -112,7 +114,7 @@ class Facts:
             out = subprocess.run(["git", "rev-parse", "--abbrev-ref", "HEAD"], cwd=cwd or None,
                                  capture_output=True, text=True, timeout=0.5, check=False)
         except (OSError, subprocess.TimeoutExpired):
-            return ""
+            return gitfiles.branch(cwd or os.getcwd())
         return out.stdout.strip()
 
     def in_repository(self, directory: str) -> bool:
@@ -121,21 +123,26 @@ class Facts:
             out = subprocess.run(["git", "rev-parse", "--git-common-dir"], cwd=directory,
                                  capture_output=True, text=True, timeout=0.5, check=False)
         except (OSError, subprocess.TimeoutExpired):
-            return False
+            return gitfiles.common(directory) == self.coord.parent.resolve()
         if out.returncode != 0:
             return False
         common = Path(out.stdout.strip())
         common = common if common.is_absolute() else Path(directory) / common
         return common.resolve() == self.coord.parent.resolve()
 
-    def in_trees(self, path: str) -> bool:
-        """Does a file lie in the home checkout or one of its worktrees?"""
+    def trees(self) -> list[str]:
+        """The home checkout and its worktrees, each as a normed folder."""
         if not hasattr(self, "_roots"):
             self._roots = [norm(str(self.home)).rstrip("/") + "/"]
             for link in self.coord.parent.glob("worktrees/*/gitdir"):
                 self._roots.append(norm(str(Path(self.text(link).strip()).parent)).rstrip("/") + "/")
+        return self._roots
+
+    def in_trees(self, path: str) -> bool:
+        """Does a file lie in the home checkout or one of its worktrees?"""
+        roots = self.trees()
         path = norm(path)
-        return any(path.startswith(root) for root in self._roots) and "/.git/" not in path and "/node_modules/" not in path
+        return any(path.startswith(root) for root in roots) and "/.git/" not in path and "/node_modules/" not in path
 
     def relative(self, path: str) -> str:
         """A path of one of the trees as its repository names it, lower case."""

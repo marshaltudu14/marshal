@@ -5,15 +5,13 @@ import re
 from pathlib import Path
 
 from facts import Facts
+from programtargets import LITERAL, WRITE_CALL
+from shellvars import UNKNOWN, expand, variables
 from shellwords import _CD, mask
 
 MANY_FILES = 10  # from here on one same change may be done by a script
 
 _INTERPRETER = re.compile(r"(?:^|[;&|\n(])\s*(?:\w+=\S*\s+)*(?:[\w./-]*/)?(?:python[\d.]*|py|node|ruby)(?:\.exe)?(?=\s|$)([^;&|\n]*)")
-_WRITE_CALL = re.compile(r"\bopen\(\s*([^,\n]+?)\s*,\s*(?:mode\s*=\s*)?['\"][rwab+]*[wa+][rwab+]*['\"]"
-                         r"|([\w.\[\]]+|(?:\w+\.)?Path\([^\n]*?\))\.write_(?:text|bytes)\("
-                         r"|\bwriteFile(?:Sync)?\(\s*([^,\n]+?)\s*,|\bWriteAllText\(\s*([^,\n]+?)\s*,")
-_LITERAL = re.compile(r"[\"'`]([^\"'`\n]{1,300})[\"'`]")
 _PATHLIKE = re.compile(r"[\w$@()\[\]+./:\\~-]*[\w)\]]\.[A-Za-z]\w{0,5}\b")
 _IN_PLACE = re.compile(r"(?:^|[;&|\n(])\s*(?:do\s+|xargs\s+(?:-\S+\s+)*)?(?:sed\s+(?:-\w+\s+)*(?:-\w*i|--in-place)|perl\s+-\w*i"
                        r"|(?:cat|echo|printf)\b[^;&|\n]*?>)|\b(?:Set-Content|Add-Content|Out-File)\b", re.I)
@@ -48,21 +46,28 @@ def script_edits(command: str, cwd: str, facts: Facts) -> list[str]:
                     found.append(path)
 
     for text in dict.fromkeys(texts):
-        folders = bases + [d for d in _LITERAL.findall(text) if d.endswith("/")][:12]
-        for hit in _WRITE_CALL.finditer(text):
+        folders = bases + [d for d in LITERAL.findall(text) if d.endswith("/")][:12]
+        for hit in WRITE_CALL.finditer(text):
             target = next(g for g in hit.groups() if g)
-            names = _LITERAL.findall(target)
+            names = LITERAL.findall(target)
             if not names and re.fullmatch(r"\w+", target):
                 given = re.findall(rf"(?:\b{target}\s*=(?!=)|\bfor\s+{target}\s+in\b)([^\n]*)", text)
-                names = [n for line in given for n in _LITERAL.findall(line)]
-                names = names or _LITERAL.findall(text)
+                names = [n for line in given for n in LITERAL.findall(line)]
+                names = names or LITERAL.findall(text)
             add(names[:200], folders)
+    values = variables(command)
     for hit in _IN_PLACE.finditer(masked):
         end = re.search(r"[;&|\n]", masked[hit.end():])
-        part = command[hit.start():hit.end() + end.start() if end else len(command)]
-        if part.rstrip().endswith(">") or re.search(r"\b(cat|echo|printf)\b", hit.group(0)):
-            part = command[hit.end() - 1:hit.end() + end.start() if end else len(command)]
-        add(_PATHLIKE.findall(command if re.search(r"\$\{?\w+\}?[\"']?\s*$", part) else part), bases)
+        stop = hit.end() + end.start() if end else len(command)
+        if hit.group(0).endswith(">"):  # a redirect writes the one file after it
+            word = re.match(r"[ \t|]*(\"[^\"\n]*\"|'[^'\n]*'|[^\s<>;&|()]+)", command[hit.end():])
+            if word:
+                add([t for t in expand(word.group(1), values) if UNKNOWN not in t], bases)
+            continue
+        part = re.split(r"<<-?\s*['\"]?\w+", command[hit.start():stop])[0]
+        words = [t for w in re.findall(r"\$\{?\w+\}?[^\s;&|\"']*", part) for t in expand(w, values)]
+        unknown = any(t.startswith(UNKNOWN) for t in words)
+        add(_PATHLIKE.findall(command if unknown else part) + words, bases)
     return found
 
 

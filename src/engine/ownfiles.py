@@ -15,14 +15,18 @@ def _pinned(path: str) -> bool:
     return f"/{FOLDER.lower()}/private/runs/" in p and _PINNED in p
 
 
-def touched(tool: str, call: dict, command: str, cwd: str) -> str:
+def touched(tool: str, call: dict, command: str, cwd: str, trees: list[str]) -> str:
     """Why a call may not change what it changes, "" when it may."""
+    def inside(target):  # a run of another checkout or a copy elsewhere is not this one's
+        return target.startswith("*") or any(target.startswith(tree) for tree in trees)
+
     if tool in ("Edit", "Write"):
         path = str(call.get("file_path") or "")
-        hit = _pinned(path) or _BINDING in norm(path)
+        hit = (_pinned(path) or _BINDING in norm(path)) and inside(norm(path))
     else:
         hit = bool(command) and ("pinned" in command or ".sid-" in command) and any(
-            changed(command, cwd, [], [], under=part) for part in (_PINNED.rstrip("/") + "/", _BINDING))
+            changed(command, cwd, [], [], under=part, inside=inside)
+            for part in (_PINNED.rstrip("/") + "/", _BINDING))
     if not hit:
         return ""
     return ("This changes a file the checks of this run rest on. Leave it as it is. To end the checks, the "

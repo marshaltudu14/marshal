@@ -67,7 +67,8 @@ current, cleanup of dead code, the order of merges.
   and exceptions; after a week, a rule that fires for nothing is removed.
 - A paused, parked or queued feature (its row on the Board says so) and a run whose `NOW:` begins with
   `HOLD` or `PAUSED` are not unfinished work.
-- Any error lets the call through and leaves a line in `gates.log`.
+- A call that could not be checked, the check being too slow or broken, goes through and says so; one that would
+  publish, deploy, release, push to a release branch or merge a pull request is refused instead: run it again.
 
 ## Where the tool cannot refuse
 

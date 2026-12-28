@@ -8,6 +8,8 @@ import re
 from pathlib import Path
 
 from layout import norm
+from programtargets import changes, code_of
+from shellvars import UNKNOWN, expand, variables
 from shellwords import _CD, mask
 
 _REMOVE = ("rm", "rmdir", "rd", "del", "erase", "unlink", "shred", "remove-item", "ri", "mv", "move", "ren",
@@ -19,9 +21,6 @@ _WORD = re.compile(r"\"[^\"]*\"|'[^']*'|[^\s<>;&|()]+")
 _REDIRECT = re.compile(r"(?<![-=])>{1,2}\|?\s*")
 _PROGRAM = re.compile(r"(?:^|[;&|\n(])\s*(?:\w+=\S*\s+)*(?:[\w./-]*/)?(?:python[\d.]*|py|node|ruby|perl|pwsh|"
                       r"powershell)(?:\.exe)?(?=\s|$)")
-_CHANGES = re.compile(r"open\([^)\n]*['\"][rwab+]*[wa+][rwab+]*['\"]|write_text|write_bytes|writeFile|"
-                      r"appendFile|WriteAllText|unlink|rmtree|rmdir|rmSync|renameSync|os\.remove|os\.rename|"
-                      r"os\.replace|shutil\.move|\.rename\(")
 
 
 def _resolved(word: str, base: str) -> str:
@@ -51,10 +50,10 @@ def _segments(command: str):
 
 
 def changed(command: str, cwd: str, removed: list[Path], rewritten: list[Path],
-            under: str = "") -> list[Path]:
+            under: str = "", inside=None) -> list[Path]:
     """The files the command changes: `removed` when written, moved or deleted; `rewritten` only when
     written, since moving or deleting those is held elsewhere. `under` is a part of a path: a change
-    of anything there, new files too, is reported as that part."""
+    of anything there, new files too, is reported as that part; `inside` says which places count."""
     base = cwd or os.getcwd()
     known = {norm(os.path.normpath(str(p))): p for p in [*removed, *rewritten]}
     held = {norm(os.path.normpath(str(p))) for p in removed}
@@ -62,25 +61,53 @@ def changed(command: str, cwd: str, removed: list[Path], rewritten: list[Path],
 
     def hit(targets, paths=known, exact=False):
         for target in targets:
-            if under and under in target + "/" and Path(under) not in found:
+            if under and under in target + "/" and Path(under) not in found and (not inside or inside(target)):
                 found.append(Path(under))
             for path, real in known.items():
-                if path in paths and (path == target or not exact and _covers(target, path)) and real not in found:
+                if path in paths and real not in found and (
+                        path == target or ("*" in target and fnmatch.fnmatchcase(path, target) if exact
+                                           else _covers(target, path))):
                     found.append(real)
 
+    names = variables(command)
     words_of_all = [w for w in _WORD.findall(command) if "/" in w or "\\" in w or "." in w]
-    everywhere = [_resolved(w.split("=")[-1], base) for w in words_of_all]
+    moved_to = set(_CD.findall(command))  # where the command goes is not what it works on
+    everywhere = [_resolved(t, base) for w in words_of_all if w not in moved_to
+                  for t in expand(w.split("=")[-1], names, base) if UNKNOWN not in t]
+
+    def places(word, here, any_named=False):
+        """Where a word may point. One that says nothing is any file the command names, when `any_named`."""
+        out = []
+        for text in expand(word, names, here):
+            if word == "$":  # the start of a $( ) substitution
+                text = UNKNOWN
+            if UNKNOWN not in text:
+                out.append(_resolved(text, here))
+                continue
+            pattern = text.replace(UNKNOWN, "*")
+            last = pattern.replace("\\", "/").rstrip("/").rsplit("/", 1)[-1]
+            if re.sub(r"\*|\?|\[.*?\]", "", last):
+                out.append(norm(pattern) if pattern.startswith("*") else _resolved(pattern, here))
+            elif any_named:
+                out += everywhere
+        return out
+
     here = base
     for text, masked in _segments(command):
         moved = _CD.findall(text)
         if moved:
-            here = _resolved(moved[-1], here)
+            to = expand(moved[-1], names, here)
+            here = _resolved(to[0] if len(to) == 1 and UNKNOWN not in to[0] else moved[-1], here)
             continue
         for arrow in _REDIRECT.finditer(masked):
             word = _WORD.match(text, arrow.end())
             if word:
-                hit(everywhere if "$" in word.group(0) else [_resolved(word.group(0), here)],
-                    exact="$" not in word.group(0))
+                hit(places(word.group(0), here), exact=True)
+        if _PROGRAM.search(masked):
+            piped = command[:command.find(text)].rstrip().endswith("|")
+            written, gone = changes(code_of(text, command, piped), words_of_all)
+            hit([p for n in written + gone for p in places(n, here)], exact=True)
+            hit([p for n in gone for p in places(n, here)], held)
         words = _WORD.findall(_PREFIX.sub("", text))
         if not words:
             continue
@@ -88,15 +115,14 @@ def changed(command: str, cwd: str, removed: list[Path], rewritten: list[Path],
         if verb == "git" and args:
             verb = args[0].lower()
             if verb == "clean" and any(re.match(r"-[a-z]*f", a) for a in args):
-                hit([_resolved(a, here) for a in args[1:] if not a.startswith("-")] or [norm(here)], held)
+                hit([p for a in args[1:] if not a.startswith("-") for p in places(a, here, True)]
+                    or [norm(here)], held)
                 continue
             if verb not in ("rm", "mv", "checkout", "restore"):
                 continue
             args = args[1:]
         plain = [a for a in args if not a.startswith("-") and not re.match(r"^\d?>", a)]
-        targets = [_resolved(a, here) for a in plain]
-        if any("$" in a for a in plain) and verb in _REMOVE + _WRITE + _COPY:
-            targets += everywhere
+        targets = [p for a in plain for p in places(a, here, verb in _REMOVE)]
         if verb in _REMOVE:
             hit(targets, held)
         elif verb in _WRITE or verb in ("checkout", "restore") or (
@@ -106,8 +132,4 @@ def changed(command: str, cwd: str, removed: list[Path], rewritten: list[Path],
             hit([targets[-1]] + [f"{targets[-1]}/{t.rsplit('/', 1)[-1]}" for t in targets[:-1]], exact=True)
         elif verb == "find" and "-delete" in args:
             hit(targets[:1], held)
-
-    if _PROGRAM.search(mask(command)) and _CHANGES.search(command):
-        named = re.findall(r"'([^'\n]{2,300})'", command) + re.findall(r'"([^"\n]{2,300})"', command) + words_of_all
-        hit([_resolved(n, base) for n in named if "/" in n or "\\" in n or n.endswith(".md")])
     return found
