@@ -106,14 +106,19 @@ class Pages(Case):
         self.hasnt("a web project owes no phone look", self.done(repo), '"deny"')
         self.finish()
 
-    def test_a_kind_without_a_screen_owes_none(self):
+    def test_a_project_without_a_screen_is_looked_at_as_it_is_used(self):
         package = self.base / "package" / "kinds" / "service"
         package.mkdir(parents=True)
         (package / "kind.json").write_text('{"surfaces": []}', encoding="utf-8")
+        head = "| page | use | touched by | waits for |\n|---|---|---|---|\n"
         with mock.patch.object(kinds, "root", lambda: self.base / "package"):
-            repo = self.project("kinds: service\n",
-                                "| page | touched by | waits for |\n|---|---|---|\n| /a | M01 | - |\n")
-            self.hasnt("nothing is owed", self.done(repo), '"deny"')
+            for number, facts in enumerate(("kinds: service\n", "kinds: []\n")):
+                repo, _ = bound(self, f"n{number}", {f"{FOLDER}/project.md": facts}, f"r{number}")
+                repo.write(f"{FOLDER}/work/f/pages.md", head + "| sum |  | M01 | - |\n")
+                repo.write(f"{FOLDER}/work/f/milestones/f-M01.md", "# M01\n- [x] M01-T01 a\n")
+                self.has("a use not looked at holds the milestone", self.done(repo), "sum")
+                repo.replace(f"{FOLDER}/work/f/pages.md", "| sum |  |", "| sum | batch 1 |")
+                self.hasnt("looked at, it closes, and no web or phone look is owed", self.done(repo), '"deny"')
         self.finish()
 
 
@@ -155,9 +160,11 @@ class Records(Case):
         push = {"command": "git push origin main"}
         self.ok(repo.hook("Bash", "old-sid", push) == "", "a session of the old copy is its hooks' business")
         out = repo.says("session-start", stdin=json.dumps({"session_id": "old-sid"}))
-        self.has("and the package says so", out, "hand-copied workflow")
+        self.ok(out == "", "and the package is silent there", out)
         run = repo.init("new")
         repo.says("bind", "sid", run, me=run)
+        out = repo.says("session-start", stdin=json.dumps({"session_id": "sid"}))
+        self.has("a run of the package says the old copy is there", out, "hand-copied workflow")
         self.has("a run of the package is held by it", repo.hook("Bash", "sid", push), '"deny"')
         self.finish()
 
@@ -167,7 +174,8 @@ class Starting(Case):
         repo = Repo(self.base, "p")
         repo.init("a")
         lines = repo.read(f"{FOLDER}/.gitignore").split()
-        self.ok(lines == ["private/", "drafts/", "proposals/", "backup/", "work/"], "not shared: work too", lines)
+        self.ok(lines == ["private/", "drafts/", "proposals/", "backup/", "work/", "skills/"],
+                "not shared: work and skills too", lines)
         repo.write(f"{FOLDER}/project.md", "Plan shared: yes\n")
         repo.init("b")
         lines = repo.read(f"{FOLDER}/.gitignore").split()

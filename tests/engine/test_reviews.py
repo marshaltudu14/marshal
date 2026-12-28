@@ -3,8 +3,11 @@
 
 import json
 import unittest
+from unittest import mock
 
 from harness import FOLDER, Case, Repo, Transcript, posix
+
+import merging
 
 ALL = "backend database frontend security scalability P1-shop P2-school P3-factory"
 
@@ -18,6 +21,12 @@ class Reviews(Case):
         repo.commit("work")
         run = repo.init("rv")
         says("heartbeat", "beat", me=run)
+        says("bind", "s", run, me=run)
+        person = {"state": "APPROVED", "author": {"login": "maria"}}
+        approved = mock.patch.object(merging, "view", lambda args, cwd: {
+            "reviewDecision": "APPROVED", "latestReviews": [person]})
+        approved.start()  # so that only the wave is in question below
+        self.addCleanup(approved.stop)
 
         def pr(command, tool="Bash", cwd=None):
             return repo.hook(tool, "s", {"command": command}, **({"cwd": cwd} if cwd else {}))

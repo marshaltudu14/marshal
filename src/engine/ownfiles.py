@@ -1,0 +1,29 @@
+"""The files the gates rest on: a run's own copy of the package, and which session it binds."""
+
+from __future__ import annotations
+
+from layout import norm
+from names import FOLDER
+from shelltargets import changed
+
+_PINNED = "/pinned/"
+_BINDING = "/orchestration/.sid-"
+
+
+def _pinned(path: str) -> bool:
+    p = norm(path) + "/"
+    return f"/{FOLDER.lower()}/private/runs/" in p and _PINNED in p
+
+
+def touched(tool: str, call: dict, command: str, cwd: str) -> str:
+    """Why a call may not change what it changes, "" when it may."""
+    if tool in ("Edit", "Write"):
+        path = str(call.get("file_path") or "")
+        hit = _pinned(path) or _BINDING in norm(path)
+    else:
+        hit = bool(command) and ("pinned" in command or ".sid-" in command) and any(
+            changed(command, cwd, [], [], under=part) for part in (_PINNED.rstrip("/") + "/", _BINDING))
+    if not hit:
+        return ""
+    return ("This changes a file the checks of this run rest on. Leave it as it is. To end the checks, the "
+            "user asks to leave the run, or the run is closed.")

@@ -25,6 +25,9 @@ part-of: orchestrate
 7. Its folder: open work handed to the Board, lasting content to the product document or rulings, the
    feature and its milestones closed with `state: done`, run leftovers deleted. The Board row says `merged`
    and its blockers go.
+8. What it taught: skills written or deleted
+   ([`../01-protocol/sop-12-skills.md`](../01-protocol/sop-12-skills.md)), and `orch lesson check` clean
+   ([`../01-protocol/sop-11-lessons.md`](../01-protocol/sop-11-lessons.md)).
 
 ## End of session
 

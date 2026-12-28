@@ -15,8 +15,13 @@
     "milestonesIndex": 1000,
     "finding": 3000,
     "milestone": 7000,
-    "agentReport": 8000
+    "agentReport": 8000,
+    "skill": 8192,
+    "skillsIndex": 4000,
+    "lesson": 1024
   },
+  "lessonsPerPrompt": 2048,
+  "openTextLessons": 40,
   "openMilestones": 2,
   "claimMaybeFreeDays": 5,
   "stepFileWords": 1500

@@ -15,7 +15,9 @@ No pull request without this walk and a green review wave ([`review-rounds.md`](
 
 Every milestone walks the flows, roles and states **it** adds or changes, before it commits; a walk is never
 deferred to a later one. The last milestone touching a surface also walks the finished surface. It is walked on
-every surface of the project's kinds, and each kind's `checked` and `proofs` (`kind.json`) are owed here; the
+every surface of the project's kinds, or with no screen on `use`: run it as its user does (the command with
+good and bad input, a small program that calls it, the game played), where "route" below reads as that act.
+Each kind's `checked` and `proofs` (`kind.json`) are owed here; the
 requirements are read in `requirements.md` in full. Only a
 milestone with nothing reachable changed (no route, right, state, text or data) writes `QA: N/A — internal,
 reason`. In doubt it is walked.

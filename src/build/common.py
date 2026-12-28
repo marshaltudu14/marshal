@@ -106,6 +106,21 @@ def agent_files(src):
     return [p for p in files if p.name != "README.md"]
 
 
+ROLES = ("builder", "reader", "other")
+
+
+def roles(src):
+    """Who builds and who reads, for the engine, from each agent's role."""
+    found = {"builders": [], "readers": []}
+    for path, fields, _ in agents(src):
+        role = fields.get("role")
+        if role and role not in ROLES:
+            raise BuildError("%s: unknown role %s" % (path, role))
+        if role in ("builder", "reader"):
+            found[role + "s"].append(fields["name"])
+    return found
+
+
 def agents(src):
     """(path, fields, body) of every agent, one per name."""
     seen = {}

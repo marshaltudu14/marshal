@@ -18,11 +18,12 @@ This file only routes. Paths are relative to the package's `core/`; a run reads 
 
 | The user | You |
 |---|---|
-| types `{{command}}` with no words | say where the work stands and offer to carry on; with no work, ask what is wanted |
+| types `{{command}}` with no words | say where the work stands and offer to carry on, or ask what is wanted |
 | types it with words | do the work: **Intake** |
-| asks for fitting work without typing it, and you loaded this yourself | say so in one line; ask before starting a run |
-| comes back after a break, compaction, restart or handoff | carry on by yourself: [RESUME](RESUME.md) |
+| asks for fitting work untyped, and you loaded this yourself | say so in one line; ask before starting a run |
+| is back after a break, compaction, restart or handoff | carry on by yourself: [RESUME](RESUME.md) |
 | says `setup` after it | run [`setup/step.md`](setup/step.md), also again |
+| says to leave the run | `orch allow leave "<their words>"` |
 
 With no project facts, find them yourself (`05-stages/step-0-ground.md`); no product document: offer
 setup once. A one-line fix goes the way of the steps too. No run starts without Python for the engine.
@@ -32,9 +33,9 @@ setup once. A one-line fix goes the way of the steps too. No run starts without 
 - **At the start of every step, read its file**, also when you read it earlier in this session. Say which
   step you are in and add a `READ:` line naming what you opened.
 - Read what the table names, nothing beside it. Follow the file's `→ NEXT`. If none of its conditions
-  fits, say so instead of choosing one.
-- The files outrank this router and your memory. A missing file stops you. You read the tree during a run;
-  you do not change it.
+  fits, say so; choose none.
+- The files outrank this router and your memory. A missing file stops you. During a run you read the tree,
+  never change it.
 - After a compaction, restart or handoff, read [RESUME](RESUME.md) before you reply, dispatch or edit. Held
   by the hook.
 - The Board's `NOW:` line names the current step and its file, as `§<n> <step> → <path>`. Change it when the
@@ -68,7 +69,7 @@ setup once. A one-line fix goes the way of the steps too. No run starts without 
     `00-core/rules/git-and-release.md`
 12. **Keep going; stop only to ask a question.** `00-core/rules/autonomy-and-stopping.md`
 
-Run files (Board, plan, milestone, ledger) hold only the run's own matter and never repeat a rule. Written with the edit tool: `05-stages/board/board.md`.
+Run files (Board, plan, milestone, ledger) hold only the run's own matter, no rule twice. Written with the edit tool: `05-stages/board/board.md`.
 
 ## The chain of work
 
@@ -115,7 +116,7 @@ commit → reground → the next. All committed, the feature ships. A layer or s
 | The moment | Open now |
 |---|---|
 | A message from the user arrives | `00-core/rules/business-authority.md` (first section) |
-| About to write a delegation prompt | `01-protocol/sop-4-delegation-template.md` (with the brief it carries) |
+| About to write a delegation prompt | `01-protocol/sop-4-delegation-template.md` (with its brief) |
 | Choosing which agent, or what to tell it beyond the template | `06-team/roster.md` · `06-team/delegation-craft.md` |
 | Cutting work into parallel waves | `06-team/wave-dispatch.md` |
 | A report came in | `01-protocol/sop-6-gate-record.md` (return shapes: `01-protocol/sop-5-return-formats.md`) |
@@ -148,6 +149,6 @@ First request (empty here: the words after the command):
 > $ARGUMENTS
 
 It seeds the first feature. More may come at any time; each begins at §1.5, and you decide at §5 whether it
-runs now in its own tree or waits behind one it would collide with. Later words of the user enter the
+runs now in its own tree or waits behind one it collides with. Later words of the user enter the
 plan at the level they change (BRD, PRD, milestones, tasks), resetting what they invalidate. Run to
 completion: every feature reviewed green, merged and torn down.

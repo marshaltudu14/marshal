@@ -1,10 +1,11 @@
-"""New folder: a made-up kind and tool, added to a copy, build with no other change."""
+"""New folder: a made-up kind (with its own agent and skill) and tool, added to a copy, build with
+no other change."""
 
 import json
 import tempfile
 from pathlib import Path
 
-from . import NotThere, manifests, need, use_build
+from . import NotThere, manifests, need, skills, use_build
 from .generated import copy_package
 
 TITLE = "New folder"
@@ -20,12 +21,21 @@ GENERATOR = (
 )
 
 
+SKILL_ID = "made-up-zz-skill"
+AGENT_ID = "made-up-zz-builder"
+AGENT = ("---\nname: %s\ndescription: Made up.\nrole: builder\ntier: default\n"
+         "title: made-up builder\nstage: develop\n---\n\nMade up.\n" % AGENT_ID)
+SKILL = ("---\nname: %s\ndescription: Made up.\nlicense: Not yet chosen\nmetadata:\n"
+         "  agents: %s\n---\n\nMade up.\n" % (SKILL_ID, AGENT_ID))
+
+
 def made_up_kinds():
     """One kind with no screen, and one with a surface no other kind has."""
     return [{
         "$schema": "../../../schema/kind.schema.json", "id": name, "title": "Made-up " + name,
         "summary": "A made-up kind.", "signs": [{"file": "*.zz"}], "checked": [], "readers": [],
         "proofs": [], "surfaces": surfaces, "fallsAway": [], "questions": [], "standards": [],
+        "skills": [SKILL_ID],
     } for name, surfaces in ((ID, []), (OWN_ID, [SURFACE]))]
 
 
@@ -43,10 +53,12 @@ def _add(root):
     }
     folders = [(root / "src" / "kinds" / kind["id"], {"kind.json": json.dumps(kind)})
                for kind in made_up_kinds()]
+    folders.append((root / "src" / "kinds" / ID / "agents", {AGENT_ID + ".md": AGENT}))
+    folders.append((root / "src" / "library" / SKILL_ID, {"SKILL.md": SKILL}))
     folders.append((root / "src" / "tools" / ID,
                     {"tool.json": json.dumps(tool), "generate.py": GENERATOR}))
     for folder, files in folders:
-        folder.mkdir(parents=True)
+        folder.mkdir(parents=True, exist_ok=True)
         for name, content in files.items():
             (folder / name).write_bytes(content.encode("utf-8"))
 
@@ -69,7 +81,7 @@ def run(root):
             report = build.build(copy)
         except BuildError as error:
             return ["the build fails: %s" % str(error).replace(str(copy.resolve()), ".")]
-        found = [line for line in manifests.run(copy) if ID in line]
+        found = [line for line in manifests.run(copy) + skills.run(copy) if ID in line]
         if not (copy / "dist" / ID / "made.txt").is_file():
             found.append("the made-up tool was not built")
         others = [p for p in (copy / "dist").iterdir() if p.name != ID]
@@ -79,6 +91,11 @@ def run(root):
             for kind in (ID, OWN_ID):
                 if not (other / "kinds" / kind / "kind.json").is_file():
                     found.append("dist/%s does not carry the made-up kind %s" % (other.name, kind))
+            if not (other / "library" / SKILL_ID / "SKILL.md").is_file():
+                found.append("dist/%s does not carry the made-up skill" % other.name)
+            listed = other / "core" / "roles.json"
+            if not listed.is_file() or AGENT_ID not in json.loads(listed.read_text("utf-8"))["builders"]:
+                found.append("dist/%s does not count the made-up kind's builder" % other.name)
         if report.missing:
             found += [line for line in report.missing if line.startswith(ID)]
         return found

@@ -7,6 +7,7 @@ that tool's format. Front matter:
 |---|---|
 | `name`, `description` | id, and when to send this agent |
 | `tier` | `default` or `strong` |
+| `role` | `builder`, `reader` or `other`; the engine counts hand-ins and readers by it |
 | `title` | the plain job, as a person would say it: "security reviewer" |
 | `stage` | `strategy`, `plan`, `architect`, `develop` or `review` |
 

@@ -28,7 +28,8 @@ part-of: {{command}}
 ## Kinds of project
 
 `kinds:` in the project facts, confirmed by the user once, is not detected again. With no `kinds:` line, find
-them from the `signs` of each `kinds/*/kind.json`, confirm them in one line and write them there. Read
+them from the `signs` of each `kinds/*/kind.json`, confirm them in one line and write them there; when none
+fits, write `kinds: []`. Read
 `kinds/<id>/kind.json` of the package for each one:
 
 - `checked` is what "checked" means here, `proofs` what must be shown, `readers` who reads besides the usual
@@ -38,6 +39,8 @@ them from the `signs` of each `kinds/*/kind.json`, confirm them in one line and 
 - A kind adds. It never removes the core: brief, decisions, delegation, reading the change, proof, review
   wave, security where data, money or rights are touched, the user's word before a release.
 - No kind matches: say so, ask what "checked" means here and write it in the project facts.
+- No screen (a tool typed at a command line, code other programs call, a game no kind covers): the surface is
+  `use`. The product is run and looked at as its user does, and no web or phone look is owed.
 - A kind named in the facts but missing from the package: the run does not start; say why.
 
 ## An older copy of this workflow

@@ -21,6 +21,8 @@ from hooks import FOLDER, New, Old, posix
 from made_up import ALL_SESSIONS, said
 
 RECORDED = Path(__file__).with_name("recorded.json")
+# What the old hook said outside a run. The package is optional and says nothing there (owner's decision).
+OUTSIDE_A_RUN = {"stops: stop of an unbound session"}
 
 
 def plain(words: str, side) -> str:
@@ -82,6 +84,8 @@ def compare(old: dict, new: dict) -> tuple[list[str], list[str]]:
 
         weaker = (was["decision"] and now["decision"] != was["decision"]) or \
                  (not was["decision"] and was["words"] and remarks_of(now) < remarks_of(was) and not now["decision"])
+        if name in OUTSIDE_A_RUN:
+            weaker = bool(now["words"])  # here a word from the new hook is the fault
         stronger = not was["words"] and now["words"]
         same = "same" if was["words"] == now["words"] else "differ"
         lines.append(f"{kind(was):<14}{kind(now):<14}{same:<8}{name}" + ("   <-- LOST" if weaker else ""))

@@ -1,0 +1,75 @@
+"""The check before a tool call: the gates, the decision cards, pull requests and file overlap."""
+
+import json
+import sys
+from pathlib import Path
+
+import facts as runfacts
+from allowing import log
+from binding import bound_run
+from brief import brief_check
+from claims import overlap_remark
+from judge import check
+from names import COMMAND
+from prcheck import pr_check
+from repo import root
+
+def _gate_check(r: Path, payload: dict, oid: str) -> tuple[str, list[str]]:
+    """(refusal, remarks) of the workflow's gates."""
+    try:
+        sid = str(payload["session_id"]).strip()
+        facts = runfacts.of(r, oid, sid, str(payload.get("transcript_path") or ""))
+        if not facts:
+            return "", []
+        _, why, notes = check(payload, facts)
+        return why, notes
+    except Exception as error:
+        log(r, "", "error", "let through", repr(error))
+        return "", []
+
+
+def cmd_guard(args) -> None:
+    """PreToolUse. Silent outside a run. It refuses only the kinds of allowing.KINDS; overlap and the other remarks never
+    block. A hook that can block can halt all work when it misbehaves, so every error lets the call through."""
+    try:
+        payload = json.load(sys.stdin)
+    except Exception:
+        return
+    try:
+        oid = bound_run(payload)
+        if not oid:
+            return
+        r = root()
+        refusal, notes = _gate_check(r, payload, oid)
+        reminder = show = None
+        if not refusal:
+            refusal, reminder, show = brief_check(payload)
+        refusal = refusal or pr_check(payload)
+        if refusal:
+            print(json.dumps({
+                "hookSpecificOutput": {
+                    "hookEventName": "PreToolUse",
+                    "permissionDecision": "deny",
+                    "permissionDecisionReason": refusal,
+                }
+            }))
+            return
+        if reminder:
+            notes.append(reminder)
+        if not payload.get("agent_id"):
+            overlap = overlap_remark(r, str((payload.get("tool_input") or {}).get("file_path") or ""),
+                               str(payload.get("session_id") or ""))
+            if overlap:
+                notes.append(overlap)
+        out = {}
+        if show:
+            out["systemMessage"] = show
+        if notes:
+            out["hookSpecificOutput"] = {
+                "hookEventName": "PreToolUse",
+                "additionalContext": f"{COMMAND.upper()}: " + "\n".join(notes[:2]),
+            }
+        if out:
+            print(json.dumps(out))
+    except Exception:
+        return

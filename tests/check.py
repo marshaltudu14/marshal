@@ -12,9 +12,10 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 from checks import (NotThere, generated, manifests, neutral, new_folder, nothing_lost,  # noqa: E402
-                    private, slices, team_table_matches, text)
+                    private, skills, slices, team_table_matches, text)
 
-CHECKS = (manifests, neutral, team_table_matches, generated, new_folder, text, nothing_lost, private)
+CHECKS = (manifests, neutral, team_table_matches, generated, new_folder, text, skills,
+          nothing_lost, private)
 LABELS = {"passed": "PASS", "failed": "FAIL", "not there yet": "NOT THERE YET"}
 SHOWN = 40
 

@@ -13,6 +13,10 @@ part-of: {{command}}
 
 A coding tool that installs the package also installs its hooks: then **Copy** and **Hooks** are not needed.
 
+It works only when you call it. Installed, its hooks do nothing until a session runs a run: nothing is
+refused or said, whether or not `{{folder}}/` is committed and whoever else has a run open. Say you leave the
+run, or close it, and the checks end.
+
 ## Copy (by hand installation only)
 
 The package's `core/`, `kinds/` and `engine/` folders, the router as the tool's command, and the agents into

@@ -62,6 +62,7 @@ def changes_repository(sub: str, args: list[str]) -> bool:
 
 def runs(command: str, pattern: str):
     """A match of `pattern` where a command is run, not where it is only named."""
-    return re.search(r"(?:^|[;&|\n(])\s*(?:\w+=\S*\s+)*(?:(?:\w*np[mx]|node|yarn|bunx|sh|bash)\s+"
-                     r"(?:(?:run|exec|--\S+(?:\s+\S+)?)\s+)*)?(?:\./)?[\w./-]*?(?:" + pattern + ")",
+    return re.search(r"(?:^|[;&|\n(])\s*(?:(?:sudo|time|env|nohup|then|do|else|(?:uv|poetry|pipenv)\s+run|bundle\s+exec|"
+                     r"python[\d.]*\s+-m|py\s+-m|\w+=\S*)\s+)*(?:(?:\w*np[mx]|node|yarn|bunx|sh|bash)\s+"
+                     r"(?:(?:run|exec|dlx|--\S+(?:\s+\S+)?)\s+)*)?(?:\./)?[\w./-]*?(?:" + pattern + ")",
                      mask(command))

@@ -1,0 +1,109 @@
+"""A run keeps the version it started with: its own copy of the steps, kinds and engine."""
+
+import hashlib
+import re
+import shutil
+from pathlib import Path
+
+import kinds
+from layout import run_dir
+from names import FOLDER, PACKAGE
+from package import manifest, root
+from project import values
+from repo import root as coord
+from say import die
+from store import read_json, write_json
+
+FORMAT = 1  # the newest shape of project files this engine knows
+PARTS = ("core", "kinds", "library", "engine")
+NOT_COMMITTED = ("private/", "drafts/", "proposals/", "backup/")
+PLAN = ("work/", "skills/")  # committed only where the plan is shared
+
+
+def check(home: Path) -> None:
+    """Stop before a run starts on a project this package cannot serve."""
+    declared = values("format")
+    found = re.match(r"\d+", declared[0]) if declared else None
+    if found and int(found.group(0)) > FORMAT:
+        die(f"this project's files are newer than the installed {PACKAGE}: update the package, "
+            f"then start the run again")
+    unknown = [k for k in kinds.declared() if k not in kinds.known()]
+    if unknown:
+        die(f"the project facts name the kind '{unknown[0]}', which this version of {PACKAGE} does not "
+            f"have (it has: {', '.join(kinds.known()) or 'none'}). The run does not start: update the "
+            f"package or correct the 'kinds:' line.")
+
+
+def ignore(home: Path) -> None:
+    """Keep what is private, and work that is not shared, out of commits."""
+    folder = home / FOLDER
+    folder.mkdir(parents=True, exist_ok=True)
+    shared = values("Plan shared")
+    ours = list(NOT_COMMITTED) + ([] if shared and shared[0].lower().startswith("yes") else list(PLAN))
+    path = folder / ".gitignore"
+    before = path.read_text(encoding="utf-8").splitlines() if path.is_file() else []
+    lines = ours + [l for l in before if l not in (*NOT_COMMITTED, *PLAN)]
+    if lines != before:
+        path.write_bytes(("\n".join(lines) + "\n").encode("utf-8"))
+
+
+def _engine_mark() -> str:
+    mark = hashlib.sha256()
+    for path in sorted((root() / "engine").rglob("*")):
+        if path.is_file() and "__pycache__" not in path.parts:
+            mark.update(path.name.encode() + path.read_bytes().replace(b"\r\n", b"\n"))
+    return mark.hexdigest()[:12]
+
+
+def _changes(version: str) -> list[str]:
+    """Said on the first run on a new version."""
+    seen = coord() / "version"
+    before = read_json(seen, None)
+    current = {"version": version, "engine": _engine_mark()}
+    if before == current:
+        return []
+    write_json(seen, current)
+    if not before:
+        return []
+    changed = "yes" if before.get("engine") != current["engine"] else "no"
+    return [f"{PACKAGE}: first run on version {version} (before: {before.get('version')}). "
+            f"Programs that run on your computer changed: {changed}. See the release notes of "
+            f"{version} for what is new."]
+
+
+def _pin(run: Path) -> None:
+    pinned = run / "pinned"
+    if pinned.exists():
+        return
+    half = run / "pinned.tmp"
+    shutil.rmtree(half, ignore_errors=True)
+    for part in PARTS:
+        if (root() / part).is_dir():
+            shutil.copytree(root() / part, half / part, ignore=shutil.ignore_patterns("__pycache__"))
+    for names in (root() / "name.json", root().parent / "name.json"):
+        if names.is_file():  # an unbuilt tree takes its names from name.json
+            shutil.copy2(names, half / "name.json")
+            break
+    half.replace(pinned)
+
+
+def start(home: Path, oid: str) -> list[str]:
+    """Make the run's folder and copy; the words to say about its version."""
+    run = run_dir(home, oid)
+    run.mkdir(parents=True, exist_ok=True)
+    ignore(home)
+    version, tool = manifest()
+    said = _changes(version)
+    _pin(run)
+    kept = read_json(run / "run.json", None)
+    if not kept:
+        write_json(run / "run.json", {"version": version, "tool": tool})
+    elif kept.get("version") != version:
+        said.append(f"{PACKAGE}: this run keeps version {kept.get('version')}; the installed one is "
+                    f"{version}. Agent definitions follow the installed version after a restart.")
+    return said
+
+
+def close(home: Path, oid: str) -> None:
+    for name in ("pinned", "pinned.tmp"):
+        shutil.rmtree(run_dir(home, oid) / name, ignore_errors=True)

@@ -4,7 +4,8 @@
 
 Copy to `{{folder}}/project.md` and fill it. The workflow is the same in every repository; what is true only
 here is in that file. Do not copy what the project's instruction file already holds: link to it. Keep the
-headings. A heading that does not apply says "N/A, because <reason>". A `<...>` value is ignored. Setup adds
+headings. A heading that does not apply says "N/A, because <reason>". A `<...>`, `[unknown]` or "N/A" value is
+ignored. Release branches and commands add to the usual ones and never replace them. Setup adds
 `kinds:` and `Plan shared: yes | no` at the top ([`setup/templates.md`](setup/templates.md)).
 
 ## Product and business document
@@ -68,6 +69,11 @@ Uncommitted files: <number, 60 without this line>
 ## Standing rules of this project's owner
 
 - <what the owner has ruled, and what always needs the owner's word>
+
+## Skills of this project
+
+<only where a shipped skill is replaced or unwanted, one line each: `skill <id>: <path> | none`; the
+project's own skills need no line>
 
 ## Words that must never appear in the workflow
 

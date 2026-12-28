@@ -471,6 +471,8 @@ in both: `05-stages/review-rounds.md` asks for them, no program does.
 
 ## Differs on purpose
 
+- Outside a run started by its command the new one refuses and says nothing; the old one also held other
+  sessions. Exceptions count only in the user's own words; releases and merges are held more widely.
 - After a context reset the new one names every feature's open milestones, and lists plan and reviews of the
   current feature only; the old one had every feature's read.
 - Run files under `.spadr/work/` stay and can be shared; finished entries are closed (`state: done`), where

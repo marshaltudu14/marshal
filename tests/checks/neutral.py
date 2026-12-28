@@ -1,4 +1,7 @@
-"""Neutral core: the core and the agents name no tool and no kind of project."""
+"""Neutral core: the core and the agents name no tool and no kind of project; a skill names no tool.
+
+A kind whose id or title is one ordinary word (a library, say) is found only where the text means
+the kind, so that the word itself stays free. A file's name is not the kind's."""
 
 import json
 import re
@@ -7,22 +10,39 @@ from pathlib import Path
 from . import files, need, read, word
 
 TITLE = "Neutral core"
+FILE_NAME = re.compile(r"[\w./-]*[\w-]\.(?:md|py|json|sh|toml|yaml|yml)\b")
+
+
+def _kind_patterns(kind):
+    """(pattern, whether file names are taken out of the line first)."""
+    for key in ("id", "title"):
+        text = kind.get(key)
+        if not text:
+            continue
+        name = re.escape(text)
+        yield re.compile(r"`%s`|\bkinds/%s(?![A-Za-z0-9-])|(?<![A-Za-z0-9-])%s (?:kind|project)s?\b"
+                         % (name, name, name), re.I), False
+        if re.search(r"[ -]", text):
+            yield re.compile(word(text), re.I), True
+
 
 
 def run(root):
     root = Path(root)
     need(root, "src/core/router.md")
-    patterns = []
+    tools = []
     for path, _ in files(root, "src/tools", pattern="tool.json"):
-        patterns += [re.compile(p) for p in json.loads(read(path)).get("forbiddenInCore", [])]
+        tools += [(re.compile(p), False) for p in json.loads(read(path)).get("forbiddenInCore", [])]
+    kinds = []
     for path, _ in files(root, "src/kinds", pattern="kind.json"):
-        kind = json.loads(read(path))
-        patterns += [re.compile(word(kind[key]), re.I) for key in ("id", "title") if kind.get(key)]
+        kinds += _kind_patterns(json.loads(read(path)))
     found = []
-    for path, name in files(root, "src/core", "src/agents"):
-        for number, line in enumerate(read(path).split("\n"), 1):
-            for pattern in patterns:
-                match = pattern.search(line)
-                if match:
-                    found.append("%s:%d: %s" % (name, number, match.group(0)))
+    for folders, patterns in ((("src/core", "src/agents"), tools + kinds), (("src/library",), tools)):
+        for path, name in files(root, *folders):
+            for number, line in enumerate(read(path).split("\n"), 1):
+                bare = FILE_NAME.sub(" ", line)
+                for pattern, without_files in patterns:
+                    match = pattern.search(bare if without_files else line)
+                    if match:
+                        found.append("%s:%d: %s" % (name, number, match.group(0)))
     return found

@@ -87,7 +87,7 @@ def brief_check(payload: dict) -> tuple[str | None, str | None, str | None]:
             if bare(call.get("subagent_type")) in LOOKUP_AGENTS:
                 return nothing
             text = str(call.get("prompt") or "")
-            if needs_brief(call) and not take_allow(r, "brief"):
+            if needs_brief(call) and not take_allow(r, "brief", str(payload.get("transcript_path") or "")):
                 log(r, "", "brief", "refused", "builder without a brief")
                 return (
                     "This builder has no business brief and mends nothing. Put the brief between "

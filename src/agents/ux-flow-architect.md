@@ -2,6 +2,7 @@
 name: "ux-flow-architect"
 description: "Send first in design work, to turn a settled requirement into journeys, interaction rules and states. What the business needs is business-planner; screen structure is ui-architect."
 tier: default
+role: other
 title: "journey designer"
 stage: plan
 ---
@@ -55,6 +56,9 @@ repository state, database or configuration; start or stop no server; run no tes
 did not check. Message the lead at once with what cannot wait. If your brief gives a channel ID, read the channel
 before calling work missing (`inbox`, with the command your brief gives). Use the skills you have that fit and
 name them.
+
+**Skills and lessons.** Read the skills your brief names and keep the lessons it quotes; the project's own win.
+Report what cost time and will come again, or what you did the same way twice, so that it can be written down.
 
 ## Mode
 

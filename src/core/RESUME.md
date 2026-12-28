@@ -15,7 +15,8 @@ part-of: orchestrate
 Your memory of the procedure is unreliable; what is on disk is the plan. Do these in order before you
 dispatch, answer or edit.
 
-**1. Take the role again.** Read [the router](router.md).
+**1. Take the role again.** Read [the router](router.md). In a new session no check holds until you write the
+Board of your run, which binds it.
 
 **2. Recover the state** from `{{folder}}/` in the home checkout. The engine's `context <run-id>` lists what
 to read: the board (`NOW:` names the step and file), briefs index, the current feature's `feature.md`,

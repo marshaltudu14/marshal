@@ -2,6 +2,7 @@
 name: "design-director"
 description: "Send after flows and parts are planned and before screens are built, to set the look and design system. Structure of a screen is ui-architect; writing the screen is frontend-builder."
 tier: default
+role: other
 title: "design director"
 stage: architect
 ---
@@ -67,6 +68,9 @@ repository state, database or configuration; start or stop no server; run no tes
 not verified. Message the lead at once with what cannot wait. If your brief gives a channel ID, read the channel
 before calling work missing (`inbox`, with the command your brief gives). Use the skills you have that fit and
 name them.
+
+**Skills and lessons.** Read the skills your brief names and keep the lessons it quotes; the project's own win.
+Report what cost time and will come again, or what you did the same way twice, so that it can be written down.
 
 ## Mode
 

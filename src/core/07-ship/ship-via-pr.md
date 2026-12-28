@@ -9,7 +9,8 @@ part-of: orchestrate
 
 > **Read when:** [`../05-stages/step-14.7-feature-ship.md`](../05-stages/step-14.7-feature-ship.md) is
 > satisfied. You do the git work; reviewing is delegated. A repository without a pull-request host writes
-> `PR: N/A` and merges only with the wave green.
+> `PR: N/A` and merges only with the wave green and the user's word. **No remote:** skip the fetch and push;
+> `pr-reviewer` reads the branch against the local base, and you merge there on that word.
 
 1. **Commit** only this feature, in its tree (`git -C <tree> …`, branch checked).
 2. **`§12.5` sync and check again:** [`../02-coordination/phases/f-h-sync.md`](../02-coordination/phases/f-h-sync.md),
@@ -28,14 +29,15 @@ part-of: orchestrate
    again; a repair reopens the units it touched ([`../05-stages/review-rounds.md`](../05-stages/review-rounds.md)).
 7. **Freshness at the moment of merging** and merge order:
    [`../02-coordination/phases/i-l-merge.md`](../02-coordination/phases/i-l-merge.md).
-8. **Merge and release** as the repository's convention says. Migrations reach deployed databases only
+8. **Merge and release** as the repository's convention says. A merge needs a person's approval on the pull
+   request or the user's word: wait for the approval where people review, answer their comments, else ask. Migrations reach deployed databases only
    through the pipeline or with the user's word
    ([`../00-core/rules/git-and-release.md`](../00-core/rules/git-and-release.md)); check beforehand that yours
    sort above the base's newest and that none redefines what a landed one changed. After the merge, look that
    the base holds it and that the migration step succeeded.
 
-Held by the hook: the green wave, and a push to a release branch without the user's word. The rest: nobody
-but you.
+Held by the hook: the green wave; a merge without a person's approval or the user's word; a release or
+deployment without that word. The rest: nobody but you.
 
 ## → NEXT
 

@@ -50,9 +50,11 @@ def _segments(command: str):
         start = cut.end() if cut else end
 
 
-def changed(command: str, cwd: str, removed: list[Path], rewritten: list[Path]) -> list[Path]:
+def changed(command: str, cwd: str, removed: list[Path], rewritten: list[Path],
+            under: str = "") -> list[Path]:
     """The files the command changes: `removed` when written, moved or deleted; `rewritten` only when
-    written, since moving or deleting those is held elsewhere."""
+    written, since moving or deleting those is held elsewhere. `under` is a part of a path: a change
+    of anything there, new files too, is reported as that part."""
     base = cwd or os.getcwd()
     known = {norm(os.path.normpath(str(p))): p for p in [*removed, *rewritten]}
     held = {norm(os.path.normpath(str(p))) for p in removed}
@@ -60,6 +62,8 @@ def changed(command: str, cwd: str, removed: list[Path], rewritten: list[Path]) 
 
     def hit(targets, paths=known, exact=False):
         for target in targets:
+            if under and under in target + "/" and Path(under) not in found:
+                found.append(Path(under))
             for path, real in known.items():
                 if path in paths and (path == target or not exact and _covers(target, path)) and real not in found:
                     found.append(real)

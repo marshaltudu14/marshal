@@ -49,7 +49,7 @@ ledger, a wave file or an open finding.
 |---|---|---|---|
 | `feature.md` | every gate of the feature | nothing owed | refused; with `dropped: <the user's words, YYYY-MM-DD>` in the head it passes and is remarked with what is left undone |
 | a milestone | its open work at a stop, its gates | every box ticked or `N/A`, every gate with its record, every page looked at; never by a shell command while the feature owes | refused; `orch allow close "<the user's words>"` lets one through, and is logged |
-| a finding | its hold on closing the feature | the last wave of its scope, recorded after it, is green | remarked |
+| a finding | its hold on closing the feature | its head says `lesson: <file under lessons/>` or `lesson: none, <why>`, and the last wave of its scope, recorded after it, is green | refused without the lesson line (`orch allow close "<the user's words>"` lets one through); remarked without the wave |
 | a brief or decision | no gate; it leaves the lists | the lead | remarked |
 
 ## Record by record
@@ -84,6 +84,7 @@ ledger, a wave file or an open finding.
 | Ledger is absent | no `REVIEWS.md` | no `ledger.md` | same refusal |
 | Open findings | `## Open findings` lines | finding files | `kind: finding`, `scope:`, `severity:`, `# <one line>`; open until `state: done` |
 | Not faults | `## Not faults` lines | files | `kind: not-a-fault`, `# <what, and why not>` |
+| What a finding taught | none | `work/lessons/<fault>.md`, `private/lessons/<fault>.md` until mended | `# <what goes wrong>`, `held: guard <path>\|hook\|text`, `applies:`, `from:`, `until:`, the rule; a hook lesson adds `refuse-command: <text>` or `refuse-write: <path pattern> :: <text>` with `refused:` and `passes:` examples, a text lesson `no-check: <why>`. Hook lessons are refused in a run (`orch allow lesson "<the user's words>"` lets one call pass); one that fails its examples or cannot be read is not applied, and that is said. `orch lesson check` holds the limits |
 | Business brief in a file | `BRIEFS.md` | `work/briefs/*.md` | Edit or Write of such a file: a new `BUSINESS BRIEF BB-<nn>` title is checked and its card shown; the brief runs to the first blank line; `example` and `because` required |
 | A builder's prompt names a decision | `BUSINESS BRIEF`, `BB-<nn>`, `SERVES:`, `NO DECISION:`, `BRIEFS.md`, a brief file path | the same | `briefs/<date>-<name>.md` already matches; keep `BRIEFS.md` too |
 | Coverage | `COVERAGE:` lines | `requirements.md`, `plan.md`, `board.md` | **no program reads it**, today or now |

@@ -27,6 +27,9 @@ part-of: orchestrate
    task list cut into waves; else write the failing condition in `SEAT 2:`.
 8. **Clean:** write the commit range on the milestone's plan row, move what is owed into the plan, close the
    milestone file (`state: done`), delete its old tasks, agent briefs and reports ([`board/board.md`](board/board.md)).
+9. **Keep what it taught:** write or replace the project skill owed
+   ([`../01-protocol/sop-12-skills.md`](../01-protocol/sop-12-skills.md)) and tell the user; run
+   `orch lesson check` ([`../01-protocol/sop-11-lessons.md`](../01-protocol/sop-11-lessons.md)).
 
 A milestone with a page unlooked cannot be closed: held by the hook. The rest: nobody holds this but you.
 

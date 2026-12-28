@@ -15,7 +15,8 @@ _PATTERNS = (("board", r"private/runs/[^/]+/board\.md"), ("agentReport", r"priva
              ("projectFacts", r"project\.md"), ("brief", r"work/briefs/[^/]+\.md"),
              ("requirement", r"work/[^/]+/feature\.md"), ("plan", r"work/[^/]+/plan\.md"),
              ("milestone", r"work/[^/]+/milestones/[^/]+\.md"),
-             ("finding", r"(?:work/[^/]+/reviews|private/findings/[^/]+)/(?!ledger\.md|[^/]*-wave-)[^/]+\.md"))
+             ("skill", r"skills/[^/]+/skill\.md"), ("lesson", r"(?:work|private)/lessons/[^/]+\.md"),
+             ("finding",r"(?:work/[^/]+/reviews|private/findings/[^/]+)/(?!ledger\.md|[^/]*-wave-)[^/]+\.md"))
 
 
 def limit_key(path: str, facts: Facts) -> str:

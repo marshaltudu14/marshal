@@ -1,0 +1,14 @@
+{
+  "name": "spadr",
+  "description": "SPADR (spader), a full dev team: Strategy, Plan, Architect, Develop, Review. Orchestrate a feature, a larger change or a bug from idea to a reviewed result, and say where such work stands. Not for a one-line fix or a question.",
+  "owner": {
+    "name": "Full Dev Team"
+  },
+  "plugins": [
+    {
+      "name": "spadr",
+      "source": "./dist/claude-code",
+      "description": "SPADR (spader), a full dev team: Strategy, Plan, Architect, Develop, Review. Orchestrate a feature, a larger change or a bug from idea to a reviewed result, and say where such work stands. Not for a one-line fix or a question."
+    }
+  ]
+}

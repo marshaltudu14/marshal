@@ -14,7 +14,7 @@ from pathlib import Path
 from names import FOLDER
 
 RUN_BOARD = re.compile(r"/" + re.escape(FOLDER) + r"/private/runs/(ORCH-[\w.-]+)/board\.md$", re.I)
-NOT_FEATURES = ("briefs", "decisions")
+NOT_FEATURES = ("briefs", "decisions", "lessons")
 
 
 def norm(path: str) -> str:

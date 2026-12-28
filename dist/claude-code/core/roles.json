@@ -1,0 +1,17 @@
+{
+  "builders": [
+    "backend-implementer",
+    "dead-code-cleaner",
+    "frontend-builder",
+    "refactor-optimizer",
+    "test-engineer"
+  ],
+  "readers": [
+    "backend-reviewer",
+    "business-validator",
+    "frontend-reviewer",
+    "pr-reviewer",
+    "security-auditor",
+    "ux-reviewer"
+  ]
+}

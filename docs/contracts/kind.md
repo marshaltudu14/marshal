@@ -19,7 +19,8 @@ nothing else: everything finds kinds by listing the folder.
 - The user confirms the kind; it is written as `kinds:` in the project facts and not detected again.
 - Several kinds add up. A look is owed on every surface of every kind of the project, and falls away only
   when **no** kind of the project has that surface. `fallsAway` explains it; it removes nothing by itself.
-- With no kind named, the surfaces are `web` and `phone`, and a page that has no such surface says `n/a`.
+- With no `kinds:` line, the surfaces are `web` and `phone`, and a page that has no such surface says `n/a`.
+- With `kinds: []`, or kinds that have no screen, the one surface is `use`: the product is run as its user does.
 - A kind adds; it never removes the core (brief, decisions, delegation, reading the change, proof, review
   wave, security where data, money or rights are touched, the user's word before a release).
 - No matching kind: say so, ask what "checked" means here, write it in the project facts.

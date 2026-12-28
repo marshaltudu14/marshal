@@ -2,6 +2,7 @@
 name: "ux-reviewer"
 description: "Send once per area, when its units are clean: all pages side by side, for one look and one language. A single unit's screens are judged by business-validator; client code by frontend-reviewer."
 tier: default
+role: reader
 title: "experience reviewer"
 stage: review
 ---
@@ -63,6 +64,9 @@ otherwise it goes under LATER.
 Read-only, inside the one tree your brief names: change no file, repository state or database; start or stop no
 server; no browser or device the brief did not hand you. Spawn no agents. Message the lead at once with what
 cannot wait, and go on. Use the skills you have that fit and name them.
+
+**Skills and lessons.** Read the skills your brief names; the project's own win. For each fault, say whether it
+could happen again and what check would refuse it.
 
 ## Mode
 

@@ -9,7 +9,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from closing import milestone_of, unlooked
+from closing import lesson_owed, milestone_of, unlooked
 from edits import written
 from facts import Facts
 from layout import all_features, done_text, head, is_done, norm, open_milestones, private, show
@@ -152,7 +152,11 @@ def _edited(tool: str, call: dict, facts: Facts) -> tuple[str, list]:
             return (f"{path.name} cannot close: {_listed(missing)}. Do and tick these, or ask the user and "
                     f"record it: orch allow close \"<what the user said>\"."), []
         return "", []
-    if where.group(1) == "private/findings" or head(path, "kind").lower() == "finding":
+    if where.group(1) == "private/findings" or head(path, "kind").lower() == "finding" \
+            or (not before and re.search(r"^kind:[ \t]*finding\b", after[:4000], re.M | re.I)):
+        owed_line = lesson_owed(after, facts)
+        if owed_line:
+            return f"{path.name} cannot close: {owed_line}", []
         if _finding_earned(path):
             return "", []
         return "", [(f"closed:{name}", "1", f"{path.name} is closed with no green review wave since: say "

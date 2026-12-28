@@ -29,16 +29,17 @@ Open [the first step](05-stages/first.md).
 """
 
 
-def agent(name, title, stage, tier="default"):
+def agent(name, title, stage, tier="default", role="other"):
     return (
         "---\n"
         'name: "%s"\n'
         'description: "Send for %s work of {{package}}."\n'
+        "role: %s\n"
         "tier: %s\n"
         "title: %s\n"
         "stage: %s\n"
         "---\n\n"
-        "You do %s work.\n" % (name, name, tier, title, stage, name)
+        "You do %s work.\n" % (name, name, role, tier, title, stage, name)
     )
 
 

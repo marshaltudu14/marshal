@@ -8,6 +8,8 @@ Leaving anything out needs the user's word.
 
 "Carried by" is a path under `src/core/`. "Refused by the hook" names today's refusals; "Nothing" means the
 rule is written but no program holds it. A tool with partial enforcement holds fewer (see its `tool.json`).
+Every refusal holds only inside a run (`00-core/rules/enforcement.md`): the package is optional, and outside a
+run nothing is refused. An exception counts only in the user's own words.
 
 | # | Rule | Carried by | Refused by the hook |
 |---|---|---|---|
@@ -20,8 +22,9 @@ rule is written but no program holds it. A tool with partial enforcement holds f
 | 7 | Honest reports: done, not done, not checked | `01-protocol/sop-5-return-formats.md`, `01-protocol/returns/`, `07-ship/final-report.md` | Nothing |
 | 8 | Everything in files | `05-stages/board/board.md`, `05-stages/artifacts/00-overview.md`, `RESUME.md` | `unread`: after a reset, nothing goes on until the files are read |
 | 9 | Enforced where the tool allows | `00-core/rules/enforcement.md`, `src/engine/` | All refusals of this table |
-| 10 | No release without the owner's word | `00-core/rules/git-and-release.md` | `release` |
+| 10 | No release without the owner's word | `00-core/rules/git-and-release.md` | `release`, also for a merge no person approved |
 | 11 | Replaced code is deleted; nothing half finished | `00-core/rules/craft-and-code.md`, `05-stages/step-10-cleanup.md` | Nothing |
+| 12 | A fault that can happen again gets a lesson, held by a check where one can be made; know-how that recurs becomes a project skill, which wins over a shipped one and no update touches | `01-protocol/sop-11-lessons.md`, `01-protocol/sop-12-skills.md` | `close`: a finding without `lesson:`. `lesson`: what a hook lesson names. Skills: nothing |
 
 `script-edit`, the eighth kind of refusal, holds the craft rule "read, then edit"
 (`00-core/rules/enforcement.md`). Small work goes the way it goes today: `05-stages/review-rounds.md` ("a
@@ -131,7 +134,8 @@ The router, `commands/orchestrate.md`, becomes `router.md`.
 
 ## Every agent of today
 
-All 18 move to `src/agents/` under the same name, with the same text.
+All 18 move to `src/agents/` under the same name, with the same text,
+plus `role` and one paragraph on skills and lessons.
 
 | Agent | Stage |
 |---|---|

@@ -2,6 +2,7 @@
 name: "ui-architect"
 description: "Send after user flows are settled to plan each screen's sections, components and states. The journeys themselves are ux-flow-architect; color, type and motion are design-director."
 tier: default
+role: other
 title: "screen architect"
 stage: architect
 ---
@@ -54,6 +55,9 @@ repository state, database or configuration; start or stop no server; run no tes
 did not check. Message the lead at once with what cannot wait. If your brief gives a channel ID, read the channel
 before calling work missing (`inbox`, with the command your brief gives). Use the skills you have that fit and
 name them.
+
+**Skills and lessons.** Read the skills your brief names and keep the lessons it quotes; the project's own win.
+Report what cost time and will come again, or what you did the same way twice, so that it can be written down.
 
 ## Mode
 

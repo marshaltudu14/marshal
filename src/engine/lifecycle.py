@@ -8,7 +8,9 @@ import sys
 import time
 from pathlib import Path
 
+import binding
 import runs
+from starthooks import shim
 from channel import channel, cmd_open, outstanding, read_pos, set_read_pos
 from claims import cmd_contracts, cmd_decisions, cmd_mergeq
 from repo import detect_base, home, root, work_state
@@ -58,6 +60,8 @@ def cmd_init(args) -> None:
                 print(f"orch: reclaiming this directory from {held} "
                       f"({lv}, not live) for {oid}", file=sys.stderr)
     mf.write_text(oid, encoding="utf-8")
+    binding.take_up(r, oid)
+    shim()
     if not (r / "read" / oid).exists():
         set_read_pos(r, oid, 0)
     if top:
@@ -179,6 +183,7 @@ def _reap_session(r: Path, oid: str) -> None:
     if top:
         runs.close(top, oid)
     session_path(r, oid).unlink(missing_ok=True)
+    binding.end(r, oid)
     (r / "heartbeat" / f"{oid}.json").unlink(missing_ok=True)
     (r / "read" / oid).unlink(missing_ok=True)
     for d in (r / "locks").iterdir():

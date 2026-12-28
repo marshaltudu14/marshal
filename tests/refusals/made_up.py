@@ -41,7 +41,7 @@ def waves(s):
     git("commit", "-qam", "work")
 
     def pr(command="gh pr create --fill"):
-        return bash(s, command, sid="other")
+        return bash(s, command)
 
     yield "pull request without a ledger", pr()
     s.command("rounds", "init", "f", "--branch", "feat/pay")

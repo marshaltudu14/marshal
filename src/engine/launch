@@ -2,6 +2,26 @@
 # Starts the engine with whichever Python 3.9 or newer is here: launch <command> [arguments]
 here=${0%[/\\]*}
 [ "$here" = "$0" ] && here=.
+# A hook does nothing where no run is open: leave before anything is started.
+case "$1" in
+    guard|stopcheck|session-start|after-reset)
+        at=$PWD
+        while [ ! -e "$at/.git" ]; do
+            up=${at%/*}
+            [ -n "$up" ] && [ "$up" != "$at" ] || exit 0
+            at=$up
+        done
+        common=$at/.git
+        if [ -f "$common" ]; then  # a worktree or a submodule names its folder here
+            read -r _ common < "$at/.git"
+            common=${common%/worktrees/*}
+            case "$common" in /*|?:*) ;; *) common=$at/$common ;; esac
+        fi
+        set -- "$1" "$common"/orchestration/sessions/*.json
+        [ -e "$2" ] || exit 0
+        set -- "$1" ;;
+esac
+
 check='import sys; sys.exit(0 if sys.version_info >= (3, 9) else 1)'
 
 for name in python3 python "py -3"; do

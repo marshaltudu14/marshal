@@ -7,12 +7,27 @@ from edits import written
 from facts import Facts
 from kinds import surfaces
 from layout import done_text, is_record, norm
+from lesson_files import folders
 from shellwords import mask
 
 _TICK = re.compile(r"^\s*- \[[xX]\]\s+(M\d+\w*)-(CHECK|G\d+[\w-]*)\b(.*)$", re.M)
 # A gate is known by its words; run files use the numbers for other things too.
 _GATES = (("batch", r"batch check"), ("walk", r"QA walk"), ("scale", r"scale pass"),
           ("wave", r"green review|review wave"))
+
+
+def lesson_owed(finding: str, facts: Facts) -> str:
+    """Why a finding may not close: it says neither which lesson holds the fault nor why none does."""
+    found = re.search(r"^lesson:[ \t]*(.*?)[ \t\r]*$", finding[:4000], re.M | re.I)
+    value = found.group(1).strip("`") if found else ""
+    if re.match(r"none\b\W+\w", value, re.I):
+        return ""
+    name = norm(value).rsplit("/", 1)[-1]
+    name = name if name.endswith(".md") else name + ".md"
+    if value and any(p.name.lower() == name for folder in folders(facts.home) for p in folder.glob("*.md")):
+        return ""
+    return ("add the line 'lesson: <file under lessons/>' to its head, or 'lesson: none, <why>' when the "
+            "fault cannot happen again. orch lesson new writes a lesson.")
 
 
 def closing(tool: str, call: dict, cwd: str, facts: Facts) -> tuple[list, list[str]]:
@@ -59,12 +74,10 @@ def unlooked(folder: Path, milestone: str, facts: Facts) -> list[str]:
 
     | page | <one column per surface> | touched by | waits for |
     An empty surface cell is a look owed, and so is a surface of the project with no column; `n/a`
-    says the page has no such surface. A project without a screen owes none. A page that waits for a
-    later milestone only has to open, so it holds nothing.
+    says the page has no such surface. A page that waits for a later milestone only has to open, so it
+    holds nothing.
     """
     wanted = surfaces()
-    if not wanted:
-        return []
     owed, columns = [], ["page", "web", "phone", "touched by", "waits for"]
     for line in facts.text(folder / "pages.md").split("\n"):
         cells = [c.strip() for c in line.strip().strip("|").split("|")]

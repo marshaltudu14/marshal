@@ -19,7 +19,7 @@ kinds: []
 Plan shared: no
 ```
 
-and at the end "What was read" and "Not read".
+In `kinds:` name the ids found; `[]` stays only when none fits. And at the end "What was read" and "Not read".
 
 ## product.md
 

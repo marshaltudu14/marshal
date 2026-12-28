@@ -26,6 +26,8 @@ part-of: orchestrate
    ([`../05-stages/batch-build-and-check.md`](../05-stages/batch-build-and-check.md)).
 6. **Write every owed line and finding** as a row under `## Owed and findings` in the milestone file, before
    dispatching anything else. The hook says it once; nobody holds the rest of this but you.
+7. **A fault that could happen again** gets its lesson ([`sop-11-lessons.md`](sop-11-lessons.md)); know-how that
+   will be needed again, a skill ([`sop-12-skills.md`](sop-12-skills.md)).
 
 ## The record
 

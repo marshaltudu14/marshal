@@ -10,9 +10,8 @@ import time
 from pathlib import Path
 
 import facts as runfacts
+from binding import bound_run
 from channel import cmd_gc
-from guard import held
-from identity import _ambiguous_binding, _hook_orch_id
 from inflight import work_in_flight
 from layout import open_milestones
 from lifecycle import _reap_session
@@ -65,7 +64,7 @@ def _housekeeping(r: Path) -> None:
             if liveness(r, s["orch"]) == "stale" and work_state(s.get("branch"), base) in ("merged", "gone"):
                 _reap_session(r, s["orch"])
     known = {s["orch"] for s in sessions(r)}
-    for f in list(r.glob(".sid-*")) + list(r.glob(".me-*")):
+    for f in [p for mark in (".sid-*", ".me-*", ".left-*") for p in r.glob(mark)]:
         if time.time() - f.stat().st_mtime > 14 * 86400 and f.read_text(encoding="utf-8").strip() not in known:
             f.unlink(missing_ok=True)
 
@@ -73,7 +72,7 @@ def _housekeeping(r: Path) -> None:
 def cmd_stopcheck(args) -> None:
     """Stop hook: refuse to end the turn while milestone work is unfinished.
 
-    Fails open on every error, and never blocks when this is not a run, dispatched work is still in
+    Fails open on every error, and never blocks outside a run, or when dispatched work is still in
     flight (bounded), that cannot be told, nothing is unticked, or the ceiling of blocks without a
     ticked task is reached.
     """
@@ -84,17 +83,10 @@ def cmd_stopcheck(args) -> None:
     try:
         if payload.get("agent_id"):
             return
-        if not held(payload):
-            return
-        r = root()
-        oid = _hook_orch_id(r, payload)
+        oid = bound_run(payload)
         if not oid:
             return
-
-        amb = _ambiguous_binding(r, payload, oid)
-        if amb:
-            print(json.dumps({"systemMessage": amb}))
-            return
+        r = root()
 
         inflight = work_in_flight(payload)
         if inflight is None:

@@ -25,7 +25,7 @@ Per feature, in this order, in the user's language:
 4. What changed by layer, migrations, tests added and deliberately not written, deletions.
 5. What **you** verified, and where an agent's claim was wrong.
 6. What breaks first at 100 times and who could reach what they should not.
-7. Documents updated.
+7. Documents updated; skills and lessons written, changed or retired, and what holds each lesson.
 8. Branch, pull request, review verdicts and waves, your merge decision, tree removed.
 9. Other sessions: conflicts resolved, nothing of theirs overwritten.
 10. What is queued next, remaining risks, and everything you could not verify.

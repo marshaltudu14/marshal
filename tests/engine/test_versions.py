@@ -86,7 +86,8 @@ class Versions(Case):
         repo.write("app.py", "x\n")
         repo.git("add", "app.py")
         repo.git("commit", "-qm", "work")
-        self.has("another session gets the installed engine", boot("guard", sid="nobody", command="gh pr create"), "UPDATED")
+        out = boot("guard", sid="nobody", command="gh pr create")
+        self.ok(out == "", "a session without a run hears nothing", out)
         out = boot("session-start", stdin=json.dumps({"session_id": "sid"}))
         self.has("the difference is said", out, "keeps version 1.0.0")
         out = boot("after-reset", sid="sid")
@@ -129,6 +130,9 @@ class Launcher(Case):
         done = self.launch(none, "init", "a")
         self.ok(done.returncode != 0, "a run does not start without Python", done.stdout)
         self.has("and says why", done.stderr, "Python 3.9 or newer was not found")
+        sessions = self.base / ".git" / "orchestration" / "sessions"
+        sessions.mkdir(parents=True)
+        (sessions / "a.json").write_text("{}", encoding="utf-8")  # a run is open
         for hook in ("session-start", "after-reset"):
             done = self.launch(none, hook)
             self.has(f"{hook} says it loudly", json.loads(done.stdout)["systemMessage"],

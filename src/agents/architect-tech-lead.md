@@ -2,6 +2,7 @@
 name: "architect-tech-lead"
 description: "Send to plan contracts, modules and build order before server or client work starts; as a scalability reader only when a brief says so. Schema and migrations: database-migration-architect."
 tier: default
+role: other
 title: "architect"
 stage: architect
 ---
@@ -72,6 +73,9 @@ repository state, no database; apply no migration; start or stop no server; run 
 State what you did not check. Message the lead at once with what cannot wait, and go on.
 If your brief gives a channel ID, read the channel before calling something missing (`inbox`, with the command
 your brief gives): half-done work may be a neighbor's. Use the skills you have that fit and name them.
+
+**Skills and lessons.** Read the skills your brief names and keep the lessons it quotes; the project's own win.
+Report what cost time and will come again, or what you did the same way twice, so that it can be written down.
 
 ## Mode
 

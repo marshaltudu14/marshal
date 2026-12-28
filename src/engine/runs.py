@@ -15,8 +15,9 @@ from say import die
 from store import read_json, write_json
 
 FORMAT = 1  # the newest shape of project files this engine knows
-PARTS = ("core", "kinds", "engine")
+PARTS = ("core", "kinds", "library", "engine")
 NOT_COMMITTED = ("private/", "drafts/", "proposals/", "backup/")
+PLAN = ("work/", "skills/")  # committed only where the plan is shared
 
 
 def check(home: Path) -> None:
@@ -38,10 +39,10 @@ def ignore(home: Path) -> None:
     folder = home / FOLDER
     folder.mkdir(parents=True, exist_ok=True)
     shared = values("Plan shared")
-    ours = list(NOT_COMMITTED) + ([] if shared and shared[0].lower().startswith("yes") else ["work/"])
+    ours = list(NOT_COMMITTED) + ([] if shared and shared[0].lower().startswith("yes") else list(PLAN))
     path = folder / ".gitignore"
     before = path.read_text(encoding="utf-8").splitlines() if path.is_file() else []
-    lines = ours + [l for l in before if l not in (*NOT_COMMITTED, "work/")]
+    lines = ours + [l for l in before if l not in (*NOT_COMMITTED, *PLAN)]
     if lines != before:
         path.write_bytes(("\n".join(lines) + "\n").encode("utf-8"))
 

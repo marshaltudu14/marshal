@@ -78,6 +78,7 @@ class Gates(Case):
         self.has("the next compaction asks again", ag(), '"deny"')
         self.ok(orch("allow", "unread", "x")[0] != 0, "an exception needs a reason")
         says("allow", "unread", "emergency: production is down", me=G1)
+        tx.add({"type": "user", "message": {"content": "production is down, go on"}})
         self.hasnt("a recorded exception lets one call through", ag(), "deny")
         self.has("and only one", ag(), '"deny"')
         self.has("the exception is in the log", repo.read(".git/orchestration/gates.log"), '"what": "allow"')
@@ -167,10 +168,12 @@ class Gates(Case):
         self.has("a migration of a deployed database",
                  sh("DATABASE_URL=mysql://u:p@db.example.com/x npm run migrate"), '"deny"')
         self.hasnt("a local one is free", sh("DATABASE_URL=mysql://u:p@localhost/x npm run migrate"), "deny")
-        self.hasnt("another branch is free", sh("git push origin main"), "deny")
+        self.hasnt("another branch is free", sh("git push origin feat/x"), "deny")
+        self.has("main stays held beside the project's branch", sh("git push origin main"), '"deny"')
         self.hasnt("a message that only mentions it", sh("git commit -m 'then git push origin release'"), "deny")
         self.hasnt("reading the script's name", sh("grep ship-it.sh README"), "deny")
         says("allow", "release", "user: yes, release it", me=G1)
+        tx.add({"type": "user", "message": {"content": "yes, release it"}})
         self.hasnt("with the recorded word it passes", sh("git push origin main:release"), "deny")
 
         # helpers

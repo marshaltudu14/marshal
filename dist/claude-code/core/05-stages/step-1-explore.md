@@ -1,0 +1,23 @@
+---
+id: 05-stages/step-1-explore
+title: "§1 Explore before asking"
+read-when: "After §0.5, before you ask the user a single question."
+part-of: orchestrate
+---
+
+# `§1` Explore
+
+> **Read when:** after `§0.5`, before any question to the user. The message was judged first
+> ([`../00-core/rules/business-authority.md`](../00-core/rules/business-authority.md)).
+
+Read-only, yourself or with read-only agents in one parallel wave: the code, the data layer and contracts,
+the real user journey, the business rules, the existing tests, and the live database read-only (local
+migrations are not production).
+
+**Done when** what is left to ask cannot be answered from any of these. The findings go into block 5 of the
+planner's brief.
+
+## → NEXT
+
+[`step-1.5-business-case.md`](step-1.5-business-case.md), always. A collision with work in flight:
+[`../02-coordination/decisions-and-contracts.md`](../02-coordination/decisions-and-contracts.md), then on.

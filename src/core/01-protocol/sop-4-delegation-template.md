@@ -31,7 +31,8 @@ no browser, return `BLOCKED`, never a pass you did not see" · emulate devices a
 No other agent gets a live surface or opens a browser or device.
 
 **2. SKILLS FIRST.** "Check your skills and use every relevant one before starting; say which." Name the
-ones you know apply.
+ones you know apply. Add at most three from `orch skills --agent <name>`, with their paths: the agent reads
+only those, and the project's own win ([`sop-12-skills.md`](sop-12-skills.md)).
 
 **The kinds.** Every plan, build, read and walk brief carries the paths of the project's `kinds/<id>/kind.json`
 files; a code reader's brief also the definitions of the agents whose angles it reads.
@@ -49,7 +50,9 @@ the requirement (their words may stand beside it as the source). The problem, th
 text of each requirement this delivers, read in the feature's `requirements.md` in full, never from the
 entrance `feature.md`. Quote the
 role-flow rows this delivers (every denied or scoped cell is a test), every standing ruling whose scope
-matches, and for screens and interfaces the screen-to-data rows. A matching row left out is a faulty prompt.
+matches, and for screens and interfaces the screen-to-data rows. A matching row left out is a faulty prompt. Quote also what
+`orch lesson for <paths>` prints for the slice ([`sop-11-lessons.md`](sop-11-lessons.md)), never to a reader of
+the feature a lesson is `from`.
 
 **5. UPSTREAM.** The accepted results this consumes, pasted: flows, design, contract, schema plan, earlier
 slices. For a shared surface, what other sessions declared and claimed there (`orch who`, `orch contracts`,

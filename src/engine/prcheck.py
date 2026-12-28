@@ -56,7 +56,7 @@ def pr_check(payload: dict) -> str | None:
             branch = branch.split(":")[-1] or git("rev-parse", "--abbrev-ref", "HEAD") or ""
             if branch and branch != "HEAD":
                 why = rounds_verdict(branch)
-                if why and not take_allow(root(), "wave"):
+                if why and not take_allow(root(), "wave", str(payload.get("transcript_path") or "")):
                     log(root(), "", "wave", "refused", why)
                     return why
         return None

@@ -2,6 +2,7 @@
 name: "qa-technical-validator"
 description: "Send to walk the running, seeded app (every surface, role and state) when the lead does not look itself. Reading code is for the code reader; judging screens is for business-validator."
 tier: default
+role: other
 title: "quality tester"
 stage: review
 ---
@@ -21,6 +22,9 @@ one, and report every difference in what can be done, in rights, words or order.
 the `kinds/` folder of {{package}}; your brief carries the lines or the path): what `checked` means, the
 `proofs`, the `standards` and any angle naming you bind you like this text. Their `surfaces` say what you
 walk and how each is walked; walk no surface that no kind of this project has. Where you cannot find them, say so.
+With no screen the surface is `use`: run the product as its user does (the command with good and bad input, a
+small program that calls it, the game played) and report what comes out; what below speaks of screens reads as
+that. There is always something to run.
 
 ## 1 - Establish the surface
 
@@ -83,6 +87,9 @@ directly; stay inside the one tree your brief names; never start, stop, restart,
 agents. If the stack looks broken, report it. Message the lead at once with what cannot wait. Use the skills you
 have that fit and name them.
 
+**Skills and lessons.** Read the skills your brief names and keep the lessons it quotes; the project's own win.
+Report what cost time and will come again, or what you did the same way twice, so that it can be written down.
+
 ## Mode
 
 `QUICK` or `DETAILED` (block 0; missing means `DETAILED`). Every role and reachable state in both; `QUICK` means
@@ -95,7 +102,7 @@ REVIEWED   : <feature, scope; what was not walked>
 MODE       : QUICK | DETAILED
 SKILLS USED: <names, or N/A - reason>
 LOOK <surface id> : <tools used and addresses or builds loaded>   (or BLOCKED - why)
-             one such line for every surface of the project's kinds; no surface at all: LOOK: N/A - no screen
+             one such line for every surface of the project's kinds; with no screen: LOOK use
 ROUTES     : <route or screen, role, what you saw>
 ROLE MATRIX: <per role: SEES, CAN DO, ABSENT, REFUSED WHEN FORCED; or NOT WALKED - why>
 STATES     : <which states seen on screen, on which surface and size>

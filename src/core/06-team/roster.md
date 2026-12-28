@@ -31,6 +31,9 @@ A packaged agent may arrive with the package's name in front of its own; use the
 A design-finish reviewer from a plugin has no *Mode* section: in quick mode say in block 0 to
 report material faults only, with design-system fidelity at full depth.
 
+An agent is a person; a skill is know-how that person picks up, named in its brief
+([`../01-protocol/sop-12-skills.md`](../01-protocol/sop-12-skills.md)).
+
 ## Readers of a review wave
 
 Per unit one code reader (`backend-reviewer`, or `frontend-reviewer` for a unit that is mostly screens) and

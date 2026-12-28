@@ -255,7 +255,7 @@ def waves(s, request):
     s.repo.commit("work")
 
     def pr(command="gh pr create --fill"):
-        return bash(s, command, sid="other")
+        return bash(s, command)
 
     yield "gate wave", "pull request without a ledger", pr()
     s.command("rounds", "init", "f", "--branch", "feat/x")
@@ -374,9 +374,9 @@ def second_person(s, request):
     s.repo.commit("mine")
     s.command("rounds", "init", "f", "--branch", "feat/y")
     s.command("rounds", "record", "f", "--clean", "--readers", ALL_READERS)
-    yield "gate wave", "green before the colleague's commit", bash(s, "gh pr create --fill", sid="other")
+    yield "gate wave", "green before the colleague's commit", bash(s, "gh pr create --fill")
     a_second_person(s)
-    yield "gate wave", "the colleague committed to the branch", bash(s, "gh pr create --fill", sid="other")
+    yield "gate wave", "the colleague committed to the branch", bash(s, "gh pr create --fill")
     yield "gate release", "merge into the release branch", bash(s, "git push origin feat/y:release")
 
 

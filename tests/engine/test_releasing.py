@@ -144,8 +144,8 @@ class Releasing(Case):
         self.hasnt("with every box earned it closes", done(MILESTONE), '"deny"')
 
         finding, later = f"{F}/reviews/2026-01-01-total.md", f"{F}/reviews/2026-01-02-other.md"
-        repo.write(finding, FINDING)
-        repo.write(later, FINDING)
+        for name in (finding, later):
+            repo.write(name, "lesson: none, a slip in one sum\n" + FINDING)
         out = done(finding)
         self.hasnt("a finding is closed", out, '"deny"')
         self.has("and said, with no clean wave since", out, "total.md")

@@ -16,7 +16,7 @@
   },
   "enforcement": {
     "level": "full",
-    "userSees": "The steps that matter are refused until they are done.",
+    "userSees": "Inside a run the steps that matter are refused until they are done; outside a run nothing is.",
     "hooks": [
       { "event": "PreToolUse", "matcher": "Edit|Write|NotebookEdit|Agent|Task|SendMessage|Bash|PowerShell", "engine": "guard" },
       { "event": "Stop", "matcher": "", "engine": "stopcheck" },
@@ -30,7 +30,8 @@
     "dist/claude-code/skills/{{command}}/SKILL.md : the one command and skill, from the core router",
     "dist/claude-code/agents/<agent>.md : from src/agents",
     "dist/claude-code/hooks/hooks.json : from enforcement.hooks, each starting the launcher with shell bash",
-    "dist/claude-code/{core,kinds,engine}/ : copied, names filled in"
+    "dist/claude-code/{core,kinds,engine,library}/ : copied, names filled in",
+    "dist/claude-code/core/roles.json : builders and readers, from each agent's role"
   ],
   "install": "Add the marketplace and install once. A project may list both in its settings; each person still installs once.",
   "update": "A new version string is a new version; it loads at the next start or after /reload-plugins. Automatic updates are off for marketplaces like ours until the user or a trusted project turns autoUpdate on. A branch or tag on the marketplace holds a version.",

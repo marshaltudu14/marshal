@@ -36,7 +36,9 @@ Waiver: none
   (two business readers) with `--unit crossing`; a fault found across pages with
   `--unit crossing,<unit>,…`.
 - **Findings:** one file each, `<date>-<name>.md`, `state: done` when mended:
-  `state: open` · `kind: finding` · `scope:` · `severity:` · then `# <one line>` and what was seen.
+  `state: open` · `kind: finding` · `scope:` · `severity:` · then `# <one line>` and what was seen. Before it is
+  closed its head says `lesson: <file>` or `lesson: none, <why>`
+  ([`../../01-protocol/sop-11-lessons.md`](../../01-protocol/sop-11-lessons.md)).
 - **Not faults:** one file each: `kind: not-a-fault` · then `# <what, and why not>`.
 - **A security finding** goes to `{{folder}}/private/findings/<feature>/` in the same shape until mended.
 

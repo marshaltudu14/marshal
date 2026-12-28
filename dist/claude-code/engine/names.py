@@ -1,0 +1,16 @@
+"""Every name the engine shows or looks for. The build fills them in."""
+
+import json
+from pathlib import Path
+
+PACKAGE = "spadr"
+COMMAND = "spadr"
+FOLDER = ".spadr"
+
+if PACKAGE.startswith("{" * 2):  # run from a tree the build has not filled: name.json says it
+    for _up in Path(__file__).resolve().parents[1:3]:
+        if (_up / "name.json").is_file():
+            _names = json.loads((_up / "name.json").read_text(encoding="utf-8"))
+            PACKAGE, COMMAND = _names["package"], _names["command"]
+            FOLDER = "." + PACKAGE
+            break

@@ -137,6 +137,13 @@ class Facts:
         path = norm(path)
         return any(path.startswith(root) for root in self._roots) and "/.git/" not in path and "/node_modules/" not in path
 
+    def relative(self, path: str) -> str:
+        """A path of one of the trees as its repository names it, lower case."""
+        path = norm(path)
+        self.in_trees(path)
+        inside = [path[len(root):] for root in self._roots if path.startswith(root)]
+        return min(inside, key=len) if inside else path
+
     def wave_owed(self, feature: str) -> str:
         """The units of a feature whose review wave is not green."""
         return wave_owed(self.work / feature)

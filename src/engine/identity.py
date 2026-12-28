@@ -7,8 +7,7 @@ import os
 import sys
 from pathlib import Path
 
-from names import COMMAND
-from sessions import live_session_ids, me_file, resolve_me_ex, sid_file
+from sessions import live_session_ids, me_file, resolve_me_ex
 
 CWD_DERIVED_CMDS = {
     "register", "heartbeat", "send", "inbox", "drain", "chat", "ack",
@@ -70,77 +69,3 @@ def check_identity_guard(r: Path, cmd: str, args: argparse.Namespace) -> None:
     print("\n".join(lines), file=sys.stderr)
     if mutating:
         raise SystemExit(1)
-
-
-def _hook_orch_id(r: Path, payload: dict) -> str:
-    """Which run this session is, at hook time: its own binding, then the directory's, then
-    ORCH_ID. A directory's binding is never written to the session by itself."""
-    sid = str(payload.get("session_id") or "").strip()
-    if sid:
-        f = sid_file(r, sid)
-        if f.exists():
-            oid = f.read_text(encoding="utf-8").strip()
-            if oid:
-                return oid
-
-    f = me_file(r)
-    if f.exists():
-        oid = f.read_text(encoding="utf-8").strip()
-        if oid:
-            if sid:
-                try:
-                    (r / "read" / ".stopcheck-unbound").write_text(
-                        f"{sid}\t{oid}\t{Path.cwd()}\n", encoding="utf-8")
-                except OSError:
-                    pass
-            return oid
-
-    return os.environ.get("ORCH_ID", "").strip()
-
-
-def _ambiguous_binding(r: Path, payload: dict, oid: str) -> str | None:
-    """Words to say when this session's id was guessed and is provably not its own."""
-    sid = str(payload.get("session_id") or "").strip()
-    if not sid or sid_file(r, sid).exists():
-        return None
-
-    live = live_session_ids(r)
-    reason = None
-
-    if oid not in live:
-        reason = (f"'{oid}' IS NOT RUNNING (live right now: "
-                  f"{', '.join(live) if live else 'none'})")
-
-    if reason is None:
-        try:
-            for f in r.glob(".sid-*"):
-                try:
-                    if f.read_text(encoding="utf-8").strip() == oid:
-                        reason = (f"'{oid}' is already bound to a DIFFERENT "
-                                  f"session id")
-                        break
-                except OSError:
-                    continue
-        except OSError:
-            return None
-
-    if reason is None and len(live) > 1:
-        reason = (f"{len(live)} sessions are live ({', '.join(live)}) and this "
-                  f"one is unbound, so the directory cannot say which it is")
-
-    if reason is None:
-        return None
-
-    return (
-        f"{COMMAND}: THIS SESSION IS NOT BOUND, so the Stop hook just resolved "
-        f"it to '{oid}' from the working directory -- and {reason}. "
-        f"That id's milestone is NOT necessarily yours, so "
-        f"the hook is standing down rather than deciding about someone else's work. "
-        f"A restart hands a session a NEW session_id, which is how a previously "
-        f"correct binding stops matching without anything reporting an error. "
-        f"Fix it in one command, then continue:\n"
-        f"    orch bind {sid} <YOUR-ORCH-ID>\n"
-        f"Do NOT overwrite the directory key (.me-<cwd>) instead -- that would "
-        f"make your hook work by breaking the other session's, which is currently "
-        f"the one that is right."
-    )

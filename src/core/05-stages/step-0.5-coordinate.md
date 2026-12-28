@@ -9,7 +9,15 @@ part-of: orchestrate
 
 > **Read when:** right after `§0`. Run it also when you believe you are alone.
 
-With [`../02-coordination/orch-cli.md`](../02-coordination/orch-cli.md):
+With [`../02-coordination/orch-cli.md`](../02-coordination/orch-cli.md).
+
+**A new repository** takes these paths here and in every later step:
+
+- **No repository:** ask the user, then `git init`.
+- **No commit yet:** first exclude secrets, installed packages and build output in `.gitignore`, then commit
+  what is there as the base. In an empty folder that commit holds only that file.
+- **No remote:** skip every fetch and push; `origin/<base>` reads as the local `<base>`. There is no pull
+  request (`PR: N/A`). Never add a remote or publish the repository without the user's word.
 
 1. `orch init <slug>`, `orch heartbeat start`. Writing your Board binds this session to the run, and the hook
    holds its steps from then on ([`../00-core/rules/enforcement.md`](../00-core/rules/enforcement.md)).

@@ -2,6 +2,7 @@
 name: "security-auditor"
 description: "Send on its own wherever sign-in, rights, money, personal data, files, secrets or people from outside are touched. Elsewhere the one code reader takes the security angle."
 tier: default
+role: reader
 title: "security reviewer"
 stage: review
 ---
@@ -60,6 +61,9 @@ into your report. Run no suite, type check, lint or build; at most the single mo
 server or database, and say so. Spawn no agents. Half-done work may be a neighbor's: if your brief gives a channel
 ID, read the channel first (`inbox`, with the command your brief gives). A hole that should stop work now goes to
 the lead as a message at once. Use the skills you have that fit and name them.
+
+**Skills and lessons.** Read the skills your brief names; the project's own win. For each fault, say whether it
+could happen again and what check would refuse it.
 
 ## Mode
 

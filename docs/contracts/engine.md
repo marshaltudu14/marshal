@@ -2,7 +2,15 @@
 
 The engine is `src/engine/`: Python 3.9+, standard library only, no network of its own (git fetch and push
 only). Where files live: [shared and long work](shared.md). `<git common dir>/orchestration/` holds the
-messages, locks and sessions of one computer. Every refusal, remark and default of today's hook stays.
+messages, locks and sessions of one computer. Every refusal, remark and default of today's hook stays, inside
+a run.
+
+## Only inside a run
+
+A hook acts only for a session bound to an open run. Otherwise it exits at once and says nothing; with no
+session file under `orchestration/sessions/` the launcher leaves before starting Python. A run ends for a
+session when it is closed, or on the user's words (`orch allow leave`). An exception counts only when its
+words are the user's own in the session's record.
 
 ## A run keeps its version
 
@@ -31,7 +39,7 @@ than the package: stop and say "update the package". People sharing a plan must 
 2. **Steps are no longer inside the project.** The engine finds them through the run's `pinned/`, or the
    installed package when there is no run. No path assumes the project holds them.
 3. **Python.** The launcher is a POSIX shell script that tries `python3`, `python`, `py -3` and accepts one
-   only if it runs and is 3.9 or newer. With none it says at each session start: "Python 3.9 or newer was not
+   only if it runs and is 3.9 or newer. With none it says when a session with a run open starts: "Python 3.9 or newer was not
    found, so no step is being enforced. Install Python and start a new session." **A run does not start until
    that is fixed**, on every tool. On Windows the hooks need Git Bash, and the same check says so.
 
@@ -49,8 +57,8 @@ session on the old copy and one on the package see each other.
 
 Only between runs; a run started on the old copy finishes on it, and old run folders are not converted. The
 command finds the old command, steps, agents, hooks and project file, offers to convert the last and remove
-the rest, and does nothing without the user's word. While both exist, the old copy's hooks hold and the
-package says so.
+the rest, and does nothing without the user's word. While both exist, the old copy's hooks hold and, inside a
+run of the package, it says so.
 
 ## No line releases a gate by itself
 
@@ -73,8 +81,8 @@ the tool loads by itself, are not counted. The limits shape the files; they neve
 - Files that only grow are never read whole. One file per thing; the engine generates an index of the
   **open** ones only. An entry is read only when the work needs it.
 - After a reset the engine lists exactly what to read: router, carry-on step, current step, project facts,
-  board, briefs index, the current feature's requirement, plan and reviews index, at most two open
-  milestones. The largest allowed files add up to 79 KB. Other features are board rows only.
+  board, briefs index, the names of every feature's open milestones, the current feature's requirement, plan
+  and reviews index, at most two open milestones. The largest allowed files add up to 80 KB.
 - A write over a limit is said at once; over one and a half times it is refused where the tool can refuse.
 - `engine context <run-id>` prints each file, its size and the total, and fails over a limit.
 

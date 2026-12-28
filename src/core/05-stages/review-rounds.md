@@ -123,6 +123,7 @@ What they read and played · the riskiest five things they tried, each with its 
 
 - Read every report, see each finding in the code or try it, record it, and name wrong findings with the
   reason.
+- Each finding: [lessons](../01-protocol/sop-11-lessons.md).
 - Readers may work while others write **other** features,
   never while somebody writes in the feature they read.
 - The user changes their mind during a wave: judge it first. If it touches the unit being read, let the readers

@@ -45,8 +45,9 @@ or weaken a pipeline on your own.
 ## Merging
 
 `pr-reviewer`'s `GREEN` is input. You merge when it and your own check agree, the gate is green and the
-migration order holds; otherwise you do not, however long. Say the decision and reason in one line. Then
-remove the tree.
+migration order holds; otherwise you do not, however long. A merge of a pull request also needs a person's
+approval or the user's word, since it may release. Say the decision and reason in one line. Then remove the
+tree.
 
 Integration is done on this machine: fetch, resolve, check, merge. Pipelines are not a way for sessions to
 coordinate.

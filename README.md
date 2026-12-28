@@ -41,8 +41,14 @@ work that takes an evening or months.
 ## What it keeps
 
 A brief before anything is built. Separate people to build and to judge. Honest reports. Everything in files.
-No release without your word. Nothing here switches a review or a gate off.
+No release without your word. Nothing here switches a review or a gate off inside a run.
 [All eleven rules, and what enforces each](docs/map.md).
+
+## Optional
+
+It works only when you call it. Outside a run no hook refuses or says anything, also in a repository where
+others use it. Inside a run it holds the usual publishing, deploying and merging commands until you say so;
+it cannot hold what is done outside that session. To stop, say you leave the run.
 
 ## Support
 

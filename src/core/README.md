@@ -15,7 +15,7 @@ is read at the moment it is needed. Paths are relative; nothing names a reposito
 | Folder | Holds |
 |---|---|
 | `00-core/` | rules that always bind: business use case, delegation, craft, process, git and release, autonomy |
-| `01-protocol/` | vocabulary, status block, brief template, return formats, gate record, audit, compaction |
+| `01-protocol/` | vocabulary, status block, brief template, return formats, gate record, audit, compaction, lessons, skills |
 | `02-coordination/` | other sessions in the same repository |
 | `03-surfaces/` | the shared local stack and the running product |
 | `04-modes/` | quick, detailed, auto |

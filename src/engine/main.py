@@ -10,11 +10,13 @@ import claims
 import guard
 import identity
 import indexes
+import lessons
 import lifecycle
 import locks
 import project
 import reading
 import rounds
+import skills
 import starthooks
 import stop
 import summary
@@ -52,7 +54,18 @@ def parser() -> argparse.ArgumentParser:
     sp.add_argument("orch", nargs="?")
     command("_beat", lifecycle.cmd__beat).add_argument("orch")
 
-    command("who", lifecycle.cmd_who, "every session, liveness, unread counts")
+    command("skills", skills.cmd_skills, "the skills of this project: id, what for, path").add_argument("--agent")
+
+    sp = command("lesson", lessons.cmd_lesson, "what a fault taught: new, check, for")
+    sp.add_argument("action", choices=["new", "check", "for"])
+    sp.add_argument("what", nargs="*", help="new: what goes wrong; for: paths")
+    sp.add_argument("--applies", nargs="+")
+    sp.add_argument("--from", dest="origin")
+    sp.add_argument("--reading", default="", help="for: the feature a reader reads, whose lessons are left out")
+    sp.add_argument("--private", action="store_true")
+    sp.add_argument("--separate", action="store_true")
+
+    command("who", lifecycle.cmd_who,"every session, liveness, unread counts")
     command("status", lifecycle.cmd_status, "who + queue + contracts + decisions + open questions")
 
     sp = command("send", channel.cmd_send, "post to the shared channel")

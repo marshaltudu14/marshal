@@ -64,6 +64,7 @@
         "properties": { "ask": { "type": "string" }, "suggest": { "type": "string" } }
       }
     },
-    "standards": { "type": "array", "items": { "type": "string" } }
+    "standards": { "type": "array", "items": { "type": "string" } },
+    "skills": { "type": "array", "items": { "type": "string" } }
   }
 }

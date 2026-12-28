@@ -7,8 +7,8 @@ skills, plugins-reference, plugins/create-marketplace, plugins/marketplace-refer
 import json
 import re
 
-from common import (BuildError, agents, copy_tree, fill, front_matter, read_text, write_json,
-                    write_text)
+from common import (BuildError, agents, copy_tree, fill, front_matter, read_text, roles,
+                    write_json, write_text)
 
 ROOT = "${CLAUDE_PLUGIN_ROOT}"
 LAUNCH = 'sh "%s/engine/launch"' % ROOT
@@ -43,6 +43,10 @@ def generate(src, names, tool, out_root):
             copy_tree(src / part, out / part, names)
         else:
             missing.append("src/%s: not there, so the package does not carry it" % part)
+    # Under library/, not skills/, so that none of them is one of the tool's own skills.
+    if (src / "library").is_dir():
+        copy_tree(src / "library", out / "library", names)
+    write_json(out / "core" / "roles.json", roles(src))
     if not (src / "engine" / "launch").is_file():
         missing.append("src/engine/launch: not there, so no hook can run")
 

@@ -19,7 +19,8 @@ the base, shared contracts and generated code.
 
 ## Cut the branch
 
-1. Detect the base branch once; after that "base" means `origin/<base>` after a fetch just run.
+1. Detect the base branch once; after that "base" means `origin/<base>` after a fetch just run. With no remote
+   it is the local `<base>`, in every command below, and nothing is fetched.
 2. **Register first**: `orch register`, `orch claim`, `orch overlap`
    ([`../02-coordination/phases/a-e-start.md`](../02-coordination/phases/a-e-start.md)). A hit is settled with
    the peer before any dispatch.

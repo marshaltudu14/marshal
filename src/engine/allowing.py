@@ -7,10 +7,11 @@ from pathlib import Path
 from repo import root
 from say import die
 from sessions import resolve_me_ex
+from userwords import said
 
 # `size` holds the reading limits of the files of a run.
 KINDS = ("unread", "brief", "close", "wave", "release", "helper-git",
-         "script-edit", "size")
+         "script-edit", "size", "lesson", "leave")
 
 def allow(coord: Path, kind: str, reason: str, who: str) -> None:
     _append(coord / "allow.jsonl", {"kind": kind, "reason": reason, "by": who,
@@ -18,15 +19,15 @@ def allow(coord: Path, kind: str, reason: str, who: str) -> None:
     log(coord, who, kind, "allow", reason)
 
 
-def take_allow(coord: Path, kind: str) -> bool:
-    """Use up one recorded exception of this kind, if there is one."""
+def take_allow(coord: Path, kind: str, transcript: str) -> bool:
+    """Use up one recorded exception of this kind whose words are the user's own in this session."""
     path = coord / "allow.jsonl"
     try:
         rows = [json.loads(l) for l in path.read_text(encoding="utf-8").splitlines() if l.strip()]
     except (OSError, ValueError):
         return False
     for row in rows:
-        if row.get("kind") == kind and not row.get("used"):
+        if row.get("kind") == kind and not row.get("used") and said(transcript, str(row.get("reason"))):
             row["used"] = True
             path.write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
             return True
@@ -50,11 +51,11 @@ def log(coord: Path, oid: str, rule: str, what: str, text: str) -> None:
 
 
 def cmd_allow(args) -> None:
-    """Record the user's word, or an emergency: one call of this kind passes."""
+    """Record the user's word: one call of this kind passes, once it is found in what they wrote."""
     if args.kind not in KINDS:
         die(f"unknown kind. One of: {', '.join(KINDS)}")
-    if len(args.reason.strip()) < 8:
-        die("say why: the user's words, or the emergency")
+    if len(args.reason.strip()) < (4 if args.kind == "leave" else 8):
+        die("say why: the user's own words")
     r = root()
     who = resolve_me_ex(r, args.orch)[0] or "?"
     allow(r, args.kind, args.reason, who)

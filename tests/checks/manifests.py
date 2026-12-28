@@ -1,4 +1,5 @@
-"""Manifests: each kind.json and tool.json matches its schema, and name.json lacks no name."""
+"""Manifests: each kind.json and tool.json matches its schema, name.json lacks no name, and each
+agent has a role."""
 
 import json
 import re
@@ -56,8 +57,12 @@ def run(root):
             if value.get("id") != folder.name:
                 found.append("%s: the id is not the folder's name" % where)
     use_build(root)
-    from common import BuildError, load_names
+    from common import ROLES, BuildError, agent_files, front_matter, load_names
 
+    for path in agent_files(root / "src"):
+        if front_matter(path)[0].get("role") not in ROLES:
+            found.append("%s: no role (%s)"
+                         % (path.relative_to(root).as_posix(), ", ".join(ROLES)))
     try:
         load_names(root / "name.json")
     except BuildError as error:
