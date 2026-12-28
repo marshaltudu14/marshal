@@ -11,9 +11,18 @@ on your word. It orchestrates the work in seven steps.
 - **Audit**: agents that did not build it review it until they find nothing.
 - **Learn**: a fault that can happen again becomes a check or a short lesson.
 
-**Not usable yet.** This repository holds the layout and the contracts; see [the build order](docs/build-order.md).
+**Not published yet:** install it from a copy of this folder.
 
 ## Install, then type what you want
+
+In a terminal, once, with the path of your copy. It stays installed for every project:
+
+```
+claude plugin marketplace add <path to this folder>
+claude plugin install marshal@marshal
+```
+
+Start a new session, then:
 
 ```
 /marshal add online booking
