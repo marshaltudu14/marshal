@@ -7,7 +7,7 @@ from pathlib import Path
 
 import kinds
 from layout import run_dir
-from names import FOLDER, PACKAGE
+from names import FOLDER, TITLE
 from package import manifest, root
 from project import values
 from repo import root as coord
@@ -25,11 +25,11 @@ def check(home: Path) -> None:
     declared = values("format")
     found = re.match(r"\d+", declared[0]) if declared else None
     if found and int(found.group(0)) > FORMAT:
-        die(f"this project's files are newer than the installed {PACKAGE}: update the package, "
+        die(f"this project's files are newer than the installed {TITLE}: update the package, "
             f"then start the run again")
     unknown = [k for k in kinds.declared() if k not in kinds.known()]
     if unknown:
-        die(f"the project facts name the kind '{unknown[0]}', which this version of {PACKAGE} does not "
+        die(f"the project facts name the kind '{unknown[0]}', which this version of {TITLE} does not"
             f"have (it has: {', '.join(kinds.known()) or 'none'}). The run does not start: update the "
             f"package or correct the 'kinds:' line.")
 
@@ -66,7 +66,7 @@ def _changes(version: str) -> list[str]:
     if not before:
         return []
     changed = "yes" if before.get("engine") != current["engine"] else "no"
-    return [f"{PACKAGE}: first run on version {version} (before: {before.get('version')}). "
+    return [f"{TITLE}: first run on version {version} (before: {before.get('version')}). "
             f"Programs that run on your computer changed: {changed}. See the release notes of "
             f"{version} for what is new."]
 
@@ -99,7 +99,7 @@ def start(home: Path, oid: str) -> list[str]:
     if not kept:
         write_json(run / "run.json", {"version": version, "tool": tool})
     elif kept.get("version") != version:
-        said.append(f"{PACKAGE}: this run keeps version {kept.get('version')}; the installed one is "
+        said.append(f"{TITLE}: this run keeps version {kept.get('version')}; the installed one is "
                     f"{version}. Agent definitions follow the installed version after a restart.")
     return said
 

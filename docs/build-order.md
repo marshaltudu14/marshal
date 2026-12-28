@@ -46,7 +46,7 @@ From the hooks block in `settings.json` and the hooks table in `INSTALL.md`.
 Change: generator, `generate.py`, the README team table, the check runner (other slices add their files under
 `tests/`).
 Accept: `claude plugin validate` passes; a second build changes nothing; changing `name.json` renames every
-output; on a clean machine `/spadr <request>` works and the agent can load it by itself.
+output; on a clean machine `/marshal <request>` works and the agent can load it by itself.
 
 ## P. Proof that nothing was lost: `tests/proof/`
 
@@ -58,7 +58,7 @@ Accept: the new one does everything the old one did; a weaker line is mended and
 
 ## F. Switch our two products (each in its own repository)
 
-`orchestrate.project.md` becomes `.spadr/project.md`, unchanged in content; then the old Claude Code copy and its
+`orchestrate.project.md` becomes `.marshal/project.md`, unchanged in content; then the old Claude Code copy and its
 hooks are removed, with the user's word. A copy for another tool stays until the package carries that tool (G2).
 Accept: each product runs one milestone; no old hook fires; no earlier run is disturbed.
 

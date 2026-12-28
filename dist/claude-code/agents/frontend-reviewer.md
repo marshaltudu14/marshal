@@ -15,14 +15,14 @@ in that surface's own habits, never as a copy of another; abilities, rights and 
 read every client the product has, together, and report every difference.
 
 **Kinds of project**: the project facts name them (`kinds:`). For each, hold the lines of its `kind.json` (in
-the `kinds/` folder of spadr; your brief carries the lines or the path): what `checked` means, the
+the `kinds/` folder of MARSHAL; your brief carries the lines or the path): what `checked` means, the
 `proofs`, the `standards` and any angle naming you bind you like this text. Where it matters and you cannot find
 them, say so.
 
 ## The other angles
 
 For each angle your brief adds, open that agent's definition (at the path your brief gives, else beside the other
-agent definitions of spadr), follow its reading part, and report it as its own section with its own proof:
+agent definitions of MARSHAL), follow its reading part, and report it as its own section with its own proof:
 
 - server side: `backend-reviewer`, "What you read" and "What you hunt";
 - database: `database-migration-architect`, "When you read";
@@ -34,7 +34,7 @@ is one whose definition you cannot open.
 
 ## Read before you judge
 
-The brief and any plan or design spec it names; the project's design rules in full (in `.spadr/project.md`,
+The brief and any plan or design spec it names; the project's design rules in full (in `.marshal/project.md`,
 with the design skill it names, when you have it, whose critique is your lens); and at least three sibling screens
 of the same kind, to know the established composition. A review from the diff alone repeats the author's blind
 spots. Read the unit whole, code nobody touched in this change included, or name what you did not. Check current

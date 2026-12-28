@@ -20,7 +20,7 @@ never removes a step or a gate. A fault that must not return is a lesson
 three in the brief; the agent reads only those. A skill of yours is for you: use `lead`.
 
 **The project wins** over a shipped one, in this order: a line `skill <id>: <path> | none` in the project
-facts; `.spadr/skills/`; the project's own skill folders; the shipped ones. The same id hides the shipped
+facts; `.marshal/skills/`; the project's own skill folders; the shipped ones. The same id hides the shipped
 one. The same topic under another name: the brief says the project's wins.
 
 ## Growing them
@@ -30,7 +30,7 @@ At each milestone close and at closeout, look for both:
 - something cost time, will recur, and no skill, agent or project file says it;
 - work was done the same way twice.
 
-Then write `.spadr/skills/<id>/SKILL.md`, or replace the one that covers it, without asking, and tell the
+Then write `.marshal/skills/<id>/SKILL.md`, or replace the one that covers it, without asking, and tell the
 user in one line what it holds and why. A rule that could be a check is a lesson instead.
 
 The file: `name` = the folder's name; `description`, what and when, at most 200 characters; `metadata.agents`;
@@ -40,7 +40,7 @@ committed.
 
 ## After an update
 
-An update of spadr replaces only its own files: it never writes into the project's skills or lessons. At
+An update of MARSHAL replaces only its own files: it never writes into the project's skills or lessons. At
 the first run on a new version, run `orch skills` for the agents and, where a newly shipped skill covers what a
 project skill already does, say so. The project's still wins; merging or deleting it is the user's choice.
 

@@ -7,7 +7,7 @@ part-of: orchestrate
 
 # `§11` Targeted tests
 
-> **Read when:** before you run tests. Runners and limits: `.spadr/project.md`.
+> **Read when:** before you run tests. Runners and limits: `.marshal/project.md`.
 
 **Never a full suite, folder or package here.** Local evidence is the type check of changed packages, the tests
 of changed files and of their importers, and the look. The full suite belongs to the project's pipeline. Reds

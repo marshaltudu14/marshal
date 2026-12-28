@@ -8,7 +8,7 @@ import facts as runfacts
 import indexes
 from binding import bound_run
 from layout import show
-from names import COMMAND, PACKAGE
+from names import COMMAND, TITLE
 from oldcopy import wired
 from package import core, manifest, root
 from reading import report
@@ -66,8 +66,8 @@ def cmd_session_start(args) -> None:
         facts = runfacts.of(coord(), oid)
         context, shown = [], []
         if wired(top):
-            shown.append(f"{PACKAGE}: this project still has the hand-copied workflow. Its own hooks "
-                         f"hold every run started with it; {PACKAGE} holds only runs started here. "
+            shown.append(f"{TITLE}: this project still has the hand-copied workflow. Its own hooks "
+                         f"hold every run started with it; {TITLE} holds only runs started here. "
                          f"Switch between runs, never during one.")
         context.append(f"In this project `orch` and `{COMMAND}` commands run as: "
                        f'sh "{shim().as_posix()}" <command>')
@@ -76,7 +76,7 @@ def cmd_session_start(args) -> None:
         kept = read_json(facts.run / "run.json", {})
         version = manifest()[0]
         if kept and kept.get("version") != version:
-            shown.append(f"{PACKAGE}: this run keeps version {kept.get('version')}; the installed one "
+            shown.append(f"{TITLE}: this run keeps version {kept.get('version')}; the installed one "
                          f"is {version}. Agent definitions follow the installed version.")
         _say(context + shown, shown)
     except (Exception, SystemExit):

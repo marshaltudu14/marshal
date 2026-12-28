@@ -19,7 +19,7 @@ same for one person and for forty.
 ## What goes where
 
 ```
-.spadr/
+.marshal/
   project.md              committed; the project facts
   work/                   the plan: committed when shared, ignored when private
     <feature>/feature.md  requirement
@@ -31,7 +31,7 @@ same for one person and for forty.
   private/                never committed: board, run folders, agent reports, logs, scratch, overviews
 ```
 
-`drafts/`, `proposals/` and `backup/` are never committed. The engine writes `.spadr/.gitignore`. One file per
+`drafts/`, `proposals/` and `backup/` are never committed. The engine writes `.marshal/.gitignore`. One file per
 thing, so two people seldom change the same one. A thing is closed by `state: done` in its file. Lists and
 overviews are generated into `private/` and never edited or committed.
 
@@ -43,7 +43,7 @@ until mended. Sharing later is one step; un-sharing cannot remove what git histo
 
 ## Claiming a milestone between people
 
-The claim is the branch `spadr/<feature>/<milestone>`: the same name for everybody.
+The claim is the branch `marshal/<feature>/<milestone>`: the same name for everybody.
 
 1. Fetch. If that branch exists on the remote, or the milestone is done, refuse and name who holds it.
 2. Make the branch from the base, commit `holder:` (the git user name), `claimed:` into the milestone file.

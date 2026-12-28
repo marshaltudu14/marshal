@@ -22,8 +22,9 @@ hook. The builder who mends writes the guard in the same slice.
 
 ## The file
 
-`.spadr/work/lessons/<fault-in-words>.md`, one per lesson, shared or private as the plan is.
-`orch lesson new` first shows the lessons on the same paths: the same fault means rewrite that file.
+`.marshal/work/lessons/<fault-in-words>.md`, one per lesson, shared or private as the plan is.
+`orch lesson new` first shows the lessons on the same paths: the same fault means rewrite that file. `--separate`
+says it is another fault; `--private` writes it uncommitted.
 
 ```
 # <what goes wrong, one line>
@@ -54,7 +55,7 @@ the tool cannot refuse, say so.
 
 - A guarded lesson goes into no prompt: the check speaks when hit.
 - `orch lesson for <paths>` prints the text and hook rules that match; quote them in block 4 of the brief,
-  beside the rulings.
+  beside the rulings. For a reader add `--reading <feature>`, which leaves out its own.
 - **A reader never gets a lesson `from` the feature it reads**, or it learns what was found and mended.
 - Lessons are in no start or after-reset reading list.
 
@@ -77,7 +78,7 @@ private until mended.
 - anything near release, money, rights or deleting data beyond today's gates.
 
 Other guards are ordinary test work, told in the report. No pattern may refuse reading, asking the user,
-`orch allow`, or mending a lesson. A fault of spadr itself is not a project lesson: draft the report for
+`orch allow`, or mending a lesson. A fault of MARSHAL itself is not a project lesson: draft the report for
 the user to send.
 
 ## → NEXT

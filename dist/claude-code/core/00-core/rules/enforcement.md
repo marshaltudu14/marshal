@@ -2,7 +2,7 @@
 id: 00-core/rules/enforcement
 title: "Rules: what the hook holds and what only you hold"
 read-when: "A hook refused or remarked, an exception is needed, or a mandatory step changes."
-part-of: spadr
+part-of: marshal
 ---
 
 # What holds each mandatory step
@@ -22,7 +22,7 @@ leave it: record their words with `orch allow leave "<what the user said>"`. To 
 | `release` | a push to `main`, `master` or a release branch, of a tag or of every branch; publishing or deploying by the usual commands and the project's; a migration of a deployed database; a merge of a pull request no person approved | the user's word is recorded |
 | `own-files` | a change of the run's pinned copy or of a session's binding | never |
 | `wave` | a pull request opened or merged without a green review wave | the wave is recorded green |
-| `unread` | after a compaction: sending an agent, committing or writing outside the run files (`.spadr/work/`, `private/`). At any time: sending an agent, a pull request or closing a milestone before the file on the `NOW:` line was read | the named files are read |
+| `unread` | after a compaction: sending an agent, committing or writing outside the run files (`.marshal/work/`, `private/`). At any time: sending an agent, a pull request or closing a milestone before the file on the `NOW:` line was read | the named files are read |
 | `close` | ticking a batch check, QA walk, scale pass or review gate without its record; closing a milestone while a page it touched has no look; closing a finding with no `lesson:` line | the record is written |
 | `lesson` | a command or a write that a project's hook lesson names | the user's word |
 | `helper-git` | an agent changing this repository (commit, stash, switch, reset, push and the like) | never; you do it |

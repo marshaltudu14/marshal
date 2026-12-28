@@ -8,7 +8,7 @@ part-of: orchestrate
 # The running app
 
 > **Read when:** before the look. How this product starts, signs in and which devices it has:
-> `.spadr/project.md`. No screen: run the product as its user does and record that as the look.
+> `.marshal/project.md`. No screen: run the product as its user does and record that as the look.
 
 **Surfaces.** Screens here means every surface of the project's kinds, and each step holds there as strictly. A
 surface falls away only when every kind of the project lists it in `fallsAway` (`kinds/<id>/kind.json`).

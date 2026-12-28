@@ -1,6 +1,6 @@
 # Contract: setup and settings
 
-Plug and play: `/spadr <what you want>` works with nothing filled in. As today, a run that finds no project
+Plug and play: `/marshal <what you want>` works with nothing filled in. As today, a run that finds no project
 facts writes them from the repository and asks only what cannot be found.
 
 Setup is an offer, for an empty folder or a project with no product document, or when the user says "setup".
@@ -14,7 +14,7 @@ product.
 
 | File | Holds | Limit |
 |---|---|---|
-| `.spadr/project.md` | kinds, plan shared or not, and every heading of `project-template.md` | 8 KB |
+| `.marshal/project.md` | kinds, plan shared or not, and every heading of `project-template.md` | 8 KB |
 | `docs/product.md` | who it is for, their working day, what it must not do, what is sold | 12 KB |
 | `docs/features.md`, `docs/standards.md`, `docs/glossary.md` | features in order; stack, look, tests; the users' words | 12 KB each |
 
@@ -33,7 +33,7 @@ product.
 
 ## Settings
 
-There is no settings file beside the project facts, which SPADR fills itself and the user may correct. The
+There is no settings file beside the project facts, which MARSHAL fills itself and the user may correct. The
 one switch is `Plan shared: yes | no`. The other headings are those of today (release branches and commands,
 machine limits, standing rules, and so on), each with a default. Nothing there, no flag and no phrase switches
 planning, tests, reviews or a gate off. A machine limit makes agents take turns; it drops none. As today, one

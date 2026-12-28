@@ -6,7 +6,7 @@ A tool is one folder, `src/tools/<id>/`, holding `tool.json` ([schema](../../sch
 
 ## One command
 
-There is **one** command, `spadr` ("spader"), and it is also a skill. Both come from one source (the core
+There is **one** command, `marshal`, and it is also a skill. Both come from one source (the core
 router), as one `SKILL.md` per tool.
 
 | The user | It does |
@@ -20,10 +20,10 @@ router), as one `SKILL.md` per tool.
 
 | Tool | Typed | Source, read 2026-12-28 |
 |---|---|---|
-| Claude Code | `/spadr` (documented: the short name works unless another command has it); full form `/spadr:spadr`. A skill is both typed and loaded by the agent. | [skills](https://code.claude.com/docs/en/skills) |
-| Codex | `$spadr:spadr` or `/skills`: its source code names a packaged skill `plugin:skill`. Whether `$spadr` also works is not verified. Loading by itself is on by default. | [build skills](https://learn.chatgpt.com/docs/build-skills.md), [naming code](https://github.com/openai/codex/blob/main/codex-rs/ext/skills/src/loader/namespace.rs) |
+| Claude Code | `/marshal` (documented: the short name works unless another command has it); full form `/marshal:marshal`. A skill is both typed and loaded by the agent. | [skills](https://code.claude.com/docs/en/skills) |
+| Codex | `$marshal:marshal` or `/skills`: its source code names a packaged skill `plugin:skill`. Whether `$marshal` also works is not verified. Loading by itself is on by default. | [build skills](https://learn.chatgpt.com/docs/build-skills.md), [naming code](https://github.com/openai/codex/blob/main/codex-rs/ext/skills/src/loader/namespace.rs) |
 
-No built-in command of either tool is called `spadr`; a neighbor feature such as agent teams does not take the name
+No built-in command of either tool is called `marshal`; a neighbor feature such as agent teams does not take the name
 ([Claude Code](https://code.claude.com/docs/en/commands),
 [Codex](https://learn.chatgpt.com/docs/developer-commands?surface=cli)). Check again if the name changes. A
 project on the old copy keeps its old command until that is removed; there is no second name for the new one.

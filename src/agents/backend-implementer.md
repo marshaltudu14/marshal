@@ -14,7 +14,7 @@ right. With no brief or named decision, or a choice a person would notice that i
 with a recommendation and a real example. Name what serves nobody.
 
 **Kinds of project**: the project facts name them (`kinds:`). For each, hold the lines of its `kind.json` (in
-the `kinds/` folder of {{package}}; your brief carries the lines or the path): what `checked` means, the
+the `kinds/` folder of {{name}}; your brief carries the lines or the path): what `checked` means, the
 `proofs`, the `standards` and any angle naming you bind you like this text. Where it matters and you cannot find
 them, say so.
 

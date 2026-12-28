@@ -4,7 +4,7 @@
     python tests/refusals/play.py --old <folder>        the new hook against the old one in <folder>, live
     python tests/refusals/play.py --old <folder> --record     and write recorded.json again
 
-<folder> holds the old orch.py and gates.py (also: SPADR_OLD_ENGINE). It is only read: both are copied
+<folder> holds the old orch.py and gates.py (also: MARSHAL_OLD_ENGINE). It is only read: both are copied
 away before they run. Fails when the old hook refuses or remarks something the new one does not.
 """
 
@@ -30,8 +30,8 @@ def plain(words: str, side) -> str:
     for spelling in (side.repo.here, str(side.repo.path), side.repo.here.lower()):
         words = words.replace(spelling, "<repo>")
     words = words.replace(side.run, "<run>").replace(side.run.lower(), "<run>")
-    words = re.sub(r"ORCHESTRATE:", "SPADR:", words)
-    words = re.sub(r"(?m)^orchestrate:", "spadr:", words)
+    words = re.sub(r"ORCHESTRATE:", "MARSHAL:", words)
+    words = re.sub(r"(?m)^orchestrate:", "MARSHAL:", words)
     words = re.sub(r"\bM\d{9,}-\d+\b|\b[0-9a-f]{12}\b", "<id>", words)
     words = re.sub(r"ORCH-peer-\d{4}", "<peer>", words)
     return words
@@ -99,7 +99,7 @@ def compare(old: dict, new: dict) -> tuple[list[str], list[str]]:
 def main(argv: list[str]) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    folder = argv[argv.index("--old") + 1] if "--old" in argv else os.environ.get("SPADR_OLD_ENGINE")
+    folder = argv[argv.index("--old") + 1] if "--old" in argv else os.environ.get("MARSHAL_OLD_ENGINE")
     if folder:
         old = played_old(Path(folder))
         if "--record" in argv:

@@ -54,10 +54,10 @@ class Tree(Case):
         self.finish()
 
     def test_no_word_of_one_repository(self):
-        """The words come from a project file that lists them; SPADR_PROJECT_WORDS names it."""
-        named = os.environ.get("SPADR_PROJECT_WORDS")
+        """The words come from a project file that lists them; MARSHAL_PROJECT_WORDS names it."""
+        named = os.environ.get("MARSHAL_PROJECT_WORDS")
         if not named:
-            self.skipTest("SPADR_PROJECT_WORDS names no project file")
+            self.skipTest("MARSHAL_PROJECT_WORDS names no project file")
         text = Path(named).read_text(encoding="utf-8")
         part = re.split(r"(?m)^## Words that must never appear in the workflow.*$", text)
         words = re.findall(r"(?m)^- `(.*)`", part[1].split("\n## ")[0]) if len(part) > 1 else []

@@ -10,7 +10,7 @@ from harness import Case, Repo
 class Sessions(Case):
     def test_sessions_messages_locks_and_reaping(self):
         repo = Repo(self.base, "repo")
-        repo.write(".git/info/exclude", ".spadr/\n")
+        repo.write(".git/info/exclude", ".marshal/\n")
         repo.git("branch", "feat/live")
         repo.git("branch", "feat/landed")
         orch, says = repo.orch, repo.says

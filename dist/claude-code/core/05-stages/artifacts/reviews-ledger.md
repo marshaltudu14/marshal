@@ -11,7 +11,7 @@ part-of: orchestrate
 > **Read when:** a feature gets its folder, a wave ends, or the guard refuses. Rules:
 > [`../review-rounds.md`](../review-rounds.md).
 
-One per feature (and per single repair): `.spadr/work/<slug>-F<NN>/reviews/`. Create it with
+One per feature (and per single repair): `.marshal/work/<slug>-F<NN>/reviews/`. Create it with
 `orch rounds init <slug>-F<NN> --branch <branch>`, which writes `ledger.md`. A script reads these files, so
 keep the lines and their names.
 
@@ -40,7 +40,7 @@ Waiver: none
   closed its head says `lesson: <file>` or `lesson: none, <why>`
   ([`../../01-protocol/sop-11-lessons.md`](../../01-protocol/sop-11-lessons.md)).
 - **Not faults:** one file each: `kind: not-a-fault` · then `# <what, and why not>`.
-- **A security finding** goes to `.spadr/private/findings/<feature>/` in the same shape until mended.
+- **A security finding** goes to `.marshal/private/findings/<feature>/` in the same shape until mended.
 
 `orch rounds show <feature>` prints what is green and what is open; the open ones are listed in
 `private/index/<feature>-reviews.md`. A feature closed with `state: done` answers no pull request.

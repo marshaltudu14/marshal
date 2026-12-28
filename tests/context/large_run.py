@@ -18,7 +18,7 @@ CORE = ROOT / "src" / "core"
 ARTIFACTS = CORE / "05-stages" / "artifacts"
 LIMITS = json.loads((CORE / "limits.json").read_text(encoding="utf-8"))
 FULL = 56000  # the largest requirement documents of real features
-FOLDER, RUN, CURRENT = ".spadr", "ORCH-shop-0900", "shop-F08"
+FOLDER, RUN, CURRENT = ".marshal", "ORCH-shop-0900", "shop-F08"
 FEATURES = [f"shop-F{n:02d}" for n in range(1, 9)]
 
 

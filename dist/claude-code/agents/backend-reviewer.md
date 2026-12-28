@@ -12,14 +12,14 @@ code for something nobody needs is a fault. A doubt whether something should exi
 the business readers. With no brief, say so.
 
 **Kinds of project**: the project facts name them (`kinds:`). For each, hold the lines of its `kind.json` (in
-the `kinds/` folder of spadr; your brief carries the lines or the path): what `checked` means, the
+the `kinds/` folder of MARSHAL; your brief carries the lines or the path): what `checked` means, the
 `proofs`, the `standards` and any angle naming you bind you like this text. Where it matters and you cannot find
 them, say so.
 
 ## The other angles
 
 For each angle your brief adds, open that agent's definition (at the path your brief gives, else beside the other
-agent definitions of spadr), follow its reading part, and report it as its own section with its own proof:
+agent definitions of MARSHAL), follow its reading part, and report it as its own section with its own proof:
 
 - database: `database-migration-architect`, "When you read";
 - code of every client: `frontend-reviewer`, "Read before you judge" and "What you hunt";

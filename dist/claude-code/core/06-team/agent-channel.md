@@ -3,7 +3,7 @@ id: 06-team/agent-channel
 title: "The agent channel: a wave tells each other facts, and you read all of it"
 sections: ["6-8"]
 read-when: "Before dispatching a wave of two or more agents."
-part-of: spadr
+part-of: marshal
 ---
 
 # The agent channel

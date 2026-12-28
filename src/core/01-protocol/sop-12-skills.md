@@ -40,7 +40,7 @@ committed.
 
 ## After an update
 
-An update of {{package}} replaces only its own files: it never writes into the project's skills or lessons. At
+An update of {{name}} replaces only its own files: it never writes into the project's skills or lessons. At
 the first run on a new version, run `orch skills` for the agents and, where a newly shipped skill covers what a
 project skill already does, say so. The project's still wins; merging or deleting it is the user's choice.
 

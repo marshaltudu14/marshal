@@ -113,7 +113,7 @@ class New(hooks.New):
     engine = DIST / "engine" / "boot.py"
 
     def read_path(self, step):
-        return self.repo.path / f".spadr/private/runs/{self.run}/pinned/core" / step
+        return self.repo.path / f".marshal/private/runs/{self.run}/pinned/core" / step
 
     def path(self, what):
         if what == "resume":
@@ -123,7 +123,7 @@ class New(hooks.New):
         return super().path(what)
 
     def agent_name(self, name):
-        return "spadr:" + name  # the name a packaged agent arrives under
+        return "marshal:" + name  # the name a packaged agent arrives under
 
     def after_reset(self):
         payload = {"session_id": "sid", "transcript_path": posix(self.tx.path), "source": "compact",
@@ -349,7 +349,7 @@ def new_only(s):
     s.write("board", board[:200])
     yield "size of a run file", "a write over one and a half times the limit", s.hook(
         "Write", {"file_path": posix(s.path("board")), "content": board})
-    feature = f".spadr/work/f/feature.md"
+    feature = f".marshal/work/f/feature.md"
     s.repo.write(feature, "title: f\n\n# f\n")
     yield "closing a feature", "marked done while a milestone is open", s.hook(
         "Edit", {"file_path": f"{s.repo.here}/{feature}", "old_string": "title: f", "new_string": "title: f\nstate: done"})

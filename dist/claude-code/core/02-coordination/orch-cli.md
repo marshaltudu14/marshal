@@ -2,7 +2,7 @@
 id: 02-coordination/orch-cli
 title: "orch: the tool, your id and where shared state lives"
 read-when: "At §0.5, and for a command you have not used this session."
-part-of: spadr
+part-of: marshal
 ---
 
 # `orch`

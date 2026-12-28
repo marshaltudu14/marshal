@@ -98,7 +98,7 @@ DECIDED BY  : lead, shown to the user
    decision made in it: what, for whom, one example, because.
    **It stops nothing.** It is there to be read, not approved: no question, no pause. Only a decision the
    procedure already reserves for the user is asked.
-6. **It is KEPT.** Each full brief is a file, `.spadr/work/briefs/<date>-<name>.md`, replaced in place when
+6. **It is KEPT.** Each full brief is a file, `.marshal/work/briefs/<date>-<name>.md`, replaced in place when
    the decision changes ([`../05-stages/artifacts/00-overview.md`](../05-stages/artifacts/00-overview.md)). A
    rule that holds on several screens also gets its ruling in `work/decisions/`, naming the brief.
 7. **It TRAVELS.** Every delegation prompt that builds or changes something carries the brief (block 3; a

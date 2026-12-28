@@ -8,7 +8,7 @@ part-of: orchestrate
 
 # The board and the run's files
 
-> **Read when:** before every write to a file under `.spadr/work/` or `.spadr/private/`.
+> **Read when:** before every write to a file under `.marshal/work/` or `.marshal/private/`.
 
 ## A run's files hold only what is particular to the run
 
@@ -59,7 +59,7 @@ One per feature, one row per page: [`../batch-build-and-check.md`](../batch-buil
 
 ## `board.md`: seven parts, no others
 
-`.spadr/private/runs/<run-id>/board.md`. Phases, milestones and tasks are not on it; they are in the plan
+`.marshal/private/runs/<run-id>/board.md`. Phases, milestones and tasks are not on it; they are in the plan
 and milestone files. Only this run reads it.
 
 **1. Header**, rewritten in place:

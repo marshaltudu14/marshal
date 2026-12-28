@@ -1,6 +1,6 @@
 # PLAN — F<NN> <Feature Name>
 
-<!-- Copy to .spadr/work/<slug>-F<NN>/plan.md. Rules: 05-stages/artifacts/plan-file.md -->
+<!-- Copy to .marshal/work/<slug>-F<NN>/plan.md. Rules: 05-stages/artifacts/plan-file.md -->
 
 FEATURE:  <slug>-F<NN>        BRANCH: feat/<slug>        BASE: origin/<base>@<sha7>
 ACTIVE:   M<NN> — <title>, M<NN> — <title>

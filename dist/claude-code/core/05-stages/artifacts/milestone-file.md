@@ -38,7 +38,7 @@ Work that would stop the milestone being vertical or checkable in one sitting is
 Every finding and owed item (review, QA, test, an agent's `NOT DONE` or `RISKS`, a user question) is a
 checkbox line with id, severity, layer and `OPEN → FIXED → VERIFIED` or `DEFERRED → <plan row>`, written the
 turn it appears. Ticked only on your own verification. No exit while a line is unticked. A security finding's
-line names only its file in `.spadr/private/findings/`.
+line names only its file in `.marshal/private/findings/`.
 
 ## Done, by slice type
 

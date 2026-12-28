@@ -8,7 +8,7 @@ part-of: orchestrate
 # The shared local stack: the `MIGLOCK` lease
 
 > **Read when:** before any of those four, every time. How this repository starts, applies and verifies:
-> `.spadr/project.md`. No database: write `N/A, because…`; the lease then guards only shared
+> `.marshal/project.md`. No database: write `N/A, because…`; the lease then guards only shared
 > generated folders.
 
 Wherever a step says database, schema, migration, seed or `MIGLOCK`, it applies where the project has them,

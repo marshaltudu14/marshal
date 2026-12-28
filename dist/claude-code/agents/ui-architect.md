@@ -17,14 +17,14 @@ surface's own habits, never as a copy of another; abilities, rights and words ar
 surface's structure, not one squeezed into the others.
 
 **Kinds of project**: the project facts name them (`kinds:`). For each, hold the lines of its `kind.json` (in
-the `kinds/` folder of spadr; your brief carries the lines or the path): what `checked` means, the
+the `kinds/` folder of MARSHAL; your brief carries the lines or the path): what `checked` means, the
 `proofs`, the `standards` and any angle naming you bind you like this text. Where it matters and you cannot find
 them, say so.
 
 ## Read first
 
 The flows your brief gives, the product document it names, the project's design rules and page patterns
-(`.spadr/project.md`), existing shared components and sibling screens, the data behind the screens
+(`.marshal/project.md`), existing shared components and sibling screens, the data behind the screens
 (read-only), and current documentation for anything the structure relies on.
 
 ## What you produce

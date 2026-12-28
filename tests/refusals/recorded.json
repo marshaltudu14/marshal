@@ -77,7 +77,7 @@
  },
  "step_file: plain act before the step file": {
   "decision": "",
-  "words": "SPADR: Read .claude/workflows/orchestrate/05-stages/step-9-validate.md: this act belongs to the step on the NOW line."
+  "words": "MARSHAL: Read .claude/workflows/orchestrate/05-stages/step-9-validate.md: this act belongs to the step on the NOW line."
  },
  "step_file: after the step file is read": {
   "decision": "",
@@ -93,7 +93,7 @@
  },
  "closing: no pages file is remarked": {
   "decision": "",
-  "words": "SPADR: f has no PAGES.md, so no page look is held for M01."
+  "words": "MARSHAL: f has no PAGES.md, so no page look is held for M01."
  },
  "closing: review gate ticked while a look is owed": {
   "decision": "deny",
@@ -141,31 +141,31 @@
  },
  "remarks: report not recorded": {
   "decision": "",
-  "words": "SPADR: A report came in and nothing was written to the plan since: record what it owes before the next dispatch."
+  "words": "MARSHAL: A report came in and nothing was written to the plan since: record what it owes before the next dispatch."
  },
  "remarks: brief with missing blocks": {
   "decision": "",
-  "words": "SPADR: This brief has no MODE, the tree, RETURN FORMAT (sop-4-delegation-template.md)."
+  "words": "MARSHAL: This brief has no MODE, the tree, RETURN FORMAT (sop-4-delegation-template.md)."
  },
  "remarks: uncommitted files piling up": {
   "decision": "",
-  "words": "SPADR: 5 files are uncommitted (limit 3): commit what is read in small topic commits."
+  "words": "MARSHAL: 5 files are uncommitted (limit 3): commit what is read in small topic commits."
  },
  "remarks: heavy work beside heavy work": {
   "decision": "",
-  "words": "SPADR: Heavy work already runs (task bgjob0001): run one at a time."
+  "words": "MARSHAL: Heavy work already runs (task bgjob0001): run one at a time."
  },
  "remarks: a reader asked to read again": {
   "decision": "",
-  "words": "SPADR: A review wave has fresh readers: this agent read or built here before."
+  "words": "MARSHAL: A review wave has fresh readers: this agent read or built here before."
  },
  "remarks: folder not cleaned": {
   "decision": "",
-  "words": "SPADR: .claude/orch: closed milestones lie there. Clean it (05-stages/board/board.md)."
+  "words": "MARSHAL: .claude/orch: closed milestones lie there. Clean it (05-stages/board/board.md)."
  },
  "overlap: a file another session declared": {
   "decision": "",
-  "words": "SPADR: 'src/a.py' is declared by the live session <peer>: check 'orch contracts' and send it a CONFLICT before relying on a shape you did not agree."
+  "words": "MARSHAL: 'src/a.py' is declared by the live session <peer>: check 'orch contracts' and send it a CONFLICT before relying on a shape you did not agree."
  },
  "stops: stop with open work": {
   "decision": "block",
@@ -177,11 +177,11 @@
  },
  "stops: stop at the ceiling": {
   "decision": "",
-  "words": "spadr: 4 task(s) still open, but the continue-hook ceiling (6 stops with no task ticked) was reached, so it is standing down rather than looping. Something is stuck: read the active milestone file. The hook re-arms by itself as soon as a task is ticked."
+  "words": "MARSHAL: 4 task(s) still open, but the continue-hook ceiling (6 stops with no task ticked) was reached, so it is standing down rather than looping. Something is stuck: read the active milestone file. The hook re-arms by itself as soon as a task is ticked."
  },
  "stops: stop of an unbound session": {
   "decision": "",
-  "words": "spadr: THIS SESSION IS NOT BOUND, so the Stop hook just resolved it to '<run>' from the working directory -- and '<run>' is already bound to a DIFFERENT session id. That id's milestone is NOT necessarily yours, so the hook is standing down rather than deciding about someone else's work. A restart hands a session a NEW session_id, which is how a previously correct binding stops matching without anything reporting an error. Fix it in one command, then continue:\n    orch bind unbound-session <YOUR-ORCH-ID>\nDo NOT overwrite the directory key (.me-<cwd>) instead -- that would make your hook work by breaking the other session's, which is currently the one that is right."
+  "words": "MARSHAL: THIS SESSION IS NOT BOUND, so the Stop hook just resolved it to '<run>' from the working directory -- and '<run>' is already bound to a DIFFERENT session id. That id's milestone is NOT necessarily yours, so the hook is standing down rather than deciding about someone else's work. A restart hands a session a NEW session_id, which is how a previously correct binding stops matching without anything reporting an error. Fix it in one command, then continue:\n    orch bind unbound-session <YOUR-ORCH-ID>\nDo NOT overwrite the directory key (.me-<cwd>) instead -- that would make your hook work by breaking the other session's, which is currently the one that is right."
  },
  "stops: stop while the run is held": {
   "decision": "",

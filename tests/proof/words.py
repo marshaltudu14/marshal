@@ -40,7 +40,7 @@ def messages(files):
 
 
 def plain(text):
-    text = re.sub(r"(?i)orchestrate(\.project\.md)?", "spadr", text)
+    text = re.sub(r"(?i)orchestrate(\.project\.md)?", "marshal", text)
     return re.sub(r"[^a-z]+", " ", text.lower()).strip()
 
 

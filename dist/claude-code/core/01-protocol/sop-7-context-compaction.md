@@ -15,8 +15,8 @@ Put it first, after making sure the run files are current:
 
 ```
 ORCHESTRATOR RUN, reload before continuing:
-  RESUME    : <absolute path of .spadr/private/runs/<run-id>/pinned/core/RESUME.md>  READ THIS FIRST
-  ARTIFACTS : <absolute path of .spadr/ in the home checkout>  (run: private/runs/<run-id>/, plan: work/)
+  RESUME    : <absolute path of .marshal/private/runs/<run-id>/pinned/core/RESUME.md>  READ THIS FIRST
+  ARTIFACTS : <absolute path of .marshal/ in the home checkout>  (run: private/runs/<run-id>/, plan: work/)
   MODE      : <DETAILED|QUICK> · RUN <Autonomous|Checkpoint>
   HOME      : <home checkout>          ORCH ID : <run-id>
   NOW       : §<n> <step> → <file>     RESUME AT : <the one next action>

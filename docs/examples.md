@@ -4,7 +4,7 @@ Invented products, people and numbers.
 
 # 1. A dance school's booking website, from an empty folder
 
-> `/spadr I want a booking website for our dance school`
+> `/marshal I want a booking website for our dance school`
 >
 > There is nothing here yet and no project facts. A short setup first gives the work a strong base: a few
 > questions, then drafts you confirm. Shall we?
@@ -136,7 +136,7 @@ A plant nursery's app for its delivery drivers. The readme says "Driver app" and
 `package.json` with `react-native`, `android/`, `ios/`, 310 source files, an `.env`, `docs/api-notes.md`, and
 two years of changes.
 
-> `/spadr drivers lose delivery marks when there is no signal`
+> `/marshal drivers lose delivery marks when there is no signal`
 >
 > There are no project facts yet. Setup takes a few minutes and then I work on this. Shall we?
 > **Go on.**
@@ -252,7 +252,7 @@ Release commands: [unknown]
 ```
 
 > For drivers, internal. I assumed drivers must not see other routes and older app versions keep working.
-> Unknown: "nobody home", how long photos stay. Your readme is unchanged; `.spadr/proposals/README.md`
+> Unknown: "nobody home", how long photos stay. Your readme is unchanged; `.marshal/proposals/README.md`
 > suggests one with the right start command. Confirm, change, or stop?
 > **Confirm.**
 >

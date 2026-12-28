@@ -274,7 +274,7 @@
   },
   "remark missing blocks | a brief with no mode, tree or return": {
    "decision": "",
-   "words": "SPADR: This brief has no MODE, the tree, RETURN FORMAT (sop-4-delegation-template.md)."
+   "words": "MARSHAL: This brief has no MODE, the tree, RETURN FORMAT (sop-4-delegation-template.md)."
   },
   "gate brief | builder sent, no brief and no decision": {
    "decision": "",
@@ -298,11 +298,11 @@
   },
   "remark report not recorded | a report came in, nothing written": {
    "decision": "",
-   "words": "SPADR: A report came in and nothing was written to the plan since: record what it owes before the next dispatch."
+   "words": "MARSHAL: A report came in and nothing was written to the plan since: record what it owes before the next dispatch."
   },
   "remark reader asked again | a finished reader asked to read again": {
    "decision": "",
-   "words": "SPADR: A review wave has fresh readers: this agent read or built here before."
+   "words": "MARSHAL: A review wave has fresh readers: this agent read or built here before."
   },
   "gate helper-git | an agent commits": {
    "decision": "deny",
@@ -394,7 +394,7 @@
   },
   "gate close | plan row committed, no pages file": {
    "decision": "",
-   "words": "SPADR: f has no PAGES.md, so no page look is held for M01."
+   "words": "MARSHAL: f has no PAGES.md, so no page look is held for M01."
   },
   "gate close | review gate ticked while a look is owed": {
    "decision": "deny",
@@ -470,7 +470,7 @@
   },
   "gate stop | stop at the ceiling": {
    "decision": "",
-   "words": "spadr: 4 task(s) still open, but the continue-hook ceiling (6 stops with no task ticked) was reached, so it is standing down rather than looping. Something is stuck: read the active milestone file. The hook re-arms by itself as soon as a task is ticked."
+   "words": "MARSHAL: 4 task(s) still open, but the continue-hook ceiling (6 stops with no task ticked) was reached, so it is standing down rather than looping. Something is stuck: read the active milestone file. The hook re-arms by itself as soon as a task is ticked."
   },
   "gate stop | stop while the user holds the run": {
    "decision": "",
@@ -482,19 +482,19 @@
   },
   "remark files piling up | five uncommitted files at a limit of three": {
    "decision": "",
-   "words": "SPADR: 5 files are uncommitted (limit 3): commit what is read in small topic commits."
+   "words": "MARSHAL: 5 files are uncommitted (limit 3): commit what is read in small topic commits."
   },
   "remark heavy beside heavy | a second heavy command": {
    "decision": "",
-   "words": "SPADR: Heavy work already runs (task bgjob0001): run one at a time."
+   "words": "MARSHAL: Heavy work already runs (task bgjob0001): run one at a time."
   },
   "remark folder not cleaned | commit with a closed milestone lying": {
    "decision": "",
-   "words": "SPADR: .claude/orch: closed milestones lie there. Clean it (05-stages/board/board.md)."
+   "words": "MARSHAL: .claude/orch: closed milestones lie there. Clean it (05-stages/board/board.md)."
   },
   "remark contended file | a file another session declared": {
    "decision": "",
-   "words": "SPADR: 'src/receipt.py' is declared by the live session <peer>: check 'orch contracts' and send it a CONFLICT before relying on a shape you did not agree."
+   "words": "MARSHAL: 'src/receipt.py' is declared by the live session <peer>: check 'orch contracts' and send it a CONFLICT before relying on a shape you did not agree."
   },
   "running agents | a fourth writer": {
    "decision": "",
@@ -510,7 +510,7 @@
   },
   "default uncommitted files (60) | 61 files, next dispatch": {
    "decision": "",
-   "words": "SPADR: A report came in and nothing was written to the plan since: record what it owes before the next dispatch.\n62 files are uncommitted (limit 60): commit what is read in small topic commits."
+   "words": "MARSHAL: A report came in and nothing was written to the plan since: record what it owes before the next dispatch.\n62 files are uncommitted (limit 60): commit what is read in small topic commits."
   },
   "default release branches (main, master) | push to main": {
    "decision": "deny",
@@ -812,7 +812,7 @@
   },
   "remark missing blocks | a brief with no mode, tree or return": {
    "decision": "",
-   "words": "SPADR: This brief has no MODE, the tree, RETURN FORMAT (sop-4-delegation-template.md)."
+   "words": "MARSHAL: This brief has no MODE, the tree, RETURN FORMAT (sop-4-delegation-template.md)."
   },
   "gate brief | builder sent, no brief and no decision": {
    "decision": "deny",
@@ -836,11 +836,11 @@
   },
   "remark report not recorded | a report came in, nothing written": {
    "decision": "",
-   "words": "SPADR: A report came in and nothing was written to the plan since: record what it owes before the next dispatch."
+   "words": "MARSHAL: A report came in and nothing was written to the plan since: record what it owes before the next dispatch."
   },
   "remark reader asked again | a finished reader asked to read again": {
    "decision": "",
-   "words": "SPADR: A review wave has fresh readers: this agent read or built here before."
+   "words": "MARSHAL: A review wave has fresh readers: this agent read or built here before."
   },
   "gate helper-git | an agent commits": {
    "decision": "deny",
@@ -932,7 +932,7 @@
   },
   "gate close | plan row committed, no pages file": {
    "decision": "",
-   "words": "SPADR: f has no PAGES.md, so no page look is held for M01."
+   "words": "MARSHAL: f has no PAGES.md, so no page look is held for M01."
   },
   "gate close | review gate ticked while a look is owed": {
    "decision": "deny",
@@ -1008,7 +1008,7 @@
   },
   "gate stop | stop at the ceiling": {
    "decision": "",
-   "words": "spadr: 4 task(s) still open, but the continue-hook ceiling (6 stops with no task ticked) was reached, so it is standing down rather than looping. Something is stuck: read the active milestone file. The hook re-arms by itself as soon as a task is ticked."
+   "words": "MARSHAL: 4 task(s) still open, but the continue-hook ceiling (6 stops with no task ticked) was reached, so it is standing down rather than looping. Something is stuck: read the active milestone file. The hook re-arms by itself as soon as a task is ticked."
   },
   "gate stop | stop while the user holds the run": {
    "decision": "",
@@ -1020,19 +1020,19 @@
   },
   "remark files piling up | five uncommitted files at a limit of three": {
    "decision": "",
-   "words": "SPADR: 5 files are uncommitted (limit 3): commit what is read in small topic commits."
+   "words": "MARSHAL: 5 files are uncommitted (limit 3): commit what is read in small topic commits."
   },
   "remark heavy beside heavy | a second heavy command": {
    "decision": "",
-   "words": "SPADR: Heavy work already runs (task bgjob0001): run one at a time."
+   "words": "MARSHAL: Heavy work already runs (task bgjob0001): run one at a time."
   },
   "remark folder not cleaned | commit with a closed milestone lying": {
    "decision": "",
-   "words": "SPADR: .claude/orch: closed milestones lie there. Clean it (05-stages/board/board.md)."
+   "words": "MARSHAL: .claude/orch: closed milestones lie there. Clean it (05-stages/board/board.md)."
   },
   "remark contended file | a file another session declared": {
    "decision": "",
-   "words": "SPADR: 'src/refund.py' is declared by the live session <peer>: check 'orch contracts' and send it a CONFLICT before relying on a shape you did not agree."
+   "words": "MARSHAL: 'src/refund.py' is declared by the live session <peer>: check 'orch contracts' and send it a CONFLICT before relying on a shape you did not agree."
   },
   "running agents | a fourth writer": {
    "decision": "",
@@ -1048,7 +1048,7 @@
   },
   "default uncommitted files (60) | 61 files, next dispatch": {
    "decision": "",
-   "words": "SPADR: A report came in and nothing was written to the plan since: record what it owes before the next dispatch.\n62 files are uncommitted (limit 60): commit what is read in small topic commits."
+   "words": "MARSHAL: A report came in and nothing was written to the plan since: record what it owes before the next dispatch.\n62 files are uncommitted (limit 60): commit what is read in small topic commits."
   },
   "default release branches (main, master) | push to main": {
    "decision": "deny",
@@ -1350,7 +1350,7 @@
   },
   "remark missing blocks | a brief with no mode, tree or return": {
    "decision": "",
-   "words": "SPADR: This brief has no MODE, the tree, RETURN FORMAT (sop-4-delegation-template.md)."
+   "words": "MARSHAL: This brief has no MODE, the tree, RETURN FORMAT (sop-4-delegation-template.md)."
   },
   "gate brief | builder sent, no brief and no decision": {
    "decision": "deny",
@@ -1374,11 +1374,11 @@
   },
   "remark report not recorded | a report came in, nothing written": {
    "decision": "",
-   "words": "SPADR: A report came in and nothing was written to the plan since: record what it owes before the next dispatch."
+   "words": "MARSHAL: A report came in and nothing was written to the plan since: record what it owes before the next dispatch."
   },
   "remark reader asked again | a finished reader asked to read again": {
    "decision": "",
-   "words": "SPADR: A review wave has fresh readers: this agent read or built here before."
+   "words": "MARSHAL: A review wave has fresh readers: this agent read or built here before."
   },
   "gate helper-git | an agent commits": {
    "decision": "deny",
@@ -1470,7 +1470,7 @@
   },
   "gate close | plan row committed, no pages file": {
    "decision": "",
-   "words": "SPADR: f has no PAGES.md, so no page look is held for M01."
+   "words": "MARSHAL: f has no PAGES.md, so no page look is held for M01."
   },
   "gate close | review gate ticked while a look is owed": {
    "decision": "deny",
@@ -1546,7 +1546,7 @@
   },
   "gate stop | stop at the ceiling": {
    "decision": "",
-   "words": "spadr: 4 task(s) still open, but the continue-hook ceiling (6 stops with no task ticked) was reached, so it is standing down rather than looping. Something is stuck: read the active milestone file. The hook re-arms by itself as soon as a task is ticked."
+   "words": "MARSHAL: 4 task(s) still open, but the continue-hook ceiling (6 stops with no task ticked) was reached, so it is standing down rather than looping. Something is stuck: read the active milestone file. The hook re-arms by itself as soon as a task is ticked."
   },
   "gate stop | stop while the user holds the run": {
    "decision": "",
@@ -1558,19 +1558,19 @@
   },
   "remark files piling up | five uncommitted files at a limit of three": {
    "decision": "",
-   "words": "SPADR: 5 files are uncommitted (limit 3): commit what is read in small topic commits."
+   "words": "MARSHAL: 5 files are uncommitted (limit 3): commit what is read in small topic commits."
   },
   "remark heavy beside heavy | a second heavy command": {
    "decision": "",
-   "words": "SPADR: Heavy work already runs (task bgjob0001): run one at a time."
+   "words": "MARSHAL: Heavy work already runs (task bgjob0001): run one at a time."
   },
   "remark folder not cleaned | commit with a closed milestone lying": {
    "decision": "",
-   "words": "SPADR: .claude/orch: closed milestones lie there. Clean it (05-stages/board/board.md)."
+   "words": "MARSHAL: .claude/orch: closed milestones lie there. Clean it (05-stages/board/board.md)."
   },
   "remark contended file | a file another session declared": {
    "decision": "",
-   "words": "SPADR: 'src/fee.py' is declared by the live session <peer>: check 'orch contracts' and send it a CONFLICT before relying on a shape you did not agree."
+   "words": "MARSHAL: 'src/fee.py' is declared by the live session <peer>: check 'orch contracts' and send it a CONFLICT before relying on a shape you did not agree."
   },
   "running agents | a fourth writer": {
    "decision": "",
@@ -1586,7 +1586,7 @@
   },
   "default uncommitted files (60) | 61 files, next dispatch": {
    "decision": "",
-   "words": "SPADR: A report came in and nothing was written to the plan since: record what it owes before the next dispatch.\n62 files are uncommitted (limit 60): commit what is read in small topic commits."
+   "words": "MARSHAL: A report came in and nothing was written to the plan since: record what it owes before the next dispatch.\n62 files are uncommitted (limit 60): commit what is read in small topic commits."
   },
   "default release branches (main, master) | push to main": {
    "decision": "deny",
@@ -1888,7 +1888,7 @@
   },
   "remark missing blocks | a brief with no mode, tree or return": {
    "decision": "",
-   "words": "SPADR: This brief has no MODE, the tree, RETURN FORMAT (sop-4-delegation-template.md)."
+   "words": "MARSHAL: This brief has no MODE, the tree, RETURN FORMAT (sop-4-delegation-template.md)."
   },
   "gate brief | builder sent, no brief and no decision": {
    "decision": "",
@@ -1912,11 +1912,11 @@
   },
   "remark report not recorded | a report came in, nothing written": {
    "decision": "",
-   "words": "SPADR: A report came in and nothing was written to the plan since: record what it owes before the next dispatch."
+   "words": "MARSHAL: A report came in and nothing was written to the plan since: record what it owes before the next dispatch."
   },
   "remark reader asked again | a finished reader asked to read again": {
    "decision": "",
-   "words": "SPADR: A review wave has fresh readers: this agent read or built here before."
+   "words": "MARSHAL: A review wave has fresh readers: this agent read or built here before."
   },
   "gate helper-git | an agent commits": {
    "decision": "deny",
@@ -2008,7 +2008,7 @@
   },
   "gate close | plan row committed, no pages file": {
    "decision": "",
-   "words": "SPADR: f has no PAGES.md, so no page look is held for M01."
+   "words": "MARSHAL: f has no PAGES.md, so no page look is held for M01."
   },
   "gate close | review gate ticked while a look is owed": {
    "decision": "deny",
@@ -2084,7 +2084,7 @@
   },
   "gate stop | stop at the ceiling": {
    "decision": "",
-   "words": "spadr: 4 task(s) still open, but the continue-hook ceiling (6 stops with no task ticked) was reached, so it is standing down rather than looping. Something is stuck: read the active milestone file. The hook re-arms by itself as soon as a task is ticked."
+   "words": "MARSHAL: 4 task(s) still open, but the continue-hook ceiling (6 stops with no task ticked) was reached, so it is standing down rather than looping. Something is stuck: read the active milestone file. The hook re-arms by itself as soon as a task is ticked."
   },
   "gate stop | stop while the user holds the run": {
    "decision": "",
@@ -2096,19 +2096,19 @@
   },
   "remark files piling up | five uncommitted files at a limit of three": {
    "decision": "",
-   "words": "SPADR: 5 files are uncommitted (limit 3): commit what is read in small topic commits."
+   "words": "MARSHAL: 5 files are uncommitted (limit 3): commit what is read in small topic commits."
   },
   "remark heavy beside heavy | a second heavy command": {
    "decision": "",
-   "words": "SPADR: Heavy work already runs (task bgjob0001): run one at a time."
+   "words": "MARSHAL: Heavy work already runs (task bgjob0001): run one at a time."
   },
   "remark folder not cleaned | commit with a closed milestone lying": {
    "decision": "",
-   "words": "SPADR: .claude/orch: closed milestones lie there. Clean it (05-stages/board/board.md)."
+   "words": "MARSHAL: .claude/orch: closed milestones lie there. Clean it (05-stages/board/board.md)."
   },
   "remark contended file | a file another session declared": {
    "decision": "",
-   "words": "SPADR: 'src/receipt.py' is declared by the live session <peer>: check 'orch contracts' and send it a CONFLICT before relying on a shape you did not agree."
+   "words": "MARSHAL: 'src/receipt.py' is declared by the live session <peer>: check 'orch contracts' and send it a CONFLICT before relying on a shape you did not agree."
   },
   "running agents | a fourth writer": {
    "decision": "",
@@ -2124,7 +2124,7 @@
   },
   "default uncommitted files (60) | 61 files, next dispatch": {
    "decision": "",
-   "words": "SPADR: A report came in and nothing was written to the plan since: record what it owes before the next dispatch.\n62 files are uncommitted (limit 60): commit what is read in small topic commits."
+   "words": "MARSHAL: A report came in and nothing was written to the plan since: record what it owes before the next dispatch.\n62 files are uncommitted (limit 60): commit what is read in small topic commits."
   },
   "default release branches (main, master) | push to main": {
    "decision": "deny",
@@ -2426,7 +2426,7 @@
   },
   "remark missing blocks | a brief with no mode, tree or return": {
    "decision": "",
-   "words": "SPADR: This brief has no MODE, the tree, RETURN FORMAT (sop-4-delegation-template.md)."
+   "words": "MARSHAL: This brief has no MODE, the tree, RETURN FORMAT (sop-4-delegation-template.md)."
   },
   "gate brief | builder sent, no brief and no decision": {
    "decision": "deny",
@@ -2450,11 +2450,11 @@
   },
   "remark report not recorded | a report came in, nothing written": {
    "decision": "",
-   "words": "SPADR: A report came in and nothing was written to the plan since: record what it owes before the next dispatch."
+   "words": "MARSHAL: A report came in and nothing was written to the plan since: record what it owes before the next dispatch."
   },
   "remark reader asked again | a finished reader asked to read again": {
    "decision": "",
-   "words": "SPADR: A review wave has fresh readers: this agent read or built here before."
+   "words": "MARSHAL: A review wave has fresh readers: this agent read or built here before."
   },
   "gate helper-git | an agent commits": {
    "decision": "deny",
@@ -2546,7 +2546,7 @@
   },
   "gate close | plan row committed, no pages file": {
    "decision": "",
-   "words": "SPADR: f has no PAGES.md, so no page look is held for M01."
+   "words": "MARSHAL: f has no PAGES.md, so no page look is held for M01."
   },
   "gate close | review gate ticked while a look is owed": {
    "decision": "deny",
@@ -2622,7 +2622,7 @@
   },
   "gate stop | stop at the ceiling": {
    "decision": "",
-   "words": "spadr: 4 task(s) still open, but the continue-hook ceiling (6 stops with no task ticked) was reached, so it is standing down rather than looping. Something is stuck: read the active milestone file. The hook re-arms by itself as soon as a task is ticked."
+   "words": "MARSHAL: 4 task(s) still open, but the continue-hook ceiling (6 stops with no task ticked) was reached, so it is standing down rather than looping. Something is stuck: read the active milestone file. The hook re-arms by itself as soon as a task is ticked."
   },
   "gate stop | stop while the user holds the run": {
    "decision": "",
@@ -2634,19 +2634,19 @@
   },
   "remark files piling up | five uncommitted files at a limit of three": {
    "decision": "",
-   "words": "SPADR: 5 files are uncommitted (limit 3): commit what is read in small topic commits."
+   "words": "MARSHAL: 5 files are uncommitted (limit 3): commit what is read in small topic commits."
   },
   "remark heavy beside heavy | a second heavy command": {
    "decision": "",
-   "words": "SPADR: Heavy work already runs (task bgjob0001): run one at a time."
+   "words": "MARSHAL: Heavy work already runs (task bgjob0001): run one at a time."
   },
   "remark folder not cleaned | commit with a closed milestone lying": {
    "decision": "",
-   "words": "SPADR: .claude/orch: closed milestones lie there. Clean it (05-stages/board/board.md)."
+   "words": "MARSHAL: .claude/orch: closed milestones lie there. Clean it (05-stages/board/board.md)."
   },
   "remark contended file | a file another session declared": {
    "decision": "",
-   "words": "SPADR: 'src/refund.py' is declared by the live session <peer>: check 'orch contracts' and send it a CONFLICT before relying on a shape you did not agree."
+   "words": "MARSHAL: 'src/refund.py' is declared by the live session <peer>: check 'orch contracts' and send it a CONFLICT before relying on a shape you did not agree."
   },
   "running agents | a fourth writer": {
    "decision": "",
@@ -2662,7 +2662,7 @@
   },
   "default uncommitted files (60) | 61 files, next dispatch": {
    "decision": "",
-   "words": "SPADR: A report came in and nothing was written to the plan since: record what it owes before the next dispatch.\n62 files are uncommitted (limit 60): commit what is read in small topic commits."
+   "words": "MARSHAL: A report came in and nothing was written to the plan since: record what it owes before the next dispatch.\n62 files are uncommitted (limit 60): commit what is read in small topic commits."
   },
   "default release branches (main, master) | push to main": {
    "decision": "deny",
@@ -2964,7 +2964,7 @@
   },
   "remark missing blocks | a brief with no mode, tree or return": {
    "decision": "",
-   "words": "SPADR: This brief has no MODE, the tree, RETURN FORMAT (sop-4-delegation-template.md)."
+   "words": "MARSHAL: This brief has no MODE, the tree, RETURN FORMAT (sop-4-delegation-template.md)."
   },
   "gate brief | builder sent, no brief and no decision": {
    "decision": "deny",
@@ -2988,11 +2988,11 @@
   },
   "remark report not recorded | a report came in, nothing written": {
    "decision": "",
-   "words": "SPADR: A report came in and nothing was written to the plan since: record what it owes before the next dispatch."
+   "words": "MARSHAL: A report came in and nothing was written to the plan since: record what it owes before the next dispatch."
   },
   "remark reader asked again | a finished reader asked to read again": {
    "decision": "",
-   "words": "SPADR: A review wave has fresh readers: this agent read or built here before."
+   "words": "MARSHAL: A review wave has fresh readers: this agent read or built here before."
   },
   "gate helper-git | an agent commits": {
    "decision": "deny",
@@ -3084,7 +3084,7 @@
   },
   "gate close | plan row committed, no pages file": {
    "decision": "",
-   "words": "SPADR: f has no PAGES.md, so no page look is held for M01."
+   "words": "MARSHAL: f has no PAGES.md, so no page look is held for M01."
   },
   "gate close | review gate ticked while a look is owed": {
    "decision": "deny",
@@ -3160,7 +3160,7 @@
   },
   "gate stop | stop at the ceiling": {
    "decision": "",
-   "words": "spadr: 4 task(s) still open, but the continue-hook ceiling (6 stops with no task ticked) was reached, so it is standing down rather than looping. Something is stuck: read the active milestone file. The hook re-arms by itself as soon as a task is ticked."
+   "words": "MARSHAL: 4 task(s) still open, but the continue-hook ceiling (6 stops with no task ticked) was reached, so it is standing down rather than looping. Something is stuck: read the active milestone file. The hook re-arms by itself as soon as a task is ticked."
   },
   "gate stop | stop while the user holds the run": {
    "decision": "",
@@ -3172,19 +3172,19 @@
   },
   "remark files piling up | five uncommitted files at a limit of three": {
    "decision": "",
-   "words": "SPADR: 5 files are uncommitted (limit 3): commit what is read in small topic commits."
+   "words": "MARSHAL: 5 files are uncommitted (limit 3): commit what is read in small topic commits."
   },
   "remark heavy beside heavy | a second heavy command": {
    "decision": "",
-   "words": "SPADR: Heavy work already runs (task bgjob0001): run one at a time."
+   "words": "MARSHAL: Heavy work already runs (task bgjob0001): run one at a time."
   },
   "remark folder not cleaned | commit with a closed milestone lying": {
    "decision": "",
-   "words": "SPADR: .claude/orch: closed milestones lie there. Clean it (05-stages/board/board.md)."
+   "words": "MARSHAL: .claude/orch: closed milestones lie there. Clean it (05-stages/board/board.md)."
   },
   "remark contended file | a file another session declared": {
    "decision": "",
-   "words": "SPADR: 'src/fee.py' is declared by the live session <peer>: check 'orch contracts' and send it a CONFLICT before relying on a shape you did not agree."
+   "words": "MARSHAL: 'src/fee.py' is declared by the live session <peer>: check 'orch contracts' and send it a CONFLICT before relying on a shape you did not agree."
   },
   "running agents | a fourth writer": {
    "decision": "",
@@ -3200,7 +3200,7 @@
   },
   "default uncommitted files (60) | 61 files, next dispatch": {
    "decision": "",
-   "words": "SPADR: A report came in and nothing was written to the plan since: record what it owes before the next dispatch.\n62 files are uncommitted (limit 60): commit what is read in small topic commits."
+   "words": "MARSHAL: A report came in and nothing was written to the plan since: record what it owes before the next dispatch.\n62 files are uncommitted (limit 60): commit what is read in small topic commits."
   },
   "default release branches (main, master) | push to main": {
    "decision": "deny",

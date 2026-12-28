@@ -475,7 +475,7 @@ in both: `05-stages/review-rounds.md` asks for them, no program does.
   sessions. Exceptions count only in the user's own words; releases and merges are held more widely.
 - After a context reset the new one names every feature's open milestones, and lists plan and reviews of the
   current feature only; the old one had every feature's read.
-- Run files under `.spadr/work/` stay and can be shared; finished entries are closed (`state: done`), where
+- Run files under `.marshal/work/` stay and can be shared; finished entries are closed (`state: done`), where
   the old one deleted them.
 - Web and phone rules stand under the project's kinds; agents are told to read them.
 

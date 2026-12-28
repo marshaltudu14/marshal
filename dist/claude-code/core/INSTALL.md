@@ -4,17 +4,17 @@ title: "Install by hand, and the first run without project facts"
 sections: []
 read-when: "Putting the workflow into a repository by hand, or the first run in one without its project facts."
 next: "README.md"
-part-of: spadr
+part-of: marshal
 ---
 
 # Install
 
-> **Read when:** putting this workflow into a repository by hand, or finding no `.spadr/project.md`.
+> **Read when:** putting this workflow into a repository by hand, or finding no `.marshal/project.md`.
 
 A coding tool that installs the package also installs its hooks: then **Copy** and **Hooks** are not needed.
 
 It works only when you call it. Installed, its hooks do nothing until a session runs a run: nothing is
-refused or said, whether or not `.spadr/` is committed and whoever else has a run open. Say you leave the
+refused or said, whether or not `.marshal/` is committed and whoever else has a run open. Say you leave the
 run, or close it, and the checks end.
 
 ## Copy (by hand installation only)
@@ -39,7 +39,7 @@ What they hold: [`00-core/rules/enforcement.md`](00-core/rules/enforcement.md).
 
 ## The project facts
 
-Copy [`project-template.md`](project-template.md) to `.spadr/project.md` and fill it. On a first run
+Copy [`project-template.md`](project-template.md) to `.marshal/project.md` and fill it. On a first run
 without the file, the lead fills it: it reads the repository (the project's instruction file, manifests,
 branches, documents) and asks only what cannot be found out.
 

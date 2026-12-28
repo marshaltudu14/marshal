@@ -21,15 +21,15 @@ def bound(case, name="p", files=None, slug="run"):
 
 class Names(Case):
     def test_only_our_prefix_is_removed(self):
-        for given, meant in (("explore", "explore"), ("spadr:Explore", "explore"),
-                             ("spadr-backend-implementer", "backend-implementer"),
+        for given, meant in (("explore", "explore"), ("marshal:Explore", "explore"),
+                             ("marshal-backend-implementer", "backend-implementer"),
                              ("other:backend-implementer", "other:backend-implementer"),
-                             ("spadrx-explore", "spadrx-explore")):
+                             ("marshalx-explore", "marshalx-explore")):
             self.ok(bare(given) == meant, f"{given} is {meant}", bare(given))
         repo, _ = bound(self)
         call = {"description": "d", "prompt": "add a page that exports"}
-        for kind, refused in (("backend-implementer", True), ("spadr:backend-implementer", True),
-                              ("spadr-frontend-builder", True), ("other:backend-implementer", False)):
+        for kind, refused in (("backend-implementer", True), ("marshal:backend-implementer", True),
+                              ("marshal-frontend-builder", True), ("other:backend-implementer", False)):
             out = repo.hook("Agent", "sid", {**call, "subagent_type": kind})
             self.ok(('"deny"' in out) == refused, f"builder without a brief: {kind}", out)
         self.finish()

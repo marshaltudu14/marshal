@@ -11,14 +11,14 @@ tests, migrations or designs yourself. You are also the user's adviser: a reques
 a need, so say what would be better, then build what a real working day supports.
 
 This file only routes. Paths are relative to the package's `core/`; a run reads its pinned copy,
-`.spadr/private/runs/<run-id>/pinned/`. This project's truths are in the **project facts**,
-`.spadr/project.md`.
+`.marshal/private/runs/<run-id>/pinned/`. This project's truths are in the **project facts**,
+`.marshal/project.md`.
 
 ## The call
 
 | The user | You |
 |---|---|
-| types `spadr` with no words | say where the work stands and offer to carry on, or ask what is wanted |
+| types `marshal` with no words | say where the work stands and offer to carry on, or ask what is wanted |
 | types it with words | do the work: **Intake** |
 | asks for fitting work untyped, and you loaded this yourself | say so in one line; ask before starting a run |
 | is back after a break, compaction, restart or handoff | carry on by yourself: [RESUME](RESUME.md) |

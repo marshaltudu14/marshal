@@ -15,7 +15,7 @@ from channel import cmd_gc
 from inflight import work_in_flight
 from layout import open_milestones
 from lifecycle import _reap_session
-from names import COMMAND
+from names import TITLE
 from repo import detect_base, root, work_state
 from rounds import rounds_owed
 from sessions import liveness, sessions
@@ -158,7 +158,7 @@ def cmd_stopcheck(args) -> None:
         if count >= limit:
             state.write_text(f"-1:{len(unticked)}:{ticked}", encoding="utf-8")
             print(json.dumps({"systemMessage":
-                              f"{COMMAND}: {len(unticked)} task(s) still open, but the "
+                              f"{TITLE}: {len(unticked)} task(s) still open, but the "
                               f"continue-hook ceiling ({limit} stops with no task "
                               f"ticked) was reached, so it is standing down rather than looping. "
                               f"Something is stuck: read the active milestone file. The hook "

@@ -3,7 +3,7 @@ run: <run-id>
 
 # F<NN> <Feature Name>
 
-<!-- Copy to .spadr/work/<slug>-F<NN>/feature.md, at most 10 KB. Rules: 05-stages/artifacts/00-overview.md -->
+<!-- Copy to .marshal/work/<slug>-F<NN>/feature.md, at most 10 KB. Rules: 05-stages/artifacts/00-overview.md -->
 
 FEATURE:  <slug>-F<NN>
 STATUS:   active | queued | parked | merged

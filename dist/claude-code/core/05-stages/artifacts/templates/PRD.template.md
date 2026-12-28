@@ -1,6 +1,6 @@
 # PRD — F<NN> <Feature Name>
 
-<!-- Copy to .spadr/work/<slug>-F<NN>/requirements.md. Rules: 05-stages/artifacts/prd.md -->
+<!-- Copy to .marshal/work/<slug>-F<NN>/requirements.md. Rules: 05-stages/artifacts/prd.md -->
 
 COVERAGE: <owned>/<total> PRD ids owned · UNOWNED: <ids | none>
 

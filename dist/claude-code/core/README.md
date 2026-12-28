@@ -1,8 +1,8 @@
 ---
 id: README
-title: "spadr: the workflow tree"
+title: "marshal: the workflow tree"
 read-when: "You need the map of the tree, or the user asks to change it."
-part-of: spadr
+part-of: marshal
 ---
 
 # Core
@@ -33,8 +33,8 @@ Installing by hand: [`INSTALL.md`](INSTALL.md). After a compaction: [`RESUME.md`
 - One concern per file and one home per rule. Every step file has `Read when` and `→ NEXT`, others
   `Back to`. Keep a file under about 1,500 words and add its row in the router.
 - The checks test links, reach and sizes. `limits.json` holds every size limit.
-- Use the capability words of the tool contract, never a tool's or a kind's name. Write `spadr`,
-  `spadr` and `.spadr` instead of names.
+- Use the capability words of the tool contract, never a tool's or a kind's name. Write `marshal`,
+  `marshal` and `.marshal` instead of names.
 
 ## → NEXT
 

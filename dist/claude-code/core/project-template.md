@@ -1,8 +1,8 @@
 # Project facts
 
-> **Read when:** a repository has no `.spadr/project.md` yet.
+> **Read when:** a repository has no `.marshal/project.md` yet.
 
-Copy to `.spadr/project.md` and fill it. The workflow is the same in every repository; what is true only
+Copy to `.marshal/project.md` and fill it. The workflow is the same in every repository; what is true only
 here is in that file. Do not copy what the project's instruction file already holds: link to it. Keep the
 headings. A heading that does not apply says "N/A, because <reason>". A `<...>`, `[unknown]` or "N/A" value is
 ignored. Release branches and commands add to the usual ones and never replace them. Setup adds

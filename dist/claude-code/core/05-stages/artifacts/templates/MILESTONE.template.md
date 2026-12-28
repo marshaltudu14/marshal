@@ -2,7 +2,7 @@ state: open
 
 # M<NN> — <milestone title>
 
-<!-- Copy to .spadr/work/<slug>-F<NN>/milestones/<slug>-M<NN>.md when the milestone opens.
+<!-- Copy to .marshal/work/<slug>-F<NN>/milestones/<slug>-M<NN>.md when the milestone opens.
      Rules: 05-stages/artifacts/milestone-file.md -->
 
 FEATURE:  <slug>-F<NN>        MILESTONE: M<NN>        PHASE: P<n>

@@ -17,7 +17,7 @@ screen that is another surface's page in a smaller frame is a fault, and so is o
 surface can do without a stated reason.
 
 **Kinds of project**: the project facts name them (`kinds:`). For each, hold the lines of its `kind.json` (in
-the `kinds/` folder of spadr; your brief carries the lines or the path): what `checked` means, the
+the `kinds/` folder of MARSHAL; your brief carries the lines or the path): what `checked` means, the
 `proofs`, the `standards` and any angle naming you bind you like this text. Where it matters and you cannot find
 them, say so.
 
@@ -25,7 +25,7 @@ them, say so.
 
 Every page of the area, in the running app or its pictures as the brief gives them: every surface and size the
 project's kinds name, light and dark. The project's design rules and the way to see the app are in
-`.spadr/project.md`; the design skill it names, when you have it, is your review lens. You drive the app only
+`.marshal/project.md`; the design skill it names, when you have it, is your review lens. You drive the app only
 if the brief says so.
 
 ## What you compare, page against page

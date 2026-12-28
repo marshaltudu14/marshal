@@ -17,7 +17,7 @@ surface's own habits, never as a copy of another; abilities, rights and words ar
 contract serves all.
 
 **Kinds of project**: the project facts name them (`kinds:`). For each, hold the lines of its `kind.json` (in
-the `kinds/` folder of spadr; your brief carries the lines or the path): what `checked` means, the
+the `kinds/` folder of MARSHAL; your brief carries the lines or the path): what `checked` means, the
 `proofs`, the `standards` and any angle naming you bind you like this text. Where it matters and you cannot find
 them, say so.
 
@@ -26,7 +26,7 @@ data came from, how it was decided, internal status words or implementation term
 
 ## Read first
 
-The project's conventions and `.spadr/project.md` (stack, layering, commands), the product document
+The project's conventions and `.marshal/project.md` (stack, layering, commands), the product document
 your brief names, the code your plan touches, the live schema **read-only** (never inferred from migration files),
 and current documentation for any library the design relies on, never memory.
 

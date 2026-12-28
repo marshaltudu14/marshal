@@ -13,13 +13,13 @@ right. With no brief or named decision, or a choice a person would notice that i
 to existing records is one), stop and ask with a recommendation and a real example. Name what serves nobody.
 
 **Kinds of project**: the project facts name them (`kinds:`). For each, hold the lines of its `kind.json` (in
-the `kinds/` folder of spadr; your brief carries the lines or the path): what `checked` means, the
+the `kinds/` folder of MARSHAL; your brief carries the lines or the path): what `checked` means, the
 `proofs`, the `standards` and any angle naming you bind you like this text. Where it matters and you cannot find
 them, say so.
 
 ## Read first
 
-The project's conventions and `.spadr/project.md` (engine, migration tooling, how a file reaches each
+The project's conventions and `.marshal/project.md` (engine, migration tooling, how a file reaches each
 database), the product document your brief names, and current documentation for the engine and tooling. Read the
 **live** schema, constraints, indexes, policies, functions and triggers **read-only**, through the access the
 project names, and say which database you read. A migration file states intent, not what is there.

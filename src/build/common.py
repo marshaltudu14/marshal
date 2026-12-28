@@ -37,6 +37,7 @@ def fill(text, names, where):
         text.replace("{{command}}", names["command"])
         .replace("{{package}}", names["package"])
         .replace("{{folder}}", "." + names["package"])
+        .replace("{{name}}", names["package"].upper())  # the name as it is read
     )
     if "{{" in text:
         raise BuildError("%s: {{ is left after the names were filled in" % where)

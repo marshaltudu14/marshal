@@ -1,18 +1,26 @@
-# SPADR: Full Dev Team
+# MARSHAL: Full Dev Team
 
-**SPADR** (say "spader") gives your coding agent a whole development team: from idea to a reviewed result,
-released only on your word. Strategy, Plan, Architect, Develop, Review. It orchestrates the work.
+**MARSHAL** gives your coding agent a whole development team: from idea to a reviewed result, released only
+on your word. It orchestrates the work in seven steps.
+
+- **Map**: reads your project and finds what is already there.
+- **Ask**: puts to you the business questions it cannot settle itself.
+- **Require**: writes a brief and numbered requirements before anything is built.
+- **Split**: cuts the work into milestones and tasks and hands them to specialist agents.
+- **Hold**: inside a run, hooks refuse steps not yet due and hold releases until you say so.
+- **Audit**: agents that did not build it review it until they find nothing.
+- **Learn**: a fault that can happen again becomes a check or a short lesson.
 
 **Not usable yet.** This repository holds the layout and the contracts; see [the build order](docs/build-order.md).
 
 ## Install, then type what you want
 
 ```
-/spadr add online booking
+/marshal add online booking
 ```
 
 Nothing to fill in. It reads your project and asks only what it cannot find. In Codex:
-`$spadr:spadr add online booking`. With no words it says where the work stands.
+`$marshal:marshal add online booking`. With no words it says where the work stands.
 
 ## The lead and the team
 
@@ -20,8 +28,7 @@ You are the founder or client: money, release and direction are yours. One agent
 into what you have, plans, decides or asks you, hands work to the team, reads what comes back and answers for
 the result.
 
-Think of a spider's web: the lead in the middle, the team around it, and every thread leading back to one
-brief.
+The lead is in the middle, the team is around it, and everything leads back to one brief.
 
 <!-- team table: generated from src/agents, do not edit -->
 | Stage | The team | What happens |
@@ -85,6 +92,7 @@ A new kind or tool is one new folder. If it needs a change elsewhere, that is a 
 
 ## Still to do before publishing
 
-License, a trademark and domain check of the name, and a logo (the web with the lead in the middle).
+License, a trademark and domain check of the name, and a logo.
 
-Topics: orchestrate, multi-agent orchestration, agentic engineering, coding agents, code review.
+Topics: Claude Code plugin, agent team, multi-agent orchestration, agentic engineering, coding agents,
+requirements, code review.

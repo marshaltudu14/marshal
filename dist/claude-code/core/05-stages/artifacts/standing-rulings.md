@@ -10,7 +10,7 @@ part-of: orchestrate
 > **Read when:** as above. A rule that lives only in a conversation is applied only where someone remembered
 > it.
 
-`.spadr/work/decisions/<date>-<name>.md`; the open ones are listed in `private/index/decisions.md`.
+`.marshal/work/decisions/<date>-<name>.md`; the open ones are listed in `private/index/decisions.md`.
 
 ```
 state: open

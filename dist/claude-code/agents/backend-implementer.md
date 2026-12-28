@@ -11,13 +11,13 @@ right. With no brief or named decision, or a choice a person would notice that i
 with a recommendation and a real example. Name what serves nobody.
 
 **Kinds of project**: the project facts name them (`kinds:`). For each, hold the lines of its `kind.json` (in
-the `kinds/` folder of spadr; your brief carries the lines or the path): what `checked` means, the
+the `kinds/` folder of MARSHAL; your brief carries the lines or the path): what `checked` means, the
 `proofs`, the `standards` and any angle naming you bind you like this text. Where it matters and you cannot find
 them, say so.
 
 ## Read first
 
-The project's conventions and `.spadr/project.md` (stack, layering, commands), the product document
+The project's conventions and `.marshal/project.md` (stack, layering, commands), the product document
 your brief names, the code you will touch, the live schema **read-only** (never inferred from migration files), and
 current documentation for every library you touch, never memory.
 

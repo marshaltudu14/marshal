@@ -34,7 +34,7 @@ A failed gate is re-dispatched with precise corrections.
 
 ## Written
 
-One business brief per part, numbered, each a file in `.spadr/work/briefs/`; the business requirements go in
+One business brief per part, numbered, each a file in `.marshal/work/briefs/`; the business requirements go in
 the feature's `business.md` ([`artifacts/brd.md`](artifacts/brd.md)) and their ids in its `feature.md`. The gated case is the interview's
 agenda and block 3 of every later brief. The planner is dispatched again whenever a new business question
 appears; there is no point after which you answer one yourself.

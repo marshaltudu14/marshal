@@ -16,7 +16,7 @@ PHASE (grouping only) → MILESTONE (M<NN>, a commit range, with its tasks M<NN>
 ```
 
 ```
-.spadr/                       in the home checkout, never in a worktree
+.marshal/                       in the home checkout, never in a worktree
   project.md                      the project facts
   work/                           the plan: committed when shared, ignored when private
     <slug>-F<NN>/                 one folder per feature (and per single repair)

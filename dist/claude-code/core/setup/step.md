@@ -23,7 +23,7 @@ a request works without it, and it replaces no step of the run.
 
 ## 1. Look
 
-1. If `.spadr/drafts/` exists, or the documents below already do, go to **Again**.
+1. If `.marshal/drafts/` exists, or the documents below already do, go to **Again**.
 2. Count files and folders without reading them. Skip dependencies, build output, generated files, binaries.
 3. Read, in this order: readme; manifests; instruction and convention files; product documents; the list of
    routes, screens or commands; a few source and test files.
@@ -50,18 +50,18 @@ If fewer than five were needed, a question from the kind (`questions` in `kind.j
 
 ## 3. Draft
 
-Use `templates.md`; add the kind's `standards`, marked `[assumed]`. Write into `.spadr/drafts/`:
+Use `templates.md`; add the kind's `standards`, marked `[assumed]`. Write into `.marshal/drafts/`:
 
 | Draft | Place after confirmation |
 |---|---|
-| `project.md` | `.spadr/project.md` |
+| `project.md` | `.marshal/project.md` |
 | `product.md` | `docs/product.md` |
 | `features.md` | `docs/features.md` |
 | `standards.md` | `docs/standards.md` |
 | `glossary.md` | `docs/glossary.md` |
 
 - Keep within `limits.json`. Link to documents that exist; do not copy them.
-- Where a file already holds that place, write `.spadr/proposals/<name>.md` instead.
+- Where a file already holds that place, write `.marshal/proposals/<name>.md` instead.
 - Features are in building order, each saying who gains what.
 
 ## 4. Confirm
@@ -81,5 +81,5 @@ without showing the difference first.
 
 ## → NEXT
 
-Back to the request that brought you here. With none, say: `spadr <what you want first>`. A run needs
+Back to the request that brought you here. With none, say: `marshal <what you want first>`. A run needs
 a git repository; ask before making one.

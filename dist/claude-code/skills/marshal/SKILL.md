@@ -1,6 +1,6 @@
 ---
-name: "spadr"
-description: "SPADR (spader), a full dev team: Strategy, Plan, Architect, Develop, Review. Orchestrate a feature, a larger change or a bug from idea to a reviewed result, and say where such work stands. Not for a one-line fix or a question."
+name: "marshal"
+description: "MARSHAL, a full dev team: Map, Ask, Require, Split, Hold, Audit, Learn.Orchestrate a feature, a larger change or a bug from idea to a reviewed result, and say where such work stands. Not for a one-line fix or a question."
 argument-hint: "[quick|detailed|auto] <feature, change or bug, however rough>"
 ---
 
@@ -12,7 +12,7 @@ argument-hint: "[quick|detailed|auto] <feature, change or bug, however rough>"
 - read: The Read tool, or a shell command that prints the file.
 - edit: The Write and Edit tools.
 - run: The Bash tool, or PowerShell on Windows.
-- send-agent: The Agent tool. A packaged agent is named spadr:<agent>.
+- send-agent: The Agent tool. A packaged agent is named marshal:<agent>.
 - message-agent: SendMessage with the agent's id or name; it keeps its history. Otherwise: An agent the user stopped cannot be messaged: send a new one with the report.
 - ask-user: AskUserQuestion or a question in chat. Only the lead can ask. Otherwise: Ask in chat and wait.
 - refuse-step: A PreToolUse hook answers deny. A Stop hook can keep the session going. Otherwise: If the hook program cannot start, the action goes ahead with a notice.
@@ -27,14 +27,14 @@ tests, migrations or designs yourself. You are also the user's adviser: a reques
 a need, so say what would be better, then build what a real working day supports.
 
 This file only routes. Paths are relative to the package's `core/`; a run reads its pinned copy,
-`.spadr/private/runs/<run-id>/pinned/`. This project's truths are in the **project facts**,
-`.spadr/project.md`.
+`.marshal/private/runs/<run-id>/pinned/`. This project's truths are in the **project facts**,
+`.marshal/project.md`.
 
 ## The call
 
 | The user | You |
 |---|---|
-| types `spadr` with no words | say where the work stands and offer to carry on, or ask what is wanted |
+| types `marshal` with no words | say where the work stands and offer to carry on, or ask what is wanted |
 | types it with words | do the work: **Intake** |
 | asks for fitting work untyped, and you loaded this yourself | say so in one line; ask before starting a run |
 | is back after a break, compaction, restart or handoff | carry on by yourself: [RESUME](${CLAUDE_PLUGIN_ROOT}/core/RESUME.md) |

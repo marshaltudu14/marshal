@@ -10,7 +10,7 @@ from binding import bound_run
 from brief import brief_check
 from claims import overlap_remark
 from judge import check
-from names import COMMAND
+from names import TITLE
 from prcheck import pr_check
 from repo import root
 
@@ -67,7 +67,7 @@ def cmd_guard(args) -> None:
         if notes:
             out["hookSpecificOutput"] = {
                 "hookEventName": "PreToolUse",
-                "additionalContext": f"{COMMAND.upper()}: " + "\n".join(notes[:2]),
+                "additionalContext": f"{TITLE}: " + "\n".join(notes[:2]),
             }
         if out:
             print(json.dumps(out))

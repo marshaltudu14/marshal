@@ -27,7 +27,7 @@ class Skills(Case):
         self.has("and what it is for", out, "Debug by proof")
         self.hasnt("not another agent's", out, "check-screen-access")
         self.has("the package's prefix is no other agent",
-                 repo.says("skills", "--agent", "spadr:backend-implementer"), "find-the-cause")
+                 repo.says("skills", "--agent", "marshal:backend-implementer"), "find-the-cause")
         self.has("without an agent all are listed", repo.says("skills"), "check-screen-access")
         self.finish()
 

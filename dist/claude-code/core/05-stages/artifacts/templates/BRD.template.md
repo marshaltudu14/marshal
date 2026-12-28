@@ -1,6 +1,6 @@
 # F<NN> <Feature Name>
 
-<!-- Copy to .spadr/work/<slug>-F<NN>/business.md. Rules: 05-stages/artifacts/brd.md -->
+<!-- Copy to .marshal/work/<slug>-F<NN>/business.md. Rules: 05-stages/artifacts/brd.md -->
 
 FEATURE:  <slug>-F<NN>
 STATUS:   active | queued | parked | merged

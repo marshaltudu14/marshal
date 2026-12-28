@@ -10,7 +10,7 @@ part-of: orchestrate
 # RESUME
 
 > **Read when:** you have just resumed, or are not sure you still follow the procedure. With no run of yours
-> under `.spadr/private/runs/`, carry on normally.
+> under `.marshal/private/runs/`, carry on normally.
 
 Your memory of the procedure is unreliable; what is on disk is the plan. Do these in order before you
 dispatch, answer or edit.
@@ -18,7 +18,7 @@ dispatch, answer or edit.
 **1. Take the role again.** Read [the router](router.md). In a new session no check holds until you write the
 Board of your run, which binds it.
 
-**2. Recover the state** from `.spadr/` in the home checkout. The engine's `context <run-id>` lists what
+**2. Recover the state** from `.marshal/` in the home checkout. The engine's `context <run-id>` lists what
 to read: the board (`NOW:` names the step and file), briefs index, the current feature's `feature.md`,
 `plan.md` and reviews index, the names of every feature's open milestones, the newest of them. This file, the board
 and an open milestone are held by the hook. Tasks say what you were doing; only the requirements say what for: before you plan, brief, check

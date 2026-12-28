@@ -3,9 +3,9 @@
 import json
 from pathlib import Path
 
-PACKAGE = "spadr"
-COMMAND = "spadr"
-FOLDER = ".spadr"
+PACKAGE = "marshal"
+COMMAND = "marshal"
+FOLDER = ".marshal"
 
 if PACKAGE.startswith("{" * 2):  # run from a tree the build has not filled: name.json says it
     for _up in Path(__file__).resolve().parents[1:3]:
@@ -14,3 +14,5 @@ if PACKAGE.startswith("{" * 2):  # run from a tree the build has not filled: nam
             PACKAGE, COMMAND = _names["package"], _names["command"]
             FOLDER = "." + PACKAGE
             break
+
+TITLE = PACKAGE.upper()  # the name as it is read; the others are what is typed or on disk

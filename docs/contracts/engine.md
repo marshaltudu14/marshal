@@ -14,7 +14,7 @@ words are the user's own in the session's record.
 
 ## A run keeps its version
 
-- At the start the engine copies `core/`, `kinds/` and `engine/` into `.spadr/private/runs/<run-id>/pinned/`,
+- At the start the engine copies `core/`, `kinds/` and `engine/` into `.marshal/private/runs/<run-id>/pinned/`,
   beside `run.json` (`{"version": "...", "tool": "..."}`). Steps are read and checks run from there. Closing
   the run removes it.
 - Hooks call the installed **launcher** (`launch <engine command>`, the tool's JSON on standard input). It
@@ -34,7 +34,7 @@ than the package: stop and say "update the package". People sharing a plan must 
 
 ## Three faults to repair while moving
 
-1. **Agent names.** A packaged agent arrives as `spadr:<agent>` or `spadr-<agent>`. Remove only our prefix
+1. **Agent names.** A packaged agent arrives as `marshal:<agent>` or `marshal-<agent>`. Remove only our prefix
    wherever a name is compared. Another package's agent of the same name is not ours.
 2. **Steps are no longer inside the project.** The engine finds them through the run's `pinned/`, or the
    installed package when there is no run. No path assumes the project holds them.

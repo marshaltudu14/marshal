@@ -17,7 +17,7 @@ detail in `references/`.
 - Another's work only under Apache-2.0, MIT or BSD, with `LICENSE.txt` and `metadata.source`, `commit` and
   `changed`.
 - `orch skills --agent X` prints id, description and path for the project's kinds.
-- The project wins: the project facts' line `skill <id>: <path> | none`, then `.spadr/skills/`, then the
+- The project wins: the project facts' line `skill <id>: <path> | none`, then `.marshal/skills/`, then the
   project's own `.claude/skills/` and `.agents/skills/`, then the shipped ones.
 - An update of the package never writes into a project's skills or lessons.
 

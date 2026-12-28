@@ -35,7 +35,7 @@ part-of: orchestrate
   reason.
 - Test-database prune as a dry run, then apply for what belongs to no live checkout; development and QA
   databases are dropped only with the user's word. Report counts and free disk.
-- Your run folder `.spadr/private/runs/<run-id>/` deleted after open work has a new owner; look that it is
+- Your run folder `.marshal/private/runs/<run-id>/` deleted after open work has a new owner; look that it is
   gone. Folders of dead sessions as [`../05-stages/board/board.md`](../05-stages/board/board.md) says, only with
   `orch reap` proof and git showing the work landed; an `ORPHANED` one goes to the user.
 - `orch sweep`. It refuses with unmerged commits: report the branch, do not force it.

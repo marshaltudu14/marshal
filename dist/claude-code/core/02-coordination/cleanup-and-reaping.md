@@ -23,7 +23,7 @@ A crashed session cleans nothing, so peers do it. `orch reap` judges each sessio
 - An old shared notes file of an earlier scheme may hold intent nobody received: resend it through the
   channel, record rulings and claims, and keep the file until nothing depends on it.
 - Messages everybody has read and dead sessions are cleared by `orch gc` and `orch reap --apply`.
-- The run files (`.spadr/work/` and `private/`) have their own keep, close and delete table:
+- The run files (`.marshal/work/` and `private/`) have their own keep, close and delete table:
   [`../05-stages/board/board.md`](../05-stages/board/board.md).
 - `orch sweep` at your end releases locks, stops the heartbeat and removes your files; it refuses while your
   branch has unmerged commits.

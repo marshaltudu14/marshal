@@ -2,14 +2,14 @@
 id: 05-stages/step-0-ground
 title: "§0 Ground"
 read-when: "The first action of every session, before anything else."
-part-of: spadr
+part-of: marshal
 ---
 
 # `§0` Ground
 
 > **Read when:** first in every session.
 
-1. **Read `.spadr/project.md`** (the project facts): what is true only in this repository (commands,
+1. **Read `.marshal/project.md`** (the project facts): what is true only in this repository (commands,
    limits, documents to keep current). If it does not exist, fill it as [`../INSTALL.md`](../INSTALL.md) says.
 2. **Open the run files** in the home checkout ([`board/board.md`](board/board.md)). If an earlier session
    left some, go to [`../RESUME.md`](../RESUME.md) first: there may be live trees, a held lease and unfinished
