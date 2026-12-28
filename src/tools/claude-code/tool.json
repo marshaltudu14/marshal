@@ -31,6 +31,7 @@
     "dist/claude-code/agents/<agent>.md : from src/agents",
     "dist/claude-code/hooks/hooks.json : from enforcement.hooks, each starting the launcher with shell bash",
     "dist/claude-code/{core,kinds,engine,library}/ : copied, names filled in",
+    "dist/claude-code/{LICENSE,NOTICE} : copied from the repository root",
     "dist/claude-code/core/roles.json : builders and readers, from each agent's role"
   ],
   "install": "Add the marketplace and install once. A project may list both in its settings; each person still installs once.",

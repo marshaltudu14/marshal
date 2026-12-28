@@ -149,7 +149,7 @@ def document(rows, lost, new, extra) -> str:
                    f"file: {len(differs)} moments decided differently"
                    + (": " + "; ".join(differs) if differs else "") + ".")
     out.append("\nNeither engine reads a code owners file: owners and claims between people are not part of "
-               "the first release (docs/build-order.md, G3).\n")
+               "the first release.\n")
     for request in REQUESTS:
         out.append(f"## {request.key}: {request.asked}\n")
         out.append("| Map item | Moment | Old | New | Held |\n|---|---|---|---|---|")

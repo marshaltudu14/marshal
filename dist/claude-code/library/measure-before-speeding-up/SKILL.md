@@ -1,7 +1,7 @@
 ---
 name: measure-before-speeding-up
 description: Profile before optimizing. Use when something is slow, heavy or costly and you are about to make it faster, or must show that a change did.
-license: Not yet chosen
+license: Apache-2.0
 metadata:
   agents: refactor-optimizer
   kinds: "*"

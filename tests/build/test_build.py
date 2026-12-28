@@ -17,6 +17,10 @@ class BuildTest(unittest.TestCase):
         self.assertEqual([], report.missing)
         manifest = json.loads(read(root, DIST + ".claude-plugin/plugin.json"))
         self.assertEqual("demo", manifest["name"])
+        self.assertEqual("Apache-2.0", manifest["license"])
+        # An install copies only the tool's folder, so the terms travel in it.
+        self.assertEqual("made-up license\n", read(root, DIST + "LICENSE"))
+        self.assertEqual("made-up notice\n", read(root, DIST + "NOTICE"))
         self.assertEqual("Demo Team", manifest["displayName"])
         self.assertRegex(manifest["version"], r"^\d+\.\d+\.\d+$")
         market = json.loads(read(root, ".claude-plugin/marketplace.json"))

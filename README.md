@@ -1,24 +1,22 @@
 # MARSHAL: Full Dev Team
 
-**MARSHAL** gives your coding agent a whole development team: from idea to a reviewed result, released only
-on your word. It orchestrates the work in seven steps.
+**MARSHAL** is a Claude Code plugin that gives your coding agent a development team of specialist
+subagents: multi-agent orchestration from an idea to a reviewed result, released only on your word.
 
-- **Map**: reads your project and finds what is already there.
-- **Ask**: puts to you the business questions it cannot settle itself.
-- **Require**: writes a brief and numbered requirements before anything is built.
-- **Split**: cuts the work into milestones and tasks and hands them to specialist agents.
-- **Hold**: inside a run, hooks refuse steps not yet due and hold releases until you say so.
-- **Audit**: agents that did not build it review it until they find nothing.
-- **Learn**: a fault that can happen again becomes a check or a short lesson.
+**It is early.** It has been tried on one large project and one empty folder. Expect rough edges.
 
-**Not published yet:** install it from a copy of this folder.
+## Needs
 
-## Install, then type what you want
+- Claude Code.
+- Python 3.9 or newer. No run starts without it.
+- On Windows, Git Bash: the hooks run in it.
 
-In a terminal, once, with the path of your copy. It stays installed for every project:
+## Get started
+
+In a terminal, once. It stays installed for every project:
 
 ```
-claude plugin marketplace add <path to this folder>
+claude plugin marketplace add marshaltudu14/marshal
 claude plugin install marshal@marshal
 ```
 
@@ -28,16 +26,32 @@ Start a new session, then:
 /marshal add online booking
 ```
 
-Nothing to fill in. It reads your project and asks only what it cannot find. In Codex:
-`$marshal:marshal add online booking`. With no words it says where the work stands.
+Nothing to fill in. It reads your project and asks only what it cannot find.
 
-## The lead and the team
+## Examples
 
-You are the founder or client: money, release and direction are yours. One agent is **the lead**. It looks
-into what you have, plans, decides or asks you, hands work to the team, reads what comes back and answers for
-the result.
+| You have | You type | What happens |
+|---|---|---|
+| An empty folder | `/marshal build a booking app for a small salon` | It offers setup, asks what it cannot settle, writes the brief and numbered requirements, then builds and reviews in milestones. |
+| An app, and a feature to add | `/marshal add online booking` | It reads the project first, plans around what is there and builds on a branch of its own. |
+| A bug | `/marshal customers can book the same slot twice` | It takes the report through the same steps, scoped to the fault, and has the fix reviewed. |
+| Work under way, and you were away | `/marshal` | It says where the work stands and offers to carry on. |
 
-The lead is in the middle, the team is around it, and everything leads back to one brief.
+## How it works
+
+You are the founder or client: money, release and direction are yours. One agent is **the lead**. It plans,
+decides or asks you, hands work to the team, reads what comes back and answers for the result. The work goes
+in seven steps:
+
+- **Map**: reads your project and finds what is already there.
+- **Ask**: puts to you the business questions it cannot settle itself.
+- **Require**: writes a brief and numbered requirements before anything is built.
+- **Split**: cuts the work into milestones and tasks and hands them to specialist agents.
+- **Hold**: inside a run, hooks refuse steps not yet due and hold releases until you say so.
+- **Audit**: agents that did not build it review it until they find nothing.
+- **Learn**: a fault that can happen again becomes a check or a short lesson.
+
+## The team
 
 <!-- team table: generated from src/agents, do not edit -->
 | Step | The team | What happens |
@@ -47,22 +61,23 @@ The lead is in the middle, the team is around it, and everything leads back to o
 | **Audit** | test engineer, server reviewer, screen reviewer, experience reviewer, security reviewer, business reviewer, pull request reviewer, quality tester | Readers who did not build it, until nothing is found |
 <!-- end of team table -->
 
-## Alone or with forty people
-
-The same team, steps and reviews. No size to choose. A plan can stay private or be shared through git, for
-work that takes an evening or months.
-
 ## What it keeps
 
-A brief before anything is built. Separate people to build and to judge. Honest reports. Everything in files.
-No release without your word. Nothing here switches a review or a gate off inside a run.
-[All eleven rules, and what enforces each](docs/map.md).
+- Honest reports: done, not done, not checked.
+- Everything in files, so the work survives a long or interrupted session.
+- Nothing switches a review or a gate off inside a run.
+- It works only when you call it. Outside a run no hook refuses or says anything, also in a repository where
+  others use it. To stop, say you leave the run.
 
-## Optional
+[All the rules, and what enforces each](docs/map.md).
 
-It works only when you call it. Outside a run no hook refuses or says anything, also in a repository where
-others use it. Inside a run it holds the usual publishing, deploying and merging commands until you say so;
-it cannot hold what is done outside that session. To stop, say you leave the run.
+## Limits
+
+- Inside a run it holds the usual publishing, deploying and merging commands. It cannot hold what is done
+  outside that session.
+- A run sends many agents, so it uses far more of your model allowance than a single chat.
+- A plan can be committed to git for others to read. Claims between people on different computers are not
+  there yet.
 
 ## Support
 
@@ -74,32 +89,22 @@ it cannot hold what is done outside that session. To stop, say you leave the run
 | Coding tool | State |
 |---|---|
 | Claude Code | first release |
-| Codex | before publishing; some rules are done and recorded but not enforced |
-| Copilot CLI, OpenCode, Cursor, Antigravity | planned |
+| Codex, Copilot CLI, OpenCode, Cursor, Antigravity | planned |
 
-## Layout
+## Branches and contributing
 
-| Path | Holds |
+| Branch | Holds |
 |---|---|
-| `name.json` | every name |
-| `src/core/` | the steps, naming no tool or kind; reading limits |
-| `src/agents/` | the agents, written once |
-| `src/engine/` | the helper program and hooks |
-| `src/kinds/<id>/` | [one folder per project kind](docs/contracts/kind.md) |
-| `src/tools/<id>/` | [one folder per coding tool](docs/contracts/tool.md) |
-| `src/build/` | makes each tool's files |
-| `dist/` | generated; never edited |
-| `installer/` | what a tool's package cannot carry |
-| `schema/`, `tests/` | manifest shapes and checks |
+| `main` | the working version; the install above takes it |
+| `dev` | work in progress; it may be broken |
 
-Also: [setup and settings](docs/contracts/setup.md), [shared and long work](docs/contracts/shared.md),
-[runs, versions, limits and tests](docs/contracts/engine.md).
+To try `dev`, add `marshaltudu14/marshal#dev` as the marketplace instead. Send pull requests to `dev`, after
+`python src/build/build.py` and `python tests/check.py`. How the source is laid out:
+[docs](docs/README.md).
 
-A new kind or tool is one new folder. If it needs a change elsewhere, that is a bug.
+## License
 
-## Still to do before publishing
-
-License, a trademark and domain check of the name, and a logo.
+[Apache-2.0](LICENSE). See [NOTICE](NOTICE).
 
 Topics: Claude Code plugin, agent team, multi-agent orchestration, agentic engineering, coding agents,
 requirements, code review.

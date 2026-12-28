@@ -9,7 +9,8 @@ from pathlib import Path
 from . import NotThere, files, read, use_build, word
 
 TITLE = "Generated"
-COPIED = ("src", "dist", ".claude-plugin", ".agents", "name.json", "README.md")
+COPIED = ("src", "dist", ".claude-plugin", ".agents", "name.json", "README.md",
+          "LICENSE", "NOTICE")
 
 
 def copy_package(root, target):

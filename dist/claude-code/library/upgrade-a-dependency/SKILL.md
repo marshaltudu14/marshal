@@ -1,7 +1,7 @@
 ---
 name: upgrade-a-dependency
 description: Move a library, framework, runtime or SDK to a newer version safely. Use when bumping any version, clearing a security advisory, or when something broke after an update.
-license: Not yet chosen
+license: Apache-2.0
 metadata:
   agents: backend-implementer frontend-builder
   kinds: "*"

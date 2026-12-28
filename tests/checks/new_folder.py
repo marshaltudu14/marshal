@@ -25,7 +25,7 @@ SKILL_ID = "made-up-zz-skill"
 AGENT_ID = "made-up-zz-builder"
 AGENT = ("---\nname: %s\ndescription: Made up.\nrole: builder\ntier: default\n"
          "title: made-up builder\nstage: develop\n---\n\nMade up.\n" % AGENT_ID)
-SKILL = ("---\nname: %s\ndescription: Made up.\nlicense: Not yet chosen\nmetadata:\n"
+SKILL = ("---\nname: %s\ndescription: Made up.\nlicense: Apache-2.0\nmetadata:\n"
          "  agents: %s\n---\n\nMade up.\n" % (SKILL_ID, AGENT_ID))
 
 

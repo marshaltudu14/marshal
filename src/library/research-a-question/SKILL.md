@@ -1,7 +1,7 @@
 ---
 name: research-a-question
 description: Find and weigh outside facts. Use when a decision rests on a market, rule, standard, price or product you cannot settle from the project, especially if the answer may have changed recently.
-license: Not yet chosen
+license: Apache-2.0
 metadata:
   agents: business-planner lead
   kinds: "*"

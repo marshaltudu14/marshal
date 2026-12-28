@@ -14,6 +14,8 @@ ROOT = "${CLAUDE_PLUGIN_ROOT}"
 LAUNCH = 'sh "%s/engine/launch"' % ROOT
 HOOK_TIMEOUT = 10
 MODELS = {"default": "sonnet", "strong": "opus"}
+LICENSE = "Apache-2.0"
+TERMS = ("LICENSE", "NOTICE")
 
 
 def generate(src, names, tool, out_root):
@@ -29,6 +31,7 @@ def generate(src, names, tool, out_root):
         "version": read_text(src / "build" / "VERSION").strip(),
         "description": description,
         "author": owner,
+        "license": LICENSE,
     })
     write_json(out_root / ".claude-plugin" / "marketplace.json", {
         "name": package,
@@ -49,6 +52,14 @@ def generate(src, names, tool, out_root):
     write_json(out / "core" / "roles.json", roles(src))
     if not (src / "engine" / "launch").is_file():
         missing.append("src/engine/launch: not there, so no hook can run")
+
+    # An install copies only this tool's folder, so the terms travel in it.
+    for name in TERMS:
+        source = src.parent / name
+        if source.is_file():
+            write_text(out / name, read_text(source))
+        else:
+            missing.append("%s: not there, so the package does not carry it" % name)
 
     router = src / "core" / "router.md"
     if router.is_file():

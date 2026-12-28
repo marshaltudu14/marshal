@@ -13,8 +13,8 @@ MOST_DESCRIPTION = 200
 TEXT_SUFFIXES = (".md", ".txt")
 BARE_TEXT = ("LICENSE", "NOTICE")
 ALLOWED = ("Apache-2.0", "MIT", "BSD-2-Clause", "BSD-3-Clause")
-# What our own skills say while the package has no license; anything else is another's work.
-OURS = "Not yet chosen"
+# The package's own license, which our skills say; anything else is another's work.
+OURS = "Apache-2.0"
 ORIGIN = ("source", "commit", "changed")
 
 

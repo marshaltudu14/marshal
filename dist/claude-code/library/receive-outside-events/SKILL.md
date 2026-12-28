@@ -1,7 +1,7 @@
 ---
 name: receive-outside-events
 description: Handle webhooks and other calls another system sends. Use when building or changing an endpoint or queue consumer for payment notices, sync events, callbacks or any pushed message.
-license: Not yet chosen
+license: Apache-2.0
 metadata:
   agents: backend-implementer
   kinds: "*"

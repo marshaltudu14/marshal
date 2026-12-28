@@ -1,7 +1,7 @@
 ---
 name: read-a-query-plan
 description: Measure a database query and choose its index. Use for a slow list, search, report or job, a new query on a table that grows, or before adding or dropping an index.
-license: Not yet chosen
+license: Apache-2.0
 metadata:
   agents: database-migration-architect backend-implementer
   kinds: "*"

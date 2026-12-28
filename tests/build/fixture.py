@@ -72,6 +72,8 @@ def make_package(case, names=NAMES):
     shutil.copytree(REPO / "src" / "tools" / "claude-code", root / "src" / "tools" / "claude-code",
                     ignore=ignore)
     write(root, "name.json", json.dumps(names))
+    write(root, "LICENSE", "made-up license\n")
+    write(root, "NOTICE", "made-up notice\n")
     write(root, "src/core/router.md", ROUTER)
     write(root, "src/core/05-stages/first.md", "# First\r\n\r\nUse `{{package}}`.\r\n")
     write(root, "src/kinds/toy/kind.json", '{"id": "toy"}\n')

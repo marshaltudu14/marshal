@@ -1,7 +1,7 @@
 ---
 name: check-screen-access
 description: Check that a screen works by keyboard, screen reader and large text. Use when building, changing or reading any screen, form, dialog, menu or custom control, even if nobody mentions accessibility.
-license: Not yet chosen
+license: Apache-2.0
 metadata:
   agents: frontend-builder frontend-reviewer
   kinds: "*"

@@ -13,7 +13,7 @@ refusals, `refused` a command that would not record, `remark` something said, `p
 - `rights`, one person against with a second person's commits and a code owners file: 0 moments decided differently.
 - `money`, one person against with a second person's commits and a code owners file: 0 moments decided differently.
 
-Neither engine reads a code owners file: owners and claims between people are not part of the first release (docs/build-order.md, G3).
+Neither engine reads a code owners file: owners and claims between people are not part of the first release.
 
 ## fix: The total on a receipt is one cent off.
 

@@ -1,7 +1,7 @@
 ---
 name: find-the-cause
 description: Debug by proof. Use for any bug, failing or flaky test, crash or "it works here but not there", before changing code, and whenever a first fix did not hold.
-license: Not yet chosen
+license: Apache-2.0
 metadata:
   agents: backend-implementer frontend-builder
   kinds: "*"

@@ -16,7 +16,7 @@ DIST = "dist/claude-code/"
 OURS = {"agents": "maker lead", "kinds": '"*"'}
 
 
-def skill(name="dig", description="Dig. Use when digging.", license="Not yet chosen", metadata=OURS):
+def skill(name="dig", description="Dig. Use when digging.", license="Apache-2.0", metadata=OURS):
     lines = "".join("  %s: %s\n" % pair for pair in metadata.items())
     return ("---\nname: %s\ndescription: %s\nlicense: %s\nmetadata:\n%s---\n\n# Dig\n\nDig with care.\n"
             % (name, description, license, lines))
@@ -136,7 +136,10 @@ class SkillsCheckTest(unittest.TestCase):
             self.assertIn("metadata." + key, self.found(skill(license="MIT", metadata=less), licensed))
         # Any one sign of another's work asks for all of them.
         self.assertIn("metadata.source", self.found(skill(license="MIT"), licensed))
-        self.assertIn("allowed", self.found(extra=licensed))
+        self.assertIn("metadata.source", self.found(extra=licensed))
+
+    def test_our_own_skills_say_the_package_license(self):
+        self.assertIn("Not yet chosen", self.found(skill(license="Not yet chosen")))
 
     def test_a_skill_a_kind_names_exists(self):
         self.assertIn("no skill gone", self.found(kind={"skills": ["gone"]}))
