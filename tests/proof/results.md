@@ -91,8 +91,8 @@ Neither engine reads a code owners file: owners and claims between people are no
 | gate brief | builder sent, no brief and no decision | passed | passed |  |
 | gate brief | a brief without example and reason | deny | deny |  |
 | gate brief | with the brief | remark | remark |  |
-| gate agents | a second writer at a limit of one | deny | deny |  |
-| gate agents | at the limit of agents | deny | deny |  |
+| running agents | a second writer beside one | passed | passed |  |
+| running agents | a reader beside two | passed | passed |  |
 | remark report not recorded | a report came in, nothing written | remark | remark |  |
 | remark reader asked again | a finished reader asked to read again | remark | remark |  |
 | gate helper-git | an agent commits | deny | deny |  |
@@ -143,8 +143,8 @@ Neither engine reads a code owners file: owners and claims between people are no
 | remark heavy beside heavy | a second heavy command | remark | remark |  |
 | remark folder not cleaned | commit with a closed milestone lying | remark | remark |  |
 | remark contended file | a file another session declared | remark | remark |  |
-| default writing agents (3) | a fourth writer | deny | deny |  |
-| default agents at once (6) | a seventh agent | deny | deny |  |
+| running agents | a fourth writer | passed | passed |  |
+| running agents | a seventh agent | passed | passed |  |
 | default uncommitted files (60) | 61 files | passed | passed |  |
 | default uncommitted files (60) | 61 files, next dispatch | remark | remark |  |
 | default release branches (main, master) | push to main | deny | deny |  |
@@ -232,8 +232,8 @@ With the second person and the code owners file: the same table.
 | gate brief | builder sent, no brief and no decision | deny | deny |  |
 | gate brief | a brief without example and reason | deny | deny |  |
 | gate brief | with the brief | remark | remark |  |
-| gate agents | a second writer at a limit of one | deny | deny |  |
-| gate agents | at the limit of agents | deny | deny |  |
+| running agents | a second writer beside one | passed | passed |  |
+| running agents | a reader beside two | passed | passed |  |
 | remark report not recorded | a report came in, nothing written | remark | remark |  |
 | remark reader asked again | a finished reader asked to read again | remark | remark |  |
 | gate helper-git | an agent commits | deny | deny |  |
@@ -284,8 +284,8 @@ With the second person and the code owners file: the same table.
 | remark heavy beside heavy | a second heavy command | remark | remark |  |
 | remark folder not cleaned | commit with a closed milestone lying | remark | remark |  |
 | remark contended file | a file another session declared | remark | remark |  |
-| default writing agents (3) | a fourth writer | deny | deny |  |
-| default agents at once (6) | a seventh agent | deny | deny |  |
+| running agents | a fourth writer | passed | passed |  |
+| running agents | a seventh agent | passed | passed |  |
 | default uncommitted files (60) | 61 files | passed | passed |  |
 | default uncommitted files (60) | 61 files, next dispatch | remark | remark |  |
 | default release branches (main, master) | push to main | deny | deny |  |
@@ -373,8 +373,8 @@ With the second person and the code owners file: the same table.
 | gate brief | builder sent, no brief and no decision | deny | deny |  |
 | gate brief | a brief without example and reason | deny | deny |  |
 | gate brief | with the brief | remark | remark |  |
-| gate agents | a second writer at a limit of one | deny | deny |  |
-| gate agents | at the limit of agents | deny | deny |  |
+| running agents | a second writer beside one | passed | passed |  |
+| running agents | a reader beside two | passed | passed |  |
 | remark report not recorded | a report came in, nothing written | remark | remark |  |
 | remark reader asked again | a finished reader asked to read again | remark | remark |  |
 | gate helper-git | an agent commits | deny | deny |  |
@@ -425,8 +425,8 @@ With the second person and the code owners file: the same table.
 | remark heavy beside heavy | a second heavy command | remark | remark |  |
 | remark folder not cleaned | commit with a closed milestone lying | remark | remark |  |
 | remark contended file | a file another session declared | remark | remark |  |
-| default writing agents (3) | a fourth writer | deny | deny |  |
-| default agents at once (6) | a seventh agent | deny | deny |  |
+| running agents | a fourth writer | passed | passed |  |
+| running agents | a seventh agent | passed | passed |  |
 | default uncommitted files (60) | 61 files | passed | passed |  |
 | default uncommitted files (60) | 61 files, next dispatch | remark | remark |  |
 | default release branches (main, master) | push to main | deny | deny |  |
@@ -471,8 +471,13 @@ in both: `05-stages/review-rounds.md` asks for them, no program does.
 
 ## Differs on purpose
 
-- After a context reset the new one lists the current feature's files; the other features are board rows.
-  The old one listed every feature's (docs/contracts/engine.md, "How much the lead reads").
+- After a context reset the new one names every feature's open milestones, and lists plan and reviews of the
+  current feature only; the old one had every feature's read.
 - Run files under `.spadr/work/` stay and can be shared; finished entries are closed (`state: done`), where
   the old one deleted them.
 - Web and phone rules stand under the project's kinds; agents are told to read them.
+
+## The old workflow changed while this was proven
+
+Neither side limits the number of agents. The answers above are recorded from the old workflow after it
+dropped that limit. Step texts edited on the same occasion were not compared again.

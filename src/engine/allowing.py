@@ -9,7 +9,7 @@ from say import die
 from sessions import resolve_me_ex
 
 # `size` holds the reading limits of the files of a run.
-KINDS = ("unread", "brief", "agents", "close", "wave", "release", "helper-git",
+KINDS = ("unread", "brief", "close", "wave", "release", "helper-git",
          "script-edit", "size")
 
 def allow(coord: Path, kind: str, reason: str, who: str) -> None:

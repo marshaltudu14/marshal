@@ -27,8 +27,7 @@ advances because an agent said so.
 
 Cut work small and send everything independent at once, within a feature and across features. A serial step
 needs a reason: a data dependency or two writers on one file. Planning, review and QA of one slice run beside
-the building of another. Stay within the agent limit of the project facts, and send no more than you will
-read.
+the building of another. Send no more than you will read.
 
 ## One tree per agent
 

@@ -7,7 +7,7 @@ import unittest
 from harness import CORE, FOLDER, Case, Repo, Transcript, posix
 
 FACTS = ("Base branch: main\nRelease branches: release\nRelease commands: ship-it\\.sh\n"
-         "Heavy commands: build-all\nAgents at once: 2\nWriting agents: 1\nUncommitted files: 3\n")
+         "Heavy commands: build-all\nUncommitted files: 3\n")
 RESUME, STEP = CORE / "RESUME.md", CORE / "05-stages" / "step-9-validate.md"
 
 
@@ -117,16 +117,16 @@ class Gates(Case):
         self.hasnt("once", ag(), "report came in")
         self.has("a brief with missing blocks is remarked", ag("frontend-builder", "fix it"), "MODE")
 
-        # the agent limit
-        tx.agent("bbbbbbbb1", "backend-implementer")
-        self.has("a second writer is refused at a limit of one", ag(), '"deny"')
-        self.hasnt("a reader still starts", ag("backend-reviewer"), "deny")
-        tx.agent("bbbbbbbb2", "backend-reviewer")
-        self.has("at the limit nobody starts", ag("backend-reviewer"), "limit is 2")
-        tx.done("bbbbbbbb1")
-        tx.done("bbbbbbbb2")
+        # no number of agents refuses a dispatch
+        for i in range(8):
+            tx.agent(f"bbbbbbbb{i}", "backend-implementer")
+            tx.agent(f"cccccccc{i}", "backend-reviewer")
+        self.hasnt("one more writer starts", ag(), "deny")
+        self.hasnt("one more reader starts", ag("backend-reviewer"), "deny")
+        for i in range(8):
+            tx.done(f"bbbbbbbb{i}")
+            tx.done(f"cccccccc{i}")
         tx.wrote(f"{here}/{BOARD}")
-        self.hasnt("after they hand in it starts", ag(), "deny")
 
         # closing needs its record
         self.has("a batch check is not ticked without its line",

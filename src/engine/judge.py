@@ -3,8 +3,6 @@
 import json
 import os
 
-from agentrules import too_many
-from agents import is_dispatch
 from allowing import log, take_allow
 from closing import close_refusal, closing
 from facts import Facts
@@ -60,11 +58,6 @@ def judge(payload: dict, state: dict, facts: Facts, said: dict) -> tuple[str, st
                           f"the step began. Read {step}, then repeat the call."), []
     if close_why:
         return "close", close_why, []
-    if is_dispatch(tool, call):
-        full = too_many(call, state, facts)
-        if full:
-            return "agents", full, []
-
     found = sized + remarks(tool, call, command, cwd, state, facts)
     if weight == "plain":
         found.insert(0, ("step", step, f"Read {step}: this act belongs to the step on the NOW line."))
@@ -96,7 +89,7 @@ def check(payload: dict, facts: Facts) -> tuple[str, str, list[str]]:
         said = {}
     before = dict(said)
     kind, why, notes = judge(payload, state, facts, said)
-    if state.get("unknown") and kind in ("unread", "agents"):
+    if state.get("unknown") and kind == "unread":
         kind, why = "", ""
     if kind and take_allow(facts.coord, kind):
         kind, why = "", ""

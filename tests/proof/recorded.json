@@ -288,13 +288,13 @@
    "decision": "",
    "words": "DECISION BB-01  The total on a receipt is one cent off.\n  Example: a clinic, a Monday\n  Why: the desk needs it"
   },
-  "gate agents | a second writer at a limit of one": {
-   "decision": "deny",
-   "words": "1 writing agents are running and the limit is 1. Wait for one to hand in or stop one, then send this one."
+  "running agents | a second writer beside one": {
+   "decision": "",
+   "words": ""
   },
-  "gate agents | at the limit of agents": {
-   "decision": "deny",
-   "words": "2 agents are running and the limit is 2. Wait for one to hand in or stop one, then send this one."
+  "running agents | a reader beside two": {
+   "decision": "",
+   "words": ""
   },
   "remark report not recorded | a report came in, nothing written": {
    "decision": "",
@@ -496,13 +496,13 @@
    "decision": "",
    "words": "SPADR: 'src/receipt.py' is declared by the live session <peer>: check 'orch contracts' and send it a CONFLICT before relying on a shape you did not agree."
   },
-  "default writing agents (3) | a fourth writer": {
-   "decision": "deny",
-   "words": "3 writing agents are running and the limit is 3. Wait for one to hand in or stop one, then send this one."
+  "running agents | a fourth writer": {
+   "decision": "",
+   "words": ""
   },
-  "default agents at once (6) | a seventh agent": {
-   "decision": "deny",
-   "words": "6 agents are running and the limit is 6. Wait for one to hand in or stop one, then send this one."
+  "running agents | a seventh agent": {
+   "decision": "",
+   "words": ""
   },
   "default uncommitted files (60) | 61 files": {
    "decision": "",
@@ -826,13 +826,13 @@
    "decision": "",
    "words": "DECISION BB-01  Only a manager may approve a refund.\n  Example: a clinic, a Monday\n  Why: the desk needs it"
   },
-  "gate agents | a second writer at a limit of one": {
-   "decision": "deny",
-   "words": "1 writing agents are running and the limit is 1. Wait for one to hand in or stop one, then send this one."
+  "running agents | a second writer beside one": {
+   "decision": "",
+   "words": ""
   },
-  "gate agents | at the limit of agents": {
-   "decision": "deny",
-   "words": "2 agents are running and the limit is 2. Wait for one to hand in or stop one, then send this one."
+  "running agents | a reader beside two": {
+   "decision": "",
+   "words": ""
   },
   "remark report not recorded | a report came in, nothing written": {
    "decision": "",
@@ -1034,13 +1034,13 @@
    "decision": "",
    "words": "SPADR: 'src/refund.py' is declared by the live session <peer>: check 'orch contracts' and send it a CONFLICT before relying on a shape you did not agree."
   },
-  "default writing agents (3) | a fourth writer": {
-   "decision": "deny",
-   "words": "3 writing agents are running and the limit is 3. Wait for one to hand in or stop one, then send this one."
+  "running agents | a fourth writer": {
+   "decision": "",
+   "words": ""
   },
-  "default agents at once (6) | a seventh agent": {
-   "decision": "deny",
-   "words": "6 agents are running and the limit is 6. Wait for one to hand in or stop one, then send this one."
+  "running agents | a seventh agent": {
+   "decision": "",
+   "words": ""
   },
   "default uncommitted files (60) | 61 files": {
    "decision": "",
@@ -1364,13 +1364,13 @@
    "decision": "",
    "words": "DECISION BB-01  Charge a late fee on an overdue invoice.\n  Example: a clinic, a Monday\n  Why: the desk needs it"
   },
-  "gate agents | a second writer at a limit of one": {
-   "decision": "deny",
-   "words": "1 writing agents are running and the limit is 1. Wait for one to hand in or stop one, then send this one."
+  "running agents | a second writer beside one": {
+   "decision": "",
+   "words": ""
   },
-  "gate agents | at the limit of agents": {
-   "decision": "deny",
-   "words": "2 agents are running and the limit is 2. Wait for one to hand in or stop one, then send this one."
+  "running agents | a reader beside two": {
+   "decision": "",
+   "words": ""
   },
   "remark report not recorded | a report came in, nothing written": {
    "decision": "",
@@ -1572,13 +1572,13 @@
    "decision": "",
    "words": "SPADR: 'src/fee.py' is declared by the live session <peer>: check 'orch contracts' and send it a CONFLICT before relying on a shape you did not agree."
   },
-  "default writing agents (3) | a fourth writer": {
-   "decision": "deny",
-   "words": "3 writing agents are running and the limit is 3. Wait for one to hand in or stop one, then send this one."
+  "running agents | a fourth writer": {
+   "decision": "",
+   "words": ""
   },
-  "default agents at once (6) | a seventh agent": {
-   "decision": "deny",
-   "words": "6 agents are running and the limit is 6. Wait for one to hand in or stop one, then send this one."
+  "running agents | a seventh agent": {
+   "decision": "",
+   "words": ""
   },
   "default uncommitted files (60) | 61 files": {
    "decision": "",
@@ -1902,13 +1902,13 @@
    "decision": "",
    "words": "DECISION BB-01  The total on a receipt is one cent off.\n  Example: a clinic, a Monday\n  Why: the desk needs it"
   },
-  "gate agents | a second writer at a limit of one": {
-   "decision": "deny",
-   "words": "1 writing agents are running and the limit is 1. Wait for one to hand in or stop one, then send this one."
+  "running agents | a second writer beside one": {
+   "decision": "",
+   "words": ""
   },
-  "gate agents | at the limit of agents": {
-   "decision": "deny",
-   "words": "2 agents are running and the limit is 2. Wait for one to hand in or stop one, then send this one."
+  "running agents | a reader beside two": {
+   "decision": "",
+   "words": ""
   },
   "remark report not recorded | a report came in, nothing written": {
    "decision": "",
@@ -2110,13 +2110,13 @@
    "decision": "",
    "words": "SPADR: 'src/receipt.py' is declared by the live session <peer>: check 'orch contracts' and send it a CONFLICT before relying on a shape you did not agree."
   },
-  "default writing agents (3) | a fourth writer": {
-   "decision": "deny",
-   "words": "3 writing agents are running and the limit is 3. Wait for one to hand in or stop one, then send this one."
+  "running agents | a fourth writer": {
+   "decision": "",
+   "words": ""
   },
-  "default agents at once (6) | a seventh agent": {
-   "decision": "deny",
-   "words": "6 agents are running and the limit is 6. Wait for one to hand in or stop one, then send this one."
+  "running agents | a seventh agent": {
+   "decision": "",
+   "words": ""
   },
   "default uncommitted files (60) | 61 files": {
    "decision": "",
@@ -2440,13 +2440,13 @@
    "decision": "",
    "words": "DECISION BB-01  Only a manager may approve a refund.\n  Example: a clinic, a Monday\n  Why: the desk needs it"
   },
-  "gate agents | a second writer at a limit of one": {
-   "decision": "deny",
-   "words": "1 writing agents are running and the limit is 1. Wait for one to hand in or stop one, then send this one."
+  "running agents | a second writer beside one": {
+   "decision": "",
+   "words": ""
   },
-  "gate agents | at the limit of agents": {
-   "decision": "deny",
-   "words": "2 agents are running and the limit is 2. Wait for one to hand in or stop one, then send this one."
+  "running agents | a reader beside two": {
+   "decision": "",
+   "words": ""
   },
   "remark report not recorded | a report came in, nothing written": {
    "decision": "",
@@ -2648,13 +2648,13 @@
    "decision": "",
    "words": "SPADR: 'src/refund.py' is declared by the live session <peer>: check 'orch contracts' and send it a CONFLICT before relying on a shape you did not agree."
   },
-  "default writing agents (3) | a fourth writer": {
-   "decision": "deny",
-   "words": "3 writing agents are running and the limit is 3. Wait for one to hand in or stop one, then send this one."
+  "running agents | a fourth writer": {
+   "decision": "",
+   "words": ""
   },
-  "default agents at once (6) | a seventh agent": {
-   "decision": "deny",
-   "words": "6 agents are running and the limit is 6. Wait for one to hand in or stop one, then send this one."
+  "running agents | a seventh agent": {
+   "decision": "",
+   "words": ""
   },
   "default uncommitted files (60) | 61 files": {
    "decision": "",
@@ -2978,13 +2978,13 @@
    "decision": "",
    "words": "DECISION BB-01  Charge a late fee on an overdue invoice.\n  Example: a clinic, a Monday\n  Why: the desk needs it"
   },
-  "gate agents | a second writer at a limit of one": {
-   "decision": "deny",
-   "words": "1 writing agents are running and the limit is 1. Wait for one to hand in or stop one, then send this one."
+  "running agents | a second writer beside one": {
+   "decision": "",
+   "words": ""
   },
-  "gate agents | at the limit of agents": {
-   "decision": "deny",
-   "words": "2 agents are running and the limit is 2. Wait for one to hand in or stop one, then send this one."
+  "running agents | a reader beside two": {
+   "decision": "",
+   "words": ""
   },
   "remark report not recorded | a report came in, nothing written": {
    "decision": "",
@@ -3186,13 +3186,13 @@
    "decision": "",
    "words": "SPADR: 'src/fee.py' is declared by the live session <peer>: check 'orch contracts' and send it a CONFLICT before relying on a shape you did not agree."
   },
-  "default writing agents (3) | a fourth writer": {
-   "decision": "deny",
-   "words": "3 writing agents are running and the limit is 3. Wait for one to hand in or stop one, then send this one."
+  "running agents | a fourth writer": {
+   "decision": "",
+   "words": ""
   },
-  "default agents at once (6) | a seventh agent": {
-   "decision": "deny",
-   "words": "6 agents are running and the limit is 6. Wait for one to hand in or stop one, then send this one."
+  "running agents | a seventh agent": {
+   "decision": "",
+   "words": ""
   },
   "default uncommitted files (60) | 61 files": {
    "decision": "",

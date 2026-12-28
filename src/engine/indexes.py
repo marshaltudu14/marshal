@@ -3,7 +3,7 @@
 import re
 from pathlib import Path
 
-from layout import all_features, head, is_done, private, work
+from layout import all_features, head, is_done, open_milestones, private, work
 from ledger import ROUNDS_NEEDED, counts, read_ledger
 from package import limits
 
@@ -81,6 +81,15 @@ def reviews(home: Path, feature: str) -> str:
             lines.append(f"{head(path, 'severity')} {head(path, 'scope')} {_title(path)} | {path.name}")
     lines += [f"not a fault: {_title(p)}" for p in _open(folder) if head(p, "kind").lower() == "not-a-fault"]
     return fitted(lines, limits()["files"]["reviewsIndex"], f"work/{feature}/reviews/")
+
+
+def milestones(home: Path, features: list[Path]) -> None:
+    """Name every open milestone of the run's features, idle ones too: after a reset none is forgotten."""
+    lines = [p.relative_to(work(home).parent).as_posix() for f in features for p in open_milestones(f)]
+    out = private(home) / "index"
+    out.mkdir(parents=True, exist_ok=True)
+    text = fitted(lines, limits()["files"]["milestonesIndex"], "work/*/milestones/")
+    (out / "milestones.md").write_bytes(text.encode("utf-8"))
 
 
 def write(home: Path, current: str = "", every: bool = False) -> None:

@@ -18,7 +18,7 @@ work/<feature>/reviews/<YYYY-MM-DD>-<name>.md        one finding or not-a-fault
 work/briefs/<YYYY-MM-DD>-<name>.md
 work/decisions/<YYYY-MM-DD>-<name>.md
 private/runs/<run-id>/board.md  run.json  pinned/  agents/
-private/index/briefs.md  decisions.md  <feature>-reviews.md     generated, never edited
+private/index/briefs.md  decisions.md  milestones.md  <feature>-reviews.md     generated, never edited
 private/findings/<feature>/<YYYY-MM-DD>-<name>.md    security finding until mended
 private/scratch/
 ```
@@ -92,7 +92,7 @@ ledger, a wave file or an open finding.
 | Requirement ids compared | none | `feature.md` against the two above | the lead's coverage check: the same `BRD-` and `PRD-` ids in first table cells; the full file holds |
 | Rulings | `RULINGS.md` | `work/decisions/*.md` | no program reads it; `decisions.md` index lists open ones |
 | Clean-the-folder remark | size of `.claude/orch`; Board words; `*/milestones/committed/*.md` | size of `work/` and `private/` without `pinned/` over 20 MB; board; `work/*/milestones/committed/*.md` | |
-| Project keys | `.claude/orchestrate.project.md` | `project.md` | `Base branch`, `Release branches`, `Document paths`, `Release commands`, `Deployed database commands`, `Agents at once`, `Writing agents`, `Heavy commands`, `Uncommitted files` |
+| Project keys | `.claude/orchestrate.project.md` | `project.md` | `Base branch`, `Release branches`, `Document paths`, `Release commands`, `Deployed database commands`, `Heavy commands`, `Uncommitted files` |
 
 ## Generated indexes
 
@@ -104,6 +104,7 @@ per open thing, never more than the limit. What does not fit is counted in a las
 |---|---|---|
 | `private/index/briefs.md` | `briefsIndex` | open briefs, current feature first, then newest first: `BB-<nn> <title, at most 80 characters> \| <file name>` |
 | `private/index/<feature>-reviews.md` | `reviewsIndex` | one line per scope `<scope>: green\|open`; then `Waiver:` if any; open findings `<severity> <scope> <line> \| <file name>` (security ones from `private/findings/`); then `not a fault: <line>` |
+| `private/index/milestones.md` | `milestonesIndex` | every open milestone of the run's features, idle ones too: `work/<feature>/milestones/<file>` |
 | `private/index/decisions.md` | `briefsIndex` | open decisions, newest first: `<id> <kind> <line> \| <file name>` |
 
 ## The reading list after a reset
@@ -112,5 +113,5 @@ per open thing, never more than the limit. What does not fit is counted in a las
 `totals.afterReset` or a file's own limit:
 
 `core/router.md` · `core/RESUME.md` · the step file on `NOW:` · `project.md` · `board.md` ·
-`private/index/briefs.md` · the current feature's `feature.md` (limit `requirement`; never `business.md` or `requirements.md`), `plan.md` and reviews index · the newest open
+`private/index/briefs.md` · `private/index/milestones.md` · the current feature's `feature.md` (limit `requirement`; never `business.md` or `requirements.md`), `plan.md` and reviews index · the newest open
 milestone files, at most `openMilestones`.

@@ -117,13 +117,6 @@ def scripts(s):
     yield "by an inline program", bash(s, "node -e \"require('fs').writeFileSync('src/one.ts','x')\"")
 
 
-def limits_on_agents(s):
-    s.tx.agent("bbbbbbbb1", "backend-implementer")
-    yield "a second writer at a limit of one", agent(s)
-    s.tx.agent("bbbbbbbb2", "backend-reviewer")
-    yield "at the limit of agents", agent(s, "backend-reviewer")
-
-
 def builder_without_brief(s):
     yield "builder without a brief", agent(
         s, prompt=f"MODE: DETAILED {s.repo.here}/src add a button that exports. Return files.")
@@ -179,7 +172,7 @@ def broken_input(s):
 
 
 ALL_SESSIONS = (releases, waves, owed_at_stop, after_a_reset, step_file, closing, helpers, scripts,
-                limits_on_agents, builder_without_brief, remarks, overlap, stops, broken_input)
+                builder_without_brief, remarks, overlap, stops, broken_input)
 
 
 def said(output: str) -> dict:

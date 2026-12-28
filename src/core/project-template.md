@@ -56,8 +56,6 @@ Deployed database commands: <patterns of commands that write to a deployed datab
 
 ## Machine limits
 
-Agents at once: <number, 6 without this line>
-Writing agents: <number, 3 without this line>
 Heavy commands: <patterns of commands that must run one at a time>
 Uncommitted files: <number, 60 without this line>
 

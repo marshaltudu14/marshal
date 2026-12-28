@@ -1,11 +1,11 @@
-"""Who may be sent: the brief a builder needs and the number of agents at once."""
+"""The brief a builder needs, and which agents are running."""
 
 import re
 
-from agents import BUILDERS, bare
+from agents import bare
 from facts import Facts
 
-DEFAULT_AGENTS, DEFAULT_WRITERS, DEFAULT_UNCOMMITTED = 6, 3, 60
+DEFAULT_UNCOMMITTED = 60
 _DECIDED = re.compile(r"BUSINESS BRIEF|\bBB-\d+|^\s*(SERVES|NO DECISION)\s*:|BRIEFS\.md|briefs[\\/][\w.-]+\.md|"
                       r"(?i:\bbrief\b[^\n]{0,80}[\\/][\w.-]+\.md)", re.M)
 _MENDING = re.compile(r"\b(fix(es|ing)?|mend\w*|repair\w*|bug\w*|fault\w*|finding\w*|red\b|fail(s|ing|ed)|"
@@ -25,16 +25,3 @@ def running(state: dict, facts: Facts) -> list[str]:
     return [a["type"] for i, a in state["agents"].items()
             if not a["done"] and facts.agent_alive(i, a)]
 
-
-def too_many(call: dict, state: dict, facts: Facts) -> str:
-    busy = running(state, facts)
-    most = facts.number("Agents at once", DEFAULT_AGENTS)
-    writers = facts.number("Writing agents", DEFAULT_WRITERS)
-    writing = sum(1 for t in busy if t in BUILDERS)
-    if len(busy) >= most:
-        return (f"{len(busy)} agents are running and the limit is {most}. Wait for one to hand in "
-                f"or stop one, then send this one.")
-    if bare(call.get("subagent_type")) in BUILDERS and writing >= writers:
-        return (f"{writing} writing agents are running and the limit is {writers}. Wait for one to hand "
-                f"in or stop one, then send this one.")
-    return ""

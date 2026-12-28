@@ -196,6 +196,24 @@ class Starting(Case):
             self.has("after a reset", context, part)
         self.finish()
 
+    def test_after_a_reset_every_features_open_milestones_are_named(self):
+        repo, run = bound(self)
+        for feature, name, text in (("g", "g-M01", "# M01\n- [ ] M01-T01 a\n"),
+                                    ("g", "g-M02", "state: done\n\n# M02\n"),
+                                    ("h", "h-M01", "# M01\n")):
+            repo.write(f"{FOLDER}/work/{feature}/milestones/{name}.md", text)
+            repo.write(f"{FOLDER}/work/{feature}/feature.md", f"run: {run}\n")
+        board = f"{FOLDER}/private/runs/{run}/board.md"
+        repo.write(board, "NOW: building\nFEATURE: h\n## Portfolio\n| h | active |\n| g | queued |\n")
+        out = repo.says("after-reset", stdin=json.dumps({"session_id": "sid"}))
+        context = json.loads(out)["hookSpecificOutput"]["additionalContext"]
+        self.has("the list is among what is read", context, "private/index/milestones.md")
+        listed = repo.read(f"{FOLDER}/private/index/milestones.md")
+        self.has("a queued feature's open milestone", listed, "work/g/milestones/g-M01.md")
+        self.has("the current feature's", listed, "work/h/milestones/h-M01.md")
+        self.hasnt("not a closed one", listed, "g-M02")
+        self.finish()
+
 
 if __name__ == "__main__":
     unittest.main()

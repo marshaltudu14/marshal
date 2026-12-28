@@ -19,7 +19,7 @@ dispatch, answer or edit.
 
 **2. Recover the state** from `{{folder}}/` in the home checkout. The engine's `context <run-id>` lists what
 to read: the board (`NOW:` names the step and file), briefs index, the current feature's `feature.md`,
-`plan.md` and reviews index, the open milestone files. Other features are board rows. This file, the board
+`plan.md` and reviews index, the names of every feature's open milestones, the newest of them. This file, the board
 and an open milestone are held by the hook. Tasks say what you were doing; only the requirements say what for: before you plan, brief, check
 or judge one, read it in `business.md` or `requirements.md`, not only its line.
 Clean up as [`board.md`](05-stages/board/board.md) says (one minute): history, repeated rules, finished agent

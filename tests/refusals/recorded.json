@@ -127,14 +127,6 @@
   "decision": "deny",
   "words": "This changes one.ts by script. Use Read, then Edit or Write. A script is for one same change across 10 files or more."
  },
- "limits_on_agents: a second writer at a limit of one": {
-  "decision": "deny",
-  "words": "1 writing agents are running and the limit is 1. Wait for one to hand in or stop one, then send this one."
- },
- "limits_on_agents: at the limit of agents": {
-  "decision": "deny",
-  "words": "2 agents are running and the limit is 2. Wait for one to hand in or stop one, then send this one."
- },
  "builder_without_brief: builder without a brief": {
   "decision": "deny",
   "words": "This builder has no business brief and mends nothing. Put the brief between <brief> tags (or 'SERVES: BB-<nn>', or 'NO DECISION: why nobody notices') in the prompt, then repeat the call."

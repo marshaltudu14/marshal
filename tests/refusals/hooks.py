@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT / "tests" / "engine"))
 from harness import CORE, FOLDER, Repo, Transcript, posix  # noqa: E402
 
 FACTS = ("Base branch: main\nRelease branches: release\nRelease commands: ship-it\\.sh\n"
-         "Heavy commands: build-all\nAgents at once: 2\nWriting agents: 1\nUncommitted files: 3\n")
+         "Heavy commands: build-all\nUncommitted files: 3\n")
 BOARD = ("# BOARD\nNOW: building\n\n| Feature | Status |\n|---|---|\n| f | active |\n")
 MILESTONE = "- [ ] M01-T01 a\n- [ ] M01-CHECK batch check\n- [ ] M01-G01 QA walk\n- [ ] M01-G02 green review\n"
 

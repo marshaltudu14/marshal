@@ -24,8 +24,8 @@ and tested before the rest is written.
 
 ## 3 · Write
 
-- Two or three builders at a time on separate paths, within the project facts' limit; when one hands in, the
-  next goes out.
+- Builders at a time on separate paths, as many as the work splits into cleanly; when one hands in, the next
+  goes out.
 - A builder runs only the small tests of its own files (no database, no server): once when complete, once
   after mending, one command at a time, one worker. It writes all tests and lists the rest under
   `FOR YOU TO RUN`.

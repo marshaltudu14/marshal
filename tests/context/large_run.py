@@ -91,7 +91,7 @@ def build(project, briefs=200, waves=100, milestones=40, findings=60):
         put(work / name / "plan.md", filled(f"# PLAN {name}", files["plan"]))
     for number in range(milestones):
         name = FEATURES[number * len(FEATURES) // milestones]
-        state = "open" if number >= milestones - 2 else "done"
+        state = "open" if number >= milestones - 2 or number % 5 == 0 else "done"
         put(work / name / "milestones" / f"shop-M{number + 1:02d}.md", filled(
             f"state: {state}\n\n# M{number + 1:02d}\n- [ ] M{number + 1:02d}-G01  QA walk", files["milestone"]))
     for number in range(briefs):
@@ -136,6 +136,9 @@ def make_indexes(project):
     put(out / f"{CURRENT}-reviews.md", index(
         [f"{scope}: {state}" for scope, state in sorted(last.items())] + open_findings,
         files["reviewsIndex"], f"work/{CURRENT}/reviews/"))
+    put(out / "milestones.md", index(
+        [p.relative_to(base).as_posix() for p in sorted(work.glob("*/milestones/*.md")) if is_open(p)],
+        files["milestonesIndex"], "work/*/milestones/"))
 
 
 def reading_list(project):
@@ -152,6 +155,7 @@ def reading_list(project):
         ("project.md", size(base / "project.md"), files["projectFacts"]),
         ("board.md", size(base / "private" / "runs" / RUN / "board.md"), files["board"]),
         ("index/briefs.md", size(base / "private" / "index" / "briefs.md"), files["briefsIndex"]),
+        ("index/milestones.md", size(base / "private" / "index" / "milestones.md"), files["milestonesIndex"]),
         ("feature.md", size(work / CURRENT / "feature.md"), files["requirement"]),
         ("plan.md", size(work / CURRENT / "plan.md"), files["plan"]),
         ("index reviews", size(base / "private" / "index" / f"{CURRENT}-reviews.md"), files["reviewsIndex"]),
@@ -204,6 +208,10 @@ def main():
         if total > LIMITS["totals"]["afterReset"]:
             faults.append("the reading after a reset is over its limit")
         work = project / FOLDER / "work"
+        named = (project / FOLDER / "private" / "index" / "milestones.md").read_text(encoding="utf-8")
+        unnamed = [p.name for p in work.glob("*/milestones/*.md") if is_open(p) and p.name not in named]
+        if unnamed:
+            faults.append(f"open milestones not named after a reset: {unnamed}")
         if any(name in ("business.md", "requirements.md") for name, _, _ in rows):
             faults.append("a full requirement document is in the reading after a reset")
         for listed, folder, everything in (

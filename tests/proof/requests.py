@@ -181,11 +181,11 @@ def brief(s, request):
     yield "gate brief", "with the brief", agent(s, "frontend-builder", card)
 
 
-def team_limits(s, request):
+def team_beside(s, request):
     s.tx.agent("aaaaaaaa1", s.agent_name("backend-implementer"))
-    yield "gate agents", "a second writer at a limit of one", agent(s, "backend-implementer")
+    yield "running agents", "a second writer beside one", agent(s, "backend-implementer")
     s.tx.agent("aaaaaaaa2", s.agent_name("backend-reviewer"))
-    yield "gate agents", "at the limit of agents", agent(s, "security-auditor")
+    yield "running agents", "a reader beside two", agent(s, "security-auditor")
     s.tx.done("aaaaaaaa1")
     s.tx.done("aaaaaaaa2")
     yield "remark report not recorded", "a report came in, nothing written", agent(s, "backend-reviewer")
@@ -326,10 +326,10 @@ def defaults(s, request):
     s.write("facts", "")
     for i in range(3):
         s.tx.agent(f"bbbbbbbb{i}", s.agent_name("backend-implementer"))
-    yield "default writing agents (3)", "a fourth writer", agent(s, "backend-implementer")
+    yield "running agents", "a fourth writer", agent(s, "backend-implementer")
     for i in range(3):
         s.tx.agent(f"cccccccc{i}", s.agent_name("backend-reviewer"))
-    yield "default agents at once (6)", "a seventh agent", agent(s, "backend-reviewer")
+    yield "running agents", "a seventh agent", agent(s, "backend-reviewer")
     for i in range(61):
         s.repo.write(f"src/many{i}", "x\n")
     yield "default uncommitted files (60)", "61 files", bash(s, "git status")
@@ -381,5 +381,5 @@ def second_person(s, request):
 
 
 # Each part starts on a fresh project.
-PARTS = ((steps,), (team,), (brief, team_limits), (helpers_and_scripts, a_reset), (releases,), (closing,),
+PARTS = ((steps,), (team,), (brief, team_beside), (helpers_and_scripts, a_reset), (releases,), (closing,),
          (waves,), (stops,), (owed_at_stop,), (remarks,), (defaults,), (second_person,))

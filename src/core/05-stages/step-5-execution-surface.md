@@ -13,8 +13,7 @@ part-of: orchestrate
 
 **The home checkout by default**, unless a live session works in it (`orch who`, `git status`, ask by message). A worktree costs a second install and build; open one only when another
 feature is in flight, you can name why their code and tables do not overlap, this one is big enough to repay
-the setup, their database needs do not collide, and you can still read every returned diff (two or three at
-once at most). Overlapping features are done one after the other. Note `SURFACE: home | wt:<slug>, reason` on
+the setup, their database needs do not collide, and you can still read every returned diff. Overlapping features are done one after the other. Note `SURFACE: home | wt:<slug>, reason` on
 the Board. Shared by all trees and so always one at a time: the local database and migrations, the merge into
 the base, shared contracts and generated code.
 

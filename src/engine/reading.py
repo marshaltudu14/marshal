@@ -18,6 +18,7 @@ def reading_list(facts: Facts) -> list[tuple[Path, int]]:
     files = limits()["files"]
     feature = facts.current_feature()
     indexes.write(facts.home, feature.name if feature else "")
+    indexes.milestones(facts.home, facts.features())
     index = private(facts.home) / "index"
     step = facts.step_file()
     wanted = [(facts.steps / "router.md", files["router"]),
@@ -26,7 +27,8 @@ def reading_list(facts: Facts) -> list[tuple[Path, int]]:
         wanted.append((facts.steps / step, files["stepFile"]))
     wanted += [(project_file(facts.home), files["projectFacts"]),
                (facts.run / "board.md", files["board"]),
-               (index / "briefs.md", files["briefsIndex"])]
+               (index / "briefs.md", files["briefsIndex"]),
+               (index / "milestones.md", files["milestonesIndex"])]
     if feature:
         wanted += [(feature / "feature.md", files["requirement"]), (feature / "plan.md", files["plan"]),
                    (index / f"{feature.name}-reviews.md", files["reviewsIndex"])]

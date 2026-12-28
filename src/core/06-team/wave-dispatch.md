@@ -26,7 +26,7 @@ Waves are for planning; **dispatch is rolling.** As soon as a return is accepted
 
 1. Two writers never share a path in one tree.
 2. You read every diff, so send no more than you will read.
-3. Stay within the agent limit of the project facts (held by the hook; without a line, six, three writing). Tests, type checks and servers are what load a machine: they run once, at the end of the batch
+3. Tests, type checks and servers are what load a machine: they run once, at the end of the batch
    ([`../05-stages/batch-build-and-check.md`](../05-stages/batch-build-and-check.md)).
 
 A wave of one usually means the cut is wrong.

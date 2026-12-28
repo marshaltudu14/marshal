@@ -15,7 +15,7 @@ import re
 import shutil
 import sys
 import tempfile
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -23,52 +23,33 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import requests  # noqa: E402
-from requests import PARTS, REQUESTS, New, Old, a_second_person  # noqa: E402
-from made_up import said  # noqa: E402
-from plain import plain  # noqa: E402
+from requests import PARTS, REQUESTS, New, Old  # noqa: E402
+from inside import new_job, play_job  # noqa: E402
+from plain import words_of  # noqa: E402
 
 RECORDED = HERE / "recorded.json"
 RESULTS = HERE / "results.md"
 
 
-def words_of(output: str, side) -> dict:
-    """A hook's decision and words; a command's printed refusal counts as a decision."""
-    result = said(output)
-    if not result["words"] and output.lstrip().startswith(("ERROR", "error:", "orch:", "spadr:")):
-        result = {"decision": "refused", "words": output.strip()}
-    elif not result["words"] and "a green wave names" in output:
-        result = {"decision": "refused", "words": output.strip()}
-    words = plain(result["words"], side)
-    words = words.replace("\\", "/")
-    words = re.sub(r"\.(claude/workflows/orchestrate|spadr/private/runs/<run>/pinned/core)/", "core/", words)
-    words = re.sub(r"ran-\d+|\d{4}-\d\d-\d\dT[\d:]+Z?", "<time>", words)
-    result["words"] = words
-    return result
+# The most processes that play at once.
+AT_ONCE = 4
 
 
-def play(make) -> dict:
-    """{request: {'item | moment': {decision, words}}}, each part on a fresh project."""
-    def one(job):
-        request, part, crew = job
-        side = make()
-        try:
-            if crew:
-                a_second_person(side)
-            out = {}
-            for life in part:
-                for item, moment, output in life(side, request):
-                    out[f"{item} | {moment}"] = words_of(output, side)
-            return out
-        finally:
-            side.close()
+def play(old=None) -> dict:
+    """{request: {'item | moment': {decision, words}}}, each part on a fresh project.
 
-    jobs = [(r, p, False) for r in REQUESTS for p in PARTS]
-    # Once more with a second person's commits and a code owners file already in the project.
-    jobs += [(r, p, True) for r in REQUESTS for p in PARTS]
+    `old` makes a side of the old layout; without it the new engine is played, in worker processes."""
+    # Alone, and once more with a second person's commits and a code owners file already there.
+    jobs = [(r, p, crew) for crew in (False, True) for r in range(len(REQUESTS)) for p in range(len(PARTS))]
+    if old:
+        with ThreadPoolExecutor(max_workers=AT_ONCE) as pool:
+            parts = list(pool.map(lambda j: play_job(old(), REQUESTS[j[0]], PARTS[j[1]], j[2]), jobs))
+    else:
+        with ProcessPoolExecutor(max_workers=AT_ONCE) as pool:
+            parts = list(pool.map(new_job, jobs))
     results = {}
-    with ThreadPoolExecutor(max_workers=6) as pool:
-        for (request, _, crew), part in zip(jobs, pool.map(one, jobs)):
-            results.setdefault(request.key + (" +second" if crew else ""), {}).update(part)
+    for (request, _, crew), part in zip(jobs, parts):
+        results.setdefault(REQUESTS[request].key + (" +second" if crew else ""), {}).update(part)
     return results
 
 
@@ -212,11 +193,16 @@ in both: `05-stages/review-rounds.md` asks for them, no program does.
 
 ## Differs on purpose
 
-- After a context reset the new one lists the current feature's files; the other features are board rows.
-  The old one listed every feature's (docs/contracts/engine.md, "How much the lead reads").
+- After a context reset the new one names every feature's open milestones, and lists plan and reviews of the
+  current feature only; the old one had every feature's read.
 - Run files under `.spadr/work/` stay and can be shared; finished entries are closed (`state: done`), where
   the old one deleted them.
 - Web and phone rules stand under the project's kinds; agents are told to read them.
+
+## The old workflow changed while this was proven
+
+Neither side limits the number of agents. The answers above are recorded from the old workflow after it
+dropped that limit. Step texts edited on the same occasion were not compared again.
 """
 
 
@@ -229,7 +215,7 @@ def main(argv: list[str]) -> int:
         RECORDED.write_text(json.dumps(old, indent=1) + "\n", encoding="utf-8", newline="\n")
     else:
         old = json.loads(RECORDED.read_text(encoding="utf-8"))
-    new = play(New)
+    new = play()
     rows, lost = compare(old, new)
     lost += unsteady(old) + unsteady(new)
     extra = only_new()

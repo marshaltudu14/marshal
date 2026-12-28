@@ -88,7 +88,7 @@ internal status words or implementation words."
 
 - The brief stands in block 3 between its tags: the script shows its card to the user. You do not wait.
 - A path and a branch stand in block 1.
-- Two page builders run together only when the shared parts and the reference page they need are accepted.
+- Page builders run together only when the shared parts and the reference page they need are accepted.
 - A UI prompt lists by absolute path the plan, design notes, design and copy rules, matching rulings, three
   sibling screens and the shared component folders; its report names them under `GROUNDING`.
 

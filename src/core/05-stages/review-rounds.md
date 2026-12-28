@@ -123,7 +123,7 @@ What they read and played · the riskiest five things they tried, each with its 
 
 - Read every report, see each finding in the code or try it, record it, and name wrong findings with the
   reason.
-- Stay within the agent limit of the project facts. Readers may work while others write **other** features,
+- Readers may work while others write **other** features,
   never while somebody writes in the feature they read.
 - The user changes their mind during a wave: judge it first. If it touches the unit being read, let the readers
   finish, keep what still holds, change, and read the unit again; other units go on.
@@ -136,7 +136,7 @@ What they read and played · the riskiest five things they tried, each with its 
 ## Finished work that was never reviewed
 
 Such work is only "written and checked". List those features in the order a customer meets them, one
-ledger each, reviewed the same way, several at once within the agent limit. Commit in small topics as
+ledger each, reviewed the same way, several at once. Commit in small topics as
 read; committed is not complete.
 
 ## Recorded and enforced
