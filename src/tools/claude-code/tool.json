@@ -3,12 +3,12 @@
   "id": "claude-code",
   "title": "Claude Code",
   "checkedOn": "2026-12-28",
-  "typed": "/spadr, or /spadr:spadr when another command has the short name. The agent can also load it by itself.",
+  "typed": "/{{command}}, or /{{package}}:{{command}} when another command has the short name. The agent can also load it by itself.",
   "capabilities": {
     "read": { "support": "full", "how": "The Read tool, or a shell command that prints the file.", "whenMissing": "" },
     "edit": { "support": "full", "how": "The Write and Edit tools.", "whenMissing": "" },
     "run": { "support": "full", "how": "The Bash tool, or PowerShell on Windows.", "whenMissing": "" },
-    "send-agent": { "support": "full", "how": "The Agent tool. A packaged agent is named spadr:<agent>.", "whenMissing": "" },
+    "send-agent": { "support": "full", "how": "The Agent tool. A packaged agent is named {{package}}:<agent>.", "whenMissing": "" },
     "message-agent": { "support": "full", "how": "SendMessage with the agent's id or name; it keeps its history.", "whenMissing": "An agent the user stopped cannot be messaged: send a new one with the report." },
     "ask-user": { "support": "full", "how": "AskUserQuestion or a question in chat. Only the lead can ask.", "whenMissing": "Ask in chat and wait." },
     "refuse-step": { "support": "full", "how": "A PreToolUse hook answers deny. A Stop hook can keep the session going.", "whenMissing": "If the hook program cannot start, the action goes ahead with a notice." },
@@ -27,7 +27,7 @@
   "outputs": [
     ".claude-plugin/marketplace.json : marketplace list at the repository root, pointing to dist/claude-code",
     "dist/claude-code/.claude-plugin/plugin.json : manifest with the released version",
-    "dist/claude-code/skills/spadr/SKILL.md : the one command and skill, from the core router",
+    "dist/claude-code/skills/{{command}}/SKILL.md : the one command and skill, from the core router",
     "dist/claude-code/agents/<agent>.md : from src/agents",
     "dist/claude-code/hooks/hooks.json : from enforcement.hooks, each starting the launcher with shell bash",
     "dist/claude-code/{core,kinds,engine}/ : copied, names filled in"

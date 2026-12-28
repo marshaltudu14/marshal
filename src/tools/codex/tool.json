@@ -3,7 +3,7 @@
   "id": "codex",
   "title": "OpenAI Codex CLI",
   "checkedOn": "2026-12-28",
-  "typed": "$spadr:spadr, or pick it under /skills. The agent can also load it by itself.",
+  "typed": "${{package}}:{{command}}, or pick it under /skills. The agent can also load it by itself.",
   "capabilities": {
     "read": { "support": "full", "how": "Shell commands.", "whenMissing": "" },
     "edit": { "support": "full", "how": "apply_patch.", "whenMissing": "" },
@@ -27,8 +27,8 @@
   "outputs": [
     ".agents/plugins/marketplace.json : marketplace list at the repository root, pointing to dist/codex",
     "dist/codex/plugin.json : manifest with the released version",
-    "dist/codex/skills/spadr/SKILL.md : the one skill, from the core router",
-    "dist/codex/agents/spadr-<agent>.toml : from src/agents; put in place by the installer",
+    "dist/codex/skills/{{command}}/SKILL.md : the one skill, from the core router",
+    "dist/codex/agents/{{package}}-<agent>.toml : from src/agents; put in place by the installer",
     "dist/codex/hooks/hooks.json : from enforcement.hooks, with a Windows command",
     "dist/codex/{core,kinds,engine}/ : copied, names filled in"
   ],
@@ -46,7 +46,7 @@
   "notVerified": [
     "Nothing was tried with this package.",
     "One page says plugin hooks apply only to the desktop app; the hooks page says enabled plugins load them.",
-    "Whether the short form $spadr finds the packaged skill, which is named spadr:spadr in the source code.",
+    "Whether the short form ${{command}} finds the packaged skill, which is named {{package}}:{{command}} in the source code.",
     "Whether marketplaces upgrade on their own.",
     "Whether this tool also reads the other tool's marketplace list at the root and offers the wrong build.",
     "The session log format is not stable, so rules that read it are not offered here."
