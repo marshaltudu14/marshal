@@ -18,7 +18,7 @@ from checks import (NotThere, generated, manifests, neutral, new_folder, nothing
 KIND = {
     "$schema": "x", "id": "toy", "title": "Toy thing", "summary": "s",
     "signs": [{"file": "*.toy"}], "checked": [], "readers": [], "proofs": [],
-    "fallsAway": [], "questions": [], "standards": [],
+    "surfaces": [], "fallsAway": [], "questions": [], "standards": [],
 }
 
 
@@ -35,13 +35,21 @@ class ManifestsTest(unittest.TestCase):
     def test_passes_a_good_tree(self):
         self.assertEqual([], manifests.run(tree(self)))
 
+    def test_passes_a_kind_with_a_surface_of_its_own(self):
+        root = tree(self)
+        surface = {"id": "kiosk", "label": "Kiosk", "walk": "At the kiosk."}
+        write(root, "src/kinds/toy/kind.json", json.dumps(dict(KIND, surfaces=[surface])))
+        self.assertEqual([], manifests.run(root))
+
     def test_finds_a_wrong_shape_a_wrong_id_and_a_missing_name(self):
         root = tree(self)
-        write(root, "src/kinds/toy/kind.json",
-              json.dumps(dict(KIND, id="other", fallsAway=["radio"], extra=1)))
+        write(root, "src/kinds/toy/kind.json", json.dumps(dict(
+            KIND, id="other", fallsAway=[{"what": "A walk"}], surfaces=[{"id": "Ki osk"}],
+            extra=1)))
         write(root, "name.json", '{"package": "demo"}')
         found = "\n".join(manifests.run(root))
-        for word in ("radio", "extra", "folder", "name.json"):
+        for word in ("fallsAway[0]: why is missing", "surfaces[0]: label is missing",
+                     "'Ki osk' does not match", "extra is not a known field", "folder", "name.json"):
             self.assertIn(word, found)
 
 
@@ -106,6 +114,10 @@ class NewFolderTest(unittest.TestCase):
     def test_a_made_up_kind_and_tool_build_with_no_other_change(self):
         self.assertEqual([], new_folder.run(tree(self)))
 
+    def test_one_of_the_made_up_kinds_has_a_surface_of_its_own(self):
+        kinds = new_folder.made_up_kinds()
+        self.assertEqual([[], [new_folder.SURFACE]], [kind["surfaces"] for kind in kinds])
+
 
 class TextTest(unittest.TestCase):
     def test_passes_a_sound_tree(self):
@@ -127,6 +139,17 @@ class TextTest(unittest.TestCase):
         self.assertIn("lost.md", found)
         self.assertIn("first.md", found)
         self.assertNotIn("example.com", found)
+
+
+class BuiltSkillTest(unittest.TestCase):
+    SKILL = "dist/claude-code/skills/demo/SKILL.md"
+
+    def test_the_built_skill_has_its_own_limit_above_the_routers(self):
+        root = tree(self)
+        write(root, self.SKILL, "x" * 11500)
+        self.assertEqual([], text.run(root))
+        write(root, self.SKILL, "x" * 11501)
+        self.assertIn("SKILL.md: 11501 bytes", "\n".join(text.run(root)))
 
 
 class PrivateTest(unittest.TestCase):

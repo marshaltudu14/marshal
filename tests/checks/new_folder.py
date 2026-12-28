@@ -9,6 +9,8 @@ from .generated import copy_package
 
 TITLE = "New folder"
 ID = "made-up-zz"
+OWN_ID = "made-up-zz-screen"
+SURFACE = {"id": "made-up-zz", "label": "Made-up screen", "walk": "Looked at where it runs."}
 GENERATOR = (
     "def generate(src, names, tool, out_root):\n"
     "    out = out_root / 'dist' / tool['id']\n"
@@ -18,12 +20,16 @@ GENERATOR = (
 )
 
 
-def _add(root):
-    kind = {
-        "$schema": "../../../schema/kind.schema.json", "id": ID, "title": "Made-up zz",
+def made_up_kinds():
+    """One kind with no screen, and one with a surface no other kind has."""
+    return [{
+        "$schema": "../../../schema/kind.schema.json", "id": name, "title": "Made-up " + name,
         "summary": "A made-up kind.", "signs": [{"file": "*.zz"}], "checked": [], "readers": [],
-        "proofs": [], "fallsAway": [], "questions": [], "standards": [],
-    }
+        "proofs": [], "surfaces": surfaces, "fallsAway": [], "questions": [], "standards": [],
+    } for name, surfaces in ((ID, []), (OWN_ID, [SURFACE]))]
+
+
+def _add(root):
     same = {"support": "none", "how": "Not at all.", "whenMissing": "Nothing."}
     capabilities = ("read", "edit", "run", "send-agent", "message-agent", "ask-user", "refuse-step",
                     "survive-reset")
@@ -35,10 +41,11 @@ def _add(root):
         "outputs": [], "install": "x", "update": "x", "forbiddenInCore": [], "sources": [],
         "notVerified": [],
     }
-    for folder, files in (
-        (root / "src" / "kinds" / ID, {"kind.json": json.dumps(kind)}),
-        (root / "src" / "tools" / ID, {"tool.json": json.dumps(tool), "generate.py": GENERATOR}),
-    ):
+    folders = [(root / "src" / "kinds" / kind["id"], {"kind.json": json.dumps(kind)})
+               for kind in made_up_kinds()]
+    folders.append((root / "src" / "tools" / ID,
+                    {"tool.json": json.dumps(tool), "generate.py": GENERATOR}))
+    for folder, files in folders:
         folder.mkdir(parents=True)
         for name, content in files.items():
             (folder / name).write_bytes(content.encode("utf-8"))
@@ -69,8 +76,9 @@ def run(root):
         if not others:
             raise NotThere("no other tool builds yet")
         for other in others:
-            if not (other / "kinds" / ID / "kind.json").is_file():
-                found.append("dist/%s does not carry the made-up kind" % other.name)
+            for kind in (ID, OWN_ID):
+                if not (other / "kinds" / kind / "kind.json").is_file():
+                    found.append("dist/%s does not carry the made-up kind %s" % (other.name, kind))
         if report.missing:
             found += [line for line in report.missing if line.startswith(ID)]
         return found

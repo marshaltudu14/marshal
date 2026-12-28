@@ -8,6 +8,8 @@ from . import files, need, read
 
 TITLE = "Text"
 LINK = re.compile(r"\]\(([^)\s]+)\)")
+# The router's limit counts its source; a tool adds front matter and its own note on top.
+BUILT_SKILL_BYTES = 11500
 MENTION = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_./-]*\.(?:md|py)\b")
 
 
@@ -72,6 +74,15 @@ def over_limit(core):
     return found
 
 
+def built_skills_over_limit(root):
+    found = []
+    for path, name in files(root, "dist", pattern="SKILL.md"):
+        size = len(read(path).replace("\r\n", "\n").encode("utf-8"))
+        if size > BUILT_SKILL_BYTES:
+            found.append("%s: %d bytes, the limit is %d" % (name, size, BUILT_SKILL_BYTES))
+    return found
+
+
 def run(root):
     root = Path(root).resolve()
     found = broken_links(root)
@@ -81,4 +92,4 @@ def run(root):
     need(root, "src/core/router.md")
     need(root, "src/core/limits.json")
     found += ["%s: no step leads to it" % p.relative_to(root).as_posix() for p in unreached(core)]
-    return found + over_limit(core)
+    return found + over_limit(core) + built_skills_over_limit(root)
