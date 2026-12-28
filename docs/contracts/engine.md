@@ -52,6 +52,13 @@ command finds the old command, steps, agents, hooks and project file, offers to 
 the rest, and does nothing without the user's word. While both exist, the old copy's hooks hold and the
 package says so.
 
+## No line releases a gate by itself
+
+Closing is one line in a file, so the engine judges that line: a feature, a milestone, its `run:` line and
+its records are held while something is owed. What is owed, what earns each `state: done` and the user's way
+out are in [the records table](../../tests/context/records.md). The refusal kinds are today's, `close` among
+them for this rule, and one more, `size`: a write over one and a half times a file's limit.
+
 ## How much the lead reads
 
 Numbers: [`src/core/limits.json`](../../src/core/limits.json). The project's own instruction files, which

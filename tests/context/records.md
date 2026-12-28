@@ -28,11 +28,29 @@ private/scratch/
 1. **Closed** = a line `state: done` in the file's head (the lines before the first blank line or heading,
    with or without `---`). No such line = open. A closed milestone, finding, brief or decision leaves the
    indexes and every count of open work. A feature whose `feature.md` is `state: done` is held by no gate,
-   and its ledger answers no pull request check (today its folder is deleted).
+   and its ledger answers no pull request check (today its folder is deleted). **No closing line lifts a
+   gate by itself**: the engine holds it as the table "What one line releases" says.
 2. **A run's features** (today: the folders inside the run folder) are the union of: folders named in the
    board's Portfolio first column, and folders whose `feature.md` has `run: <run-id>`. Gates that today walk
    the run folder walk these, never all of `work/`.
 3. **A run exists** (today: `.claude/orch/<ORCH-ID>/` is a folder) when `private/runs/<run-id>/` does.
+
+## What one line releases
+
+**A feature owes** an open milestone; in a closed one a box not ticked or a gate without its record; a
+review wave (a scope of its ledger that is not green, a ledger that cannot be read, or committed work with no
+ledger; a `Waiver:` settles it); a page without its look; an open finding, security findings included. While
+it owes any of these the engine refuses, naming what is owed, an Edit or Write that adds `state: done` to its
+`feature.md`, or changes or removes its `run:` line to anything but this run's id, and a shell command or
+inline program that writes, moves or removes its folder (or one above it), `feature.md`, `pages.md`, the
+ledger, a wave file or an open finding.
+
+| `state: done` in | Releases | Set by | Otherwise |
+|---|---|---|---|
+| `feature.md` | every gate of the feature | nothing owed | refused; with `dropped: <the user's words, YYYY-MM-DD>` in the head it passes and is remarked with what is left undone |
+| a milestone | its open work at a stop, its gates | every box ticked or `N/A`, every gate with its record, every page looked at; never by a shell command while the feature owes | refused; `orch allow close "<the user's words>"` lets one through, and is logged |
+| a finding | its hold on closing the feature | the last wave of its scope, recorded after it, is green | remarked |
+| a brief or decision | no gate; it leaves the lists | the lead | remarked |
 
 ## Record by record
 
@@ -54,7 +72,7 @@ private/scratch/
 | Scale record | the same | the same | `SCALE M<NN>:` |
 | A milestone closes: plan row | `PLAN.md` | `work/<feature>/plan.md` | a row `\| M<NN> \| … \| committed …` |
 | A milestone closes: file removed | `rm`, `mv` | the same | a command removing or moving `milestones/*-M<NN>.md` |
-| A milestone closes: marked | none (new way of closing, so it must be held) | milestone file | an Edit or Write that adds `state: done`; same page check as the two rows above |
+| A milestone closes: marked | none (new way of closing, so it must be held) | milestone file | an Edit or Write that adds `state: done`; same page check as the two rows above, and every box earned (below) |
 | Built feature owes a review (stop) | no milestone file, and a commit row or a wave | no open milestone file, and | `plan.md` line holding `committed` and a 7 to 40 digit hex id, or any wave file |
 | Feature is planned (ten-line state) | `PLAN.md` exists | `plan.md` exists | |
 | Page looks | `<feature>/PAGES.md` | `work/<feature>/pages.md` | columns `\| page \|`, one per surface `id` of the project's kinds (no kind named: `web`, `phone`), `\| touched by \| waits for \|`; an empty cell of any surface = owed, and so is a declared surface with no column |

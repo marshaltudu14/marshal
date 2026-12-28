@@ -9,6 +9,7 @@ from allowing import log, take_allow
 from closing import close_refusal, closing
 from facts import Facts
 from release import release_act
+from releasing import release_rule
 from remarks import remarks
 from resetrules import step_owed, unread
 from script_edits import MANY_FILES, script_edits
@@ -37,6 +38,10 @@ def judge(payload: dict, state: dict, facts: Facts, said: dict) -> tuple[str, st
     full, sized = size_rule(tool, call, facts)
     if full:
         return "size", full, []
+    held, released = release_rule(tool, call, command, cwd, facts)
+    if held:
+        return "close", held, []
+    sized += released
     if helper:
         for sub, args, where in git_calls(command, cwd):
             if changes_repository(sub, args) and facts.in_repository(where):
