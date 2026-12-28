@@ -66,7 +66,7 @@ class CodeState(Case):
         self.has("the file nobody reads is named", out, "belong to no unit, so nobody reads them: b.py.")
         self.finish()
 
-    def test_one_command_reads_the_difference_once_and_the_next_reads_it_anew(self):
+    def test_the_difference_of_the_same_code_is_read_once_across_commands(self):
         repo = self.repo()
         run = repo.init("cs")
         repo.says("rounds", "init", "f", "--branch", "feat/x", me=run)
@@ -84,11 +84,30 @@ class CodeState(Case):
         with mock.patch.object(codestate.subprocess, "run", counted):
             out = repo.says("rounds", "show", "f")
             self.has("the green unit", out, "A green")
-            self.ok(len(read) == 1, "read once for every unit and the lists", len(read))
+            self.ok(not read, "what an earlier command read is kept", len(read))
             repo.write("a.py", "a\nBB\n")
             repo.commit("later")
             self.has("a later command sees the new code", repo.says("rounds", "show", "f"), "A open")
-            self.ok(len(read) == 2, "and reads it once", len(read))
+            repo.says("rounds", "show", "f")
+            self.ok(len(read) == 1, "and reads it once for every unit and every later command", len(read))
+            for kept in (repo.coord / "read").glob("diff-*"):
+                kept.write_bytes(b"torn")
+            self.has("a torn copy is read anew", repo.says("rounds", "show", "f"), "A open")
+            self.ok(len(read) == 2, "from git", len(read))
+            repo.write(f"{FOLDER}/project.md", "Document paths: a.py\n")
+            repo.says("rounds", "show", "f")
+            self.ok(len(read) == 3, "other document paths are another reading", len(read))
+        self.finish()
+
+    def test_a_removal_that_owes_more_than_a_review_is_refused_without_reading_the_difference(self):
+        repo = self.repo()
+        run = repo.init("cs")
+        repo.says("bind", "s", run, me=run)
+        repo.says("rounds", "init", "f", "--branch", "feat/x", me=run)
+        repo.write(f"{FOLDER}/work/f/milestones/f-M01.md", "- [ ] M01-T01 a\n")
+        with mock.patch.object(codestate, "code_changes", side_effect=AssertionError("read")):
+            out = repo.hook("Bash", "s", {"command": f"rm {FOLDER}/work/f/feature.md"})
+        self.has("refused", out, "milestone M01 is open")
         self.finish()
 
 

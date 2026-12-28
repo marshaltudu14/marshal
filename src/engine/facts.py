@@ -128,14 +128,19 @@ class Facts:
         common = common if common.is_absolute() else Path(directory) / common
         return common.resolve() == self.coord.parent.resolve()
 
-    def in_trees(self, path: str) -> bool:
-        """Does a file lie in the home checkout or one of its worktrees?"""
+    def trees(self) -> list[str]:
+        """The home checkout and its worktrees, each as a normed folder."""
         if not hasattr(self, "_roots"):
             self._roots = [norm(str(self.home)).rstrip("/") + "/"]
             for link in self.coord.parent.glob("worktrees/*/gitdir"):
                 self._roots.append(norm(str(Path(self.text(link).strip()).parent)).rstrip("/") + "/")
+        return self._roots
+
+    def in_trees(self, path: str) -> bool:
+        """Does a file lie in the home checkout or one of its worktrees?"""
+        roots = self.trees()
         path = norm(path)
-        return any(path.startswith(root) for root in self._roots) and "/.git/" not in path and "/node_modules/" not in path
+        return any(path.startswith(root) for root in roots) and "/.git/" not in path and "/node_modules/" not in path
 
     def relative(self, path: str) -> str:
         """A path of one of the trees as its repository names it, lower case."""

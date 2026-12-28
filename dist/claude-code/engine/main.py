@@ -9,6 +9,7 @@ import channel
 import claims
 import codestate
 import guard
+import hooklimit
 import identity
 import indexes
 import lessons
@@ -160,7 +161,9 @@ def main(argv: list[str] | None = None) -> None:
     args = parser().parse_args(argv)
     if args.cmd in identity.CWD_DERIVED_CMDS:
         identity.check_identity_guard(root(), args.cmd, args)
-    args.fn(args)
+    # Running out of time ends the process, so only a command line is timed, never a caller in this one.
+    with hooklimit.limited(args.cmd if argv is None else ""):
+        args.fn(args)
 
 
 if __name__ == "__main__":

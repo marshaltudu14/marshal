@@ -9,6 +9,7 @@ from allowing import log
 from binding import bound_run
 from brief import brief_check
 from claims import overlap_remark
+from hooklimit import unchecked
 from judge import check
 from names import TITLE
 from prcheck import pr_check
@@ -25,7 +26,7 @@ def _gate_check(r: Path, payload: dict, oid: str) -> tuple[str, list[str]]:
         return why, notes
     except Exception as error:
         log(r, "", "error", "let through", repr(error))
-        return "", []
+        return "", [unchecked("guard")["systemMessage"].removeprefix(f"{TITLE}: ")]
 
 
 def cmd_guard(args) -> None:
@@ -72,4 +73,4 @@ def cmd_guard(args) -> None:
         if out:
             print(json.dumps(out))
     except Exception:
-        return
+        print(json.dumps(unchecked("guard")))

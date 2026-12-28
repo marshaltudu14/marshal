@@ -10,6 +10,7 @@ import re
 import subprocess
 from pathlib import Path
 
+import keptdiff
 from names import FOLDER
 from project import base_ref, values
 from repo import git
@@ -56,15 +57,20 @@ def code_changes(cwd: str, ref: str) -> list[tuple[str, str, bytearray]] | None:
     """(path, its normcase, the part of the mark it gives) of each code file the branch changes."""
     base = base_ref()
     fork = git("merge-base", base, ref) if base else None
-    if not fork:
+    tip = git("rev-parse", "--verify", "--quiet", ref + "^{commit}") if fork else None
+    if not tip:
         return None
+    extra = values("Document paths") + [FOLDER + "/"]
+    key = "\n".join([fork, tip, CODE_TXT.pattern, *DOC_SUFFIXES, "", *extra])
+    kept = keptdiff.load(key)
+    if kept is not None:
+        return kept
     out = subprocess.run(
         ["git", "-c", "core.quotepath=false", "diff", "--no-color", "--no-ext-diff",
-         "--no-renames", "--full-index", "-U0", fork, ref],
+         "--no-renames", "--full-index", "-U0", fork, tip],
         capture_output=True, check=False)
     if out.returncode != 0:
         return None
-    extra = values("Document paths") + [FOLDER + "/"]
     files, counting, in_hunk, binary, part = [], False, False, b"", bytearray()
     for line in out.stdout.split(b"\n"):
         if line.startswith(b"diff --git "):
@@ -87,4 +93,5 @@ def code_changes(cwd: str, ref: str) -> list[tuple[str, str, bytearray]] | None:
             part += line
         elif in_hunk and line[:1] in (b"+", b"-"):
             part += line.rstrip(b"\r") + b"\n"
+    keptdiff.save(key, files)
     return files
