@@ -4,32 +4,45 @@
   "title": "Mobile app",
   "summary": "People install it on a phone or tablet.",
   "signs": [
-    { "file": "**/android/app/src/main/AndroidManifest.xml" },
-    { "file": "**/ios/*.xcodeproj/project.pbxproj" },
+    { "file": "**/app/src/main/AndroidManifest.xml" },
+    { "file": "**/*.xcodeproj/project.pbxproj", "contains": "iphoneos" },
     { "file": "**/pubspec.yaml", "contains": "flutter:" },
     { "file": "**/package.json", "contains": "\"react-native\"" }
   ],
   "checked": [
     "The changed screens were walked on a phone or an emulator, not only in tests.",
+    "Every role that can reach a changed screen has walked it, including someone who is not allowed to.",
     "The same abilities, rights and words exist everywhere the product offers them.",
+    "Each phone system the app is released for was looked at, or the report says which was not.",
+    "Before any claim about a device, its model or emulator and system version were read from it.",
     "The app was tried with no connection, a slow one, and after being closed and opened again.",
     "Large text, the back action, the keyboard and screen edges hide and block nothing.",
+    "The device log showed no new errors or failed requests, and the server logs were read.",
     "Tests of the changed files pass, and the type check, lint and app build pass."
   ],
   "readers": [
-    { "agent": "frontend-reviewer", "angle": "Phone platform habits: navigation, permissions, background work, store rules.", "when": "A change touches screens or device features." },
+    { "agent": "frontend-reviewer", "angle": "Phone platform habits: navigation, back, sheets, pickers, gestures, keyboard, safe areas, text size, permissions, background work, store rules.", "when": "A change touches screens or device features." },
     { "agent": "security-auditor", "angle": "What stays on the phone, sign-in, links into the app, permissions.", "when": "A change touches any of them." }
   ],
   "proofs": [
-    { "evidence": "One row per changed screen: device or emulator, system version, what was seen.", "when": "Before a milestone closes." },
-    { "evidence": "The last released app still works with the new server, or the change says why not.", "when": "A change touches what the server sends or accepts." }
+    { "evidence": "One row per changed screen: role, device or emulator, system version, what was seen.", "when": "Before a milestone closes." },
+    { "evidence": "A picture of each changed screen, light and dark.", "when": "Before the business readers are sent." },
+    { "evidence": "The allowed journey and the refused one, on the running product.", "when": "A change touches rights." },
+    { "evidence": "The last released app still works with the new server, or the change says why not.", "when": "A change touches what the server sends or accepts." },
+    { "evidence": "An update over the last released version keeps what the app holds on the phone.", "when": "A change touches what the app keeps on the phone." }
   ],
-  "fallsAway": ["browser"],
+  "surfaces": [
+    { "id": "phone", "label": "Phone app", "walk": "On a phone or an emulator, with the tool the project or brief names, on each phone system the app is released for. Read the model and system version from the device; read the device log and the server logs." }
+  ],
+  "fallsAway": [
+    { "what": "A walk of pages in a browser", "why": "This kind has no pages of its own in a browser. They are walked when another kind of the project has that surface." }
+  ],
   "questions": [
     { "ask": "Which phones must it work on: Android, iPhone or both?", "suggest": "Both." }
   ],
   "standards": [
-    "Screens follow the phone's own habits. They are not a copy of a website.",
+    "Screens follow the phone's own habits, natively for each phone system. They are not a copy of a website.",
+    "Use the system's own navigation, back, lists, sheets, pickers, menus, gestures, keyboard, safe areas and text size.",
     "Every screen has an empty, loading, error, no-connection and no-permission state.",
     "Nothing a person typed is lost when the connection drops.",
     "A device permission is asked only when needed, and the app works when the answer is no.",

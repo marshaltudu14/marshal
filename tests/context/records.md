@@ -57,7 +57,7 @@ private/scratch/
 | A milestone closes: marked | none (new way of closing, so it must be held) | milestone file | an Edit or Write that adds `state: done`; same page check as the two rows above |
 | Built feature owes a review (stop) | no milestone file, and a commit row or a wave | no open milestone file, and | `plan.md` line holding `committed` and a 7 to 40 digit hex id, or any wave file |
 | Feature is planned (ten-line state) | `PLAN.md` exists | `plan.md` exists | |
-| Page looks | `<feature>/PAGES.md` | `work/<feature>/pages.md` | five columns `\| page \| web \| phone \| touched by \| waits for \|`; empty web or phone = owed |
+| Page looks | `<feature>/PAGES.md` | `work/<feature>/pages.md` | columns `\| page \|`, one per surface `id` of the project's kinds (no kind named: `web`, `phone`), `\| touched by \| waits for \|`; an empty cell of any surface = owed, and so is a declared surface with no column |
 | Ledger of a feature | `<feature>/REVIEWS.md` header | `reviews/ledger.md` | `Branch:`, `Kind: feature` or `repair - <reason>`, `Waiver:`, one `Unit: <name> = <patterns>` per unit. Newest changed ledger wins for a branch |
 | `orch rounds init` template | ```` ```markdown ```` block in `reviews-ledger.md` | the first such block of `core/05-stages/artifacts/reviews-ledger.md` | writes `ledger.md` |
 | One recorded wave, milestone wave, reset | a table row | one wave file | `kind: wave`, `n:`, `scope:`, `code:`, `readers:`, `faults:`, `at:`, `result: CLEAN\|FAULTS\|RESET`. `n` is `-` for a milestone wave and a reset |

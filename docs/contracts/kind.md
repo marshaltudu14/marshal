@@ -11,12 +11,15 @@ nothing else: everything finds kinds by listing the folder.
 | `checked` | What "checked" means, as sentences a person can verify. |
 | `readers` | Extra readers: agent, angle, when. |
 | `proofs` | What must be shown, and when. |
-| `fallsAway` | `browser` and/or `phone`: the look and walk this kind does not need. |
+| `surfaces` | The screens of this kind, possibly none: `id` (its page-list column and its line in the QA record), `label` (what a person reads), `walk` (how it is walked and proven). Kinds that name one `id` share it. |
+| `fallsAway` | What this kind does not need: `what`, and `why` as a sentence a person reads. |
 | `questions` | Asked in setup only while fewer than five questions were needed. |
 | `standards` | Lines added to the standards draft. |
 
 - The user confirms the kind; it is written as `kinds:` in the project facts and not detected again.
-- Several kinds add up. A part falls away only when **every** kind of the project lists it.
+- Several kinds add up. A look is owed on every surface of every kind of the project, and falls away only
+  when **no** kind of the project has that surface. `fallsAway` explains it; it removes nothing by itself.
+- With no kind named, the surfaces are `web` and `phone`, and a page that has no such surface says `n/a`.
 - A kind adds; it never removes the core (brief, decisions, delegation, reading the change, proof, review
   wave, security where data, money or rights are touched, the user's word before a release).
 - No matching kind: say so, ask what "checked" means here, write it in the project facts.

@@ -56,6 +56,14 @@ requirement id with one line and its milestone, decisions in force, links.
   `feature.md` only finds it; a brief or a reader is given the full text.
 - Where the two differ, the full file holds: mend `feature.md`. The coverage check compares their ids.
 
+## The page list, `pages.md`
+
+One row per page or screen a milestone touches: `| page |`, then one column for each surface `id` of the
+project's kinds (`surfaces` in each `kind.json`; with no kind named: `web` and `phone`), then `touched by |
+waits for |`. An empty cell of any surface is a look owed; `n/a` says the page has no such surface. With no
+surface at all the columns are only `page`, `touched by` and `waits for`, and no look is owed. When and how
+the cells are filled: [`../batch-build-and-check.md`](../batch-build-and-check.md).
+
 ## One file per thing
 
 - **Open until closed.** A brief, ruling, milestone, finding or feature is closed by the line `state: done`

@@ -45,8 +45,8 @@ line names only its file in `{{folder}}/private/findings/`.
 | Slice | Evidence |
 |---|---|
 | Server | tests first and green for touched files and importers; layering; tenant and right predicates, the empty list written out; error and refusal paths |
-| Screens | design rules and guards; loading, empty, error, success; wide and narrow and both themes in the batch look |
-| Phone app | same states, same data sent as the web, seen in the look |
+| Screens | design rules and guards; loading, empty, error, success; every surface and size of the project's kinds and both themes in the batch look |
+| Every further surface | same states, same data sent on each, seen in the look |
 | Migration | made as the project facts say, destructive steps guarded, applied locally and verified in the database, order checked at `§12.5` |
 | Seed | replays clean; every role (one refused), states, empty, one, many; you read the rows |
 | Texts | every document to keep current updated, or `not affected, because …` |

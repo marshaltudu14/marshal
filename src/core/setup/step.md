@@ -44,7 +44,7 @@ Say what you found in at most eight lines.
 | 2 | Who uses it, and what do they do with it on an ordinary working day? | product |
 | 3 | What must it never do? | product, standards |
 | 4 | What is the first thing that has to work? | features |
-| 5 | Will people use it in a browser, as a phone app, or both? (only when the files do not show it) | project facts |
+| 5 | Which of these is it, one or several? Offer each kind's `summary` with its surfaces' `label`s, from `kinds/*/kind.json`, and "none of these" (only when the files do not show it) | project facts |
 
 If fewer than five were needed, a question from the kind (`questions` in `kind.json`) may follow.
 

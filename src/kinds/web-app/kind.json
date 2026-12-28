@@ -8,35 +8,48 @@
     { "file": "**/nuxt.config.*" },
     { "file": "**/angular.json" },
     { "file": "**/svelte.config.*" },
+    { "file": "**/astro.config.*" },
     { "file": "**/config/routes.rb" },
+    { "file": "**/artisan" },
     { "file": "**/manage.py", "contains": "django" },
     { "file": "**/package.json", "contains": "\"react-dom\"" },
     { "file": "**/package.json", "contains": "\"vue\"" }
   ],
   "checked": [
     "Every role that can reach a changed page has walked it, including someone who is not allowed to.",
-    "Each changed page was looked at on a wide screen and on a small screen.",
+    "Each changed page was looked at on a wide screen and on a small screen, both before the next page.",
     "Empty, loading, error and no-permission states were seen.",
-    "The browser showed no new errors and no failed requests.",
+    "The changed journeys held through a reload midway, the back button and a second tab.",
+    "Before any claim about a width, the real inner width was read: emulate the device, load again, read it.",
+    "The walk used a browser session the project or brief names, never a hidden one of its own or another project's.",
+    "The browser showed no new errors and no failed requests, and the server logs were read.",
     "Tests of the changed files pass, and the type check, lint and build of the changed packages pass."
   ],
   "readers": [
-    { "agent": "security-auditor", "angle": "Sign-in, rights, personal data, money, uploads, outside visitors.", "when": "A change touches any of them." },
-    { "agent": "database-migration-architect", "angle": "Stored data after ten years of use: queries, indexes, safe changes.", "when": "A change touches stored data or a query behind a list." }
+    { "agent": "security-auditor", "angle": "Sign-in, rights, personal data, money, uploads, outside visitors, cookie settings and cross-site request protection.", "when": "A change touches any of them." },
+    { "agent": "database-migration-architect", "angle": "Stored data after ten years of use: queries, indexes, safe changes.", "when": "A change touches stored data or a query behind a list." },
+    { "agent": "frontend-reviewer", "angle": "Browser habits: wide and small layouts, keyboard and focus, addresses, reload, back and a second tab.", "when": "A change touches pages." }
   ],
   "proofs": [
     { "evidence": "One row per changed page: role, screen width, what was seen.", "when": "Before a milestone closes." },
+    { "evidence": "A picture of each changed page, wide and small, light and dark.", "when": "Before the business readers are sent." },
     { "evidence": "The allowed journey and the refused one, on the running product.", "when": "A change touches rights." }
   ],
-  "fallsAway": ["phone"],
+  "surfaces": [
+    { "id": "web", "label": "Browser", "walk": "In the browser the project or brief names, never a hidden one or another project's, on a wide and a small screen. Read the real inner width before any width claim; read the console, the network and the server logs." }
+  ],
+  "fallsAway": [
+    { "what": "A walk of an installed phone app", "why": "This kind installs nothing on a phone. It is walked when another kind of the project has that surface." }
+  ],
   "questions": [
     { "ask": "Do people need to sign in, or can anyone use it without an account?", "suggest": "Visitors need no account; staff sign in." }
   ],
   "standards": [
-    "Every page is designed for a wide screen and for a small screen.",
+    "Every page is designed for a wide screen and for a small screen; a small screen never needs sideways scrolling.",
+    "Pages use the full width of the shared page frame, like their neighbors.",
     "Every list and form has an empty, loading, error and no-permission state.",
     "The server checks who may do what, and checks every input. Hiding a button is not a check.",
-    "Every control works with a keyboard, and text has enough contrast.",
+    "Every control works with a keyboard, focus is visible, and text has enough contrast.",
     "Long lists are shown in pages."
   ]
 }
