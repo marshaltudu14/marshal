@@ -1,4 +1,7 @@
-# MARSHAL: Full Dev Team
+# MARSHAL: Map, Ask, Require, Split, Hold, Audit, Learn
+
+**M**ap the project · **A**sk what only you can settle · **R**equire it in writing · **S**plit it among
+specialists · **H**old what is not due · **A**udit until nothing is found · **L**earn from every fault.
 
 **MARSHAL** is a Claude Code plugin that gives your coding agent a development team of specialist
 subagents: multi-agent orchestration from an idea to a reviewed result, released only on your word.
