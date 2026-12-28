@@ -3,9 +3,12 @@
 from __future__ import annotations
 
 import fnmatch
+import functools
 import hashlib
+import os
 import re
 import subprocess
+from pathlib import Path
 
 from names import FOLDER
 from project import base_ref, values
@@ -14,6 +17,15 @@ from repo import git
 DOC_SUFFIXES = (".md", ".mdx", ".rst", ".adoc", ".txt", ".pdf",
                 ".png", ".jpg", ".jpeg", ".gif", ".webp")
 CODE_TXT = re.compile(r"(requirements[^/]*|CMakeLists)\.txt$", re.I)
+
+
+def matching(globs: list[str]):
+    """`fnmatch` against any of these patterns, for a path already through `os.path.normcase`.
+
+    One compiled test: every unit asks about every file, too often for one `fnmatch` call each.
+    """
+    one = re.compile("|".join(fnmatch.translate(os.path.normcase(g)) for g in globs))
+    return lambda path: one.match(path) is not None
 
 
 def code_state(ref: str, only: list[str] | None = None,
@@ -25,6 +37,23 @@ def code_state(ref: str, only: list[str] | None = None,
     conflict leaves it as it was, and any later code change, a conflict resolution included, gives
     another mark.
     """
+    files = code_changes(str(Path.cwd()), ref)
+    if files is None:
+        return None
+    mark, found = hashlib.sha256(), False
+    held = matching(only) if only else None
+    for path, folded, lines in files:
+        if seen is not None:
+            seen.append(path)
+        if not held or held(folded):
+            found = True
+            mark.update(lines)
+    return mark.hexdigest()[:12] if found else ""
+
+
+@functools.lru_cache(maxsize=None)  # every unit asks, and git is slow on a large branch; main() clears it
+def code_changes(cwd: str, ref: str) -> list[tuple[str, str, bytearray]] | None:
+    """(path, its normcase, the part of the mark it gives) of each code file the branch changes."""
     base = base_ref()
     fork = git("merge-base", base, ref) if base else None
     if not fork:
@@ -36,20 +65,16 @@ def code_state(ref: str, only: list[str] | None = None,
     if out.returncode != 0:
         return None
     extra = values("Document paths") + [FOLDER + "/"]
-    mark, counting, found, in_hunk, binary = hashlib.sha256(), False, False, False, b""
+    files, counting, in_hunk, binary, part = [], False, False, b"", bytearray()
     for line in out.stdout.split(b"\n"):
         if line.startswith(b"diff --git "):
             path = line.decode("utf-8", "replace").rsplit(" b/", 1)[-1]
             is_doc = (path.lower().endswith(DOC_SUFFIXES) and not CODE_TXT.search(path)) \
                 or any(path.startswith(e.rstrip("*")) for e in extra)
             counting, in_hunk = not is_doc, False
-            if counting and seen is not None:
-                seen.append(path)
-            if counting and only:
-                counting = any(fnmatch.fnmatch(path, g) for g in only)
             if counting:
-                found = True
-                mark.update(line)
+                part = bytearray(line)
+                files.append((path, os.path.normcase(path), part))
         elif not counting:
             continue
         elif line.startswith(b"@@"):
@@ -57,9 +82,9 @@ def code_state(ref: str, only: list[str] | None = None,
         elif line.startswith(b"index "):
             binary = line.split()[1].split(b"..")[-1]
         elif line.startswith(b"Binary files"):
-            mark.update(binary)
+            part += binary
         elif line.startswith((b"new file", b"deleted file", b"new mode", b"old mode")):
-            mark.update(line)
+            part += line
         elif in_hunk and line[:1] in (b"+", b"-"):
-            mark.update(line.rstrip(b"\r") + b"\n")
-    return mark.hexdigest()[:12] if found else ""
+            part += line.rstrip(b"\r") + b"\n"
+    return files

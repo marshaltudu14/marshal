@@ -7,6 +7,7 @@ import argparse
 import allowing
 import channel
 import claims
+import codestate
 import guard
 import identity
 import indexes
@@ -155,6 +156,7 @@ def parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> None:
     utf8()
     project.base_ref.cache_clear()
+    codestate.code_changes.cache_clear()
     args = parser().parse_args(argv)
     if args.cmd in identity.CWD_DERIVED_CMDS:
         identity.check_identity_guard(root(), args.cmd, args)

@@ -5,12 +5,12 @@ A scope is green when the last wave of that scope was CLEAN on the code that wou
 
 from __future__ import annotations
 
-import fnmatch
+import os
 import re
 import time
 from pathlib import Path
 
-from codestate import code_state
+from codestate import code_state, matching
 from layout import all_features, head
 from repo import git, home
 
@@ -123,4 +123,5 @@ def unowned_files(led: dict, ref: str) -> list[str]:
         return []
     seen: list[str] = []
     code_state(ref, seen=seen)
-    return [f for f in seen if not any(fnmatch.fnmatch(f, g) for one in globs for g in one)]
+    held = matching([g for one in globs for g in one])
+    return [f for f in seen if not held(os.path.normcase(f))]
