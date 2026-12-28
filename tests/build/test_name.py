@@ -25,6 +25,12 @@ class Name(unittest.TestCase):
         mixed = re.compile(r"\b%s\b" % NAMES["package"].capitalize())
         self.assertEqual([], [name for path, name in files(REPO, ".") if mixed.search(read(path))])
 
+    def test_the_package_is_shown_and_its_team_placed_in_its_own_words(self):
+        self.assertEqual(NAMES["package"].upper(), NAMES["displayName"])
+        readme = read(REPO / "README.md")
+        table = readme.split("do not edit -->")[1].split("<!-- end of team table")[0]
+        self.assertEqual(["Require", "Split", "Audit"], re.findall(r"^\| \*\*(\w+)\*\*", table, re.M))
+
     def test_nothing_can_be_taken_for_a_module_of_that_name(self):
         package = NAMES["package"]
         found = [str(p.relative_to(REPO)) for p in REPO.rglob("*")

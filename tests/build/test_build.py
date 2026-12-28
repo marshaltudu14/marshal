@@ -203,18 +203,18 @@ class TeamTableTest(unittest.TestCase):
         self.assertTrue(text.startswith("# Top\n\n<!-- team table"))
         self.assertTrue(text.endswith("<!-- end of team table -->\n\nTail\n"))
         self.assertNotIn("\nold\n", text)
-        self.assertIn("| **Develop** | helper, maker |", text)
-        self.assertIn("| **Review** | judge |", text)
-        self.assertLess(text.index("**Develop**"), text.index("**Review**"))
+        self.assertIn("| **Split** | helper, maker |", text)
+        self.assertIn("| **Audit** | judge |", text)
+        self.assertLess(text.index("**Split**"), text.index("**Audit**"))
 
     def test_the_order_a_reader_already_sees_is_kept_and_a_newcomer_goes_last(self):
         root = make_package(self)
         write(root, "src/agents/aide.md", agent("aide", "aide", "develop"))
         write(root, "src/agents/zed.md", agent("zed", "zed", "develop"))
-        readme = read(root, "README.md").replace("old\n", "| **Develop** | maker, gone, aide | x |\n")
+        readme = read(root, "README.md").replace("old\n", "| **Split** | maker, gone, aide | x |\n")
         write(root, "README.md", readme)
         build.build(root)
-        self.assertIn("| **Develop** | maker, aide, zed |", read(root, "README.md"))
+        self.assertIn("| **Split** | maker, aide, zed |", read(root, "README.md"))
 
     def test_an_unknown_stage_fails(self):
         root = make_package(self)

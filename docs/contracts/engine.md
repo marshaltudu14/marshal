@@ -42,6 +42,9 @@ than the package: stop and say "update the package". People sharing a plan must 
    only if it runs and is 3.9 or newer. With none it says when a session with a run open starts: "Python 3.9 or newer was not
    found, so no step is being enforced. Install Python and start a new session." **A run does not start until
    that is fixed**, on every tool. On Windows the hooks need Git Bash, and the same check says so.
+   The command asks `launch python-check` first of all. Without Python it says so, shows this system's install
+   command, installs only on the user's yes and never with elevated rights of its own, then checks again
+   ([the step](../../src/core/setup/python.md)).
 
 ## Where a tool cannot enforce a gate
 

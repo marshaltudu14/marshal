@@ -37,6 +37,15 @@ class Texts(Case):
             self.has(path.name, words(path), "only when you call it")
         self.finish()
 
+    def test_missing_python_is_said_first_and_installed_only_on_a_yes(self):
+        router = words(CORE / "router.md")
+        self.ok("orch python-check" in router.split("| The user |")[0], "checked before anything", router[:600])
+        self.says("router.md", "](setup/python.md)", "before any other word or step")
+        self.says("setup/python.md", "orch python-check", "Microsoft Store", "winget install", "--scope user",
+                  "brew install python", "apt-get install python3", "dnf install python3", "pacman -S python",
+                  "only after the user says yes", "Never type `sudo`", "No run starts without it")
+        self.finish()
+
     def test_merging_is_said_to_need_a_person(self):
         self.says("07-ship/ship-via-pr.md", "person's approval")
         self.says("00-core/rules/git-and-release.md", "person's approval")

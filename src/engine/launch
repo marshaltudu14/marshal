@@ -27,6 +27,8 @@ check='import sys; sys.exit(0 if sys.version_info >= (3, 9) else 1)'
 for name in python3 python "py -3"; do
     # "py -3" is two words on purpose
     if $name -c "$check" >/dev/null 2>&1; then
+        # What the command asks first: nothing to say when Python is here.
+        [ "$1" = python-check ] && exit 0
         exec $name -B "$here/boot.py" "$@"
     fi
 done

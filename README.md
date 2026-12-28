@@ -31,13 +31,11 @@ the result.
 The lead is in the middle, the team is around it, and everything leads back to one brief.
 
 <!-- team table: generated from src/agents, do not edit -->
-| Stage | The team | What happens |
+| Step | The team | What happens |
 |---|---|---|
-| **Strategy** | business planner | A rough request becomes a business case: who needs it, on what day, and what else should exist or go |
-| **Plan** | journey designer | Requirements, user journeys and milestones |
-| **Architect** | architect, database architect, screen architect, design director | Contracts, stored data, screens and look |
-| **Develop** | server developer, screen developer, refactoring developer, cleanup developer | The work itself, in parallel where it is safe |
-| **Review** | test engineer, server reviewer, screen reviewer, experience reviewer, security reviewer, business reviewer, pull request reviewer, quality tester | Readers who did not build it, until nothing is found |
+| **Require** | business planner, journey designer | A rough request becomes a business case, numbered requirements, user journeys and milestones |
+| **Split** | architect, database architect, screen architect, design director, server developer, screen developer, refactoring developer, cleanup developer | Contracts, stored data, screens and look, then the work itself, in parallel where it is safe |
+| **Audit** | test engineer, server reviewer, screen reviewer, experience reviewer, security reviewer, business reviewer, pull request reviewer, quality tester | Readers who did not build it, until nothing is found |
 <!-- end of team table -->
 
 ## Alone or with forty people

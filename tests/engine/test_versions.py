@@ -142,6 +142,17 @@ class Launcher(Case):
             self.ok(done.returncode == 0 and not done.stdout, f"{hook} stops no work", done.stdout)
         self.finish()
 
+    def test_the_check_the_command_makes_first(self):
+        real = f'"{posix(sys.executable)}"'
+        done = self.launch({"python3": f'exec {real} "$@"\n'}, "python-check")
+        self.ok(done.returncode == 0 and not done.stdout + done.stderr, "silent with Python",
+                done.stdout + done.stderr)
+        store = 'echo "Python was not found; run without arguments to install from the Microsoft Store"\nexit 49\n'
+        done = self.launch({"python3": store, "python": store}, "python-check")
+        self.ok(done.returncode != 0, "a Store stub counts as missing", done.stdout)
+        self.has("and says why", done.stderr, "Python 3.9 or newer was not found")
+        self.finish()
+
 
 if __name__ == "__main__":
     unittest.main()
