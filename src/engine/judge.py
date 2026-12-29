@@ -3,14 +3,14 @@
 import json
 import os
 
-from allowing import log, take_allow
+from allowing import drop, log, take_allow, want
 from closing import close_refusal, closing
 from facts import Facts
 from hooklimit import unchecked
 from names import TITLE
 from lesson_rule import lesson_rule
 from ownfiles import touched
-from release import release_act
+from release import release_act, release_target
 from releasing import release_rule
 from remarks import remarks
 from resetrules import step_owed, unread
@@ -108,8 +108,14 @@ def check(payload: dict, facts: Facts) -> tuple[str, str, list[str]]:
     if state.get("unknown") and kind == "unread":
         kind, why = "", ""
         notes = [unchecked("guard")["systemMessage"].removeprefix(f"{TITLE}: ")] + notes
-    if kind and take_allow(facts.coord, kind, facts.transcript):
+    command, cwd = str((payload.get("tool_input") or {}).get("command") or ""), str(payload.get("cwd") or "")
+    target = release_target(command, cwd, facts) if kind and command else ""
+    if kind and take_allow(facts.coord, kind, facts.transcript, target if kind == "release" else ""):
         kind, why = "", ""
+    elif kind == "release":
+        want(facts.coord, facts.oid, kind, target)
+    elif target:
+        drop(facts.coord, facts.oid)
     if said != before:
         memory.write_text(json.dumps(said), encoding="utf-8")
     if kind:

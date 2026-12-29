@@ -5,9 +5,12 @@ from __future__ import annotations
 import os
 import re
 
-from allowing import log, take_allow
+import gitfiles
+from allowing import log, take_allow, want
+from layout import norm
 from repo import git, root
 from rounds import rounds_verdict
+from sessions import sid_file
 
 PR_COMMAND = re.compile(
     r"(?:^|[;&|({\n])\s*(?:\w+=\S*\s+)*gh(?:\.exe)?\s+pr\s+(create|merge)\b")
@@ -55,7 +58,11 @@ def pr_check(payload: dict) -> str | None:
         branch = branch.split(":")[-1] or git("rev-parse", "--abbrev-ref", "HEAD") or ""
         if branch and branch != "HEAD":
             why = rounds_verdict(branch)
-            if why and not take_allow(root(), "wave", str(payload.get("transcript_path") or "")):
+            target = f"branch {branch} in {norm(str(gitfiles.common(os.getcwd()) or os.getcwd()))}"
+            if why and not take_allow(root(), "wave", str(payload.get("transcript_path") or ""), target):
+                bound = sid_file(root(), str(payload.get("session_id") or "").strip())
+                if bound.is_file():
+                    want(root(), bound.read_text(encoding="utf-8").strip(), "wave", target)
                 log(root(), "", "wave", "refused", why)
                 return why
     return None

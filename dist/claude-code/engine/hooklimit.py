@@ -29,16 +29,32 @@ def hold(what: str) -> None:
     _held = what
 
 
+_lapse = None  # drops the permissions a step that was not checked might have used
+
+
+def on_unchecked(lapse_) -> None:
+    global _lapse
+    _lapse = lapse_
+
+
+def lapse() -> None:
+    if _lapse:
+        with contextlib.suppress(Exception):
+            _lapse()
+
+
 def refusal() -> str:
     """Why the step at hand is refused when it could not be checked; "" when it may pass."""
     if not _held:
         return ""
-    return (f"{TITLE}: this is {_held}, and it could not be checked, so it is refused. Run the command again. If "
-            f"it is refused again, ask the user to run it in their own terminal.")
+    return (f"{TITLE}: this is {_held}, and it could not be checked, so it is refused. Run the command again, and record "
+            f"the user's word again if it asks for it. If it is refused again, ask the user to run it in their own terminal.")
 
 
 def answer(command: str) -> dict:
     """What a hook says when it could not check."""
+    if command == "guard":
+        lapse()
     why = refusal() if command == "guard" else ""
     if not why:
         return unchecked(command)

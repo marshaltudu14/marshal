@@ -15,7 +15,7 @@ from names import TITLE
 from prcheck import pr_check
 import renew_rule
 from repo import root
-from shipwords import ships
+from shipwords import lapse, ships
 
 def _gate_check(r: Path, payload: dict, oid: str) -> tuple[str, list[str], bool]:
     """(refusal, remarks, whether the check broke) of the workflow's gates."""
@@ -28,6 +28,7 @@ def _gate_check(r: Path, payload: dict, oid: str) -> tuple[str, list[str], bool]
         return why, notes, False
     except Exception as error:
         log(r, "", "error", "check broke", repr(error))
+        hooklimit.lapse()
         return "", [hooklimit.unchecked("guard")["systemMessage"].removeprefix(f"{TITLE}: ")], True
 
 
@@ -46,11 +47,13 @@ def cmd_guard(args) -> None:
     block. A hook that can block can halt all work when it misbehaves, so an error lets the call through, unless the
     call would ship something: that one is refused."""
     hooklimit.hold("")
+    hooklimit.on_unchecked(None)
     try:
         payload = json.load(sys.stdin)
     except Exception:
         return
     try:
+        hooklimit.on_unchecked(lambda: lapse(payload))
         forbidden = renew_rule.refusal(payload)  # before the run is looked for: it holds every session
         if forbidden:
             _deny(forbidden)

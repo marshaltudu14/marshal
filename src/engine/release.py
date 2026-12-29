@@ -1,11 +1,14 @@
 """What in a command ships something or touches a deployed database."""
 
+import os
 import re
 
+import gitfiles
 from facts import Facts
+from layout import norm
 from merging import merge_act
 from publishing import deployment
-from shellwords import git_calls, mask
+from shellwords import _CD, git_calls, mask
 
 def pushed(args: list[str], where: str, facts: Facts) -> str:
     """What a push releases: a release branch, everything, or a tag."""
@@ -27,13 +30,13 @@ def pushed(args: list[str], where: str, facts: Facts) -> str:
     return ""
 
 
-def release_act(command: str, cwd: str, facts: Facts) -> str:
+def release_act(command: str, cwd: str, facts: Facts, ask=None) -> str:
     """What in a command ships something, or touches a deployed database; "" when nothing."""
     for sub, args, where in git_calls(command, cwd):
         what = pushed(args, where, facts) if sub == "push" else ""
         if what:
             return what
-    what = merge_act(command, cwd)
+    what = merge_act(command, cwd, ask)
     if what:
         return what
     masked = mask(command)
@@ -52,3 +55,35 @@ def release_act(command: str, cwd: str, facts: Facts) -> str:
             if host not in ("localhost", "127.0.0.1", "host.docker.internal") and "$" not in host:
                 return f"a migration of the database on {host}"
     return ""
+
+
+def _repository(where: str) -> str:
+    return norm(str(gitfiles.common(where) or where))
+
+
+def release_target(command: str, cwd: str, facts: Facts) -> str:
+    """Every release a command makes, with the repository and branch it names; "" when it makes none.
+
+    An exception recorded for one such step frees no other.
+    """
+    def unasked(args, where):
+        return None  # the host was asked once already; naming a step needs no answer from it
+
+    what = release_act(command, cwd, facts, unasked)
+    if not what:
+        return ""
+    parts = []
+    for sub, args, where in git_calls(command, cwd):
+        if sub == "push" and pushed(args, where, facts):
+            named = [a for a in args if not a.startswith("-")] or [facts.current_branch(where)]
+            parts.append(f"push {' '.join(named)} in {_repository(where)}")
+    moved = _CD.findall(command)
+    base = cwd or os.getcwd()
+    there = _repository(os.path.join(base, moved[-1].strip("\"'")) if moved else base)
+    if merge_act(command, cwd, unasked):
+        parts += [f"{' '.join(part.split())} in {there}" for part in re.split(r"[;&|\n]+", command)
+                  if re.search(r"\bpr\s+merge\b|pulls/[^/\s]+/merge\b", part)]
+    words = deployment(command, facts.project("Release commands"))
+    if words:
+        parts.append(f"{words[:80]} in {there}")
+    return "; ".join(parts) or f"{what} in {there}"
