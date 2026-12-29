@@ -8,22 +8,70 @@ subagents: multi-agent orchestration from an idea to a reviewed result, released
 
 **It is early.** It has been tried on one large project and one empty folder. Expect rough edges.
 
+## The team at work
+
+```mermaid
+flowchart LR
+    lead(["The lead"]) --> plan
+
+    subgraph plan["Plan"]
+        direction LR
+        planner["business-planner"]
+        flows["ux-flow-architect"]
+        contracts["architect-tech-lead"]
+        schema["database-migration-architect"]
+        screens["ui-architect"]
+        style1["design-director"]
+    end
+
+    subgraph build["Build"]
+        direction LR
+        server["backend-implementer"]
+        client["frontend-builder"]
+        tests["test-engineer"]
+    end
+
+    subgraph check["Check"]
+        direction LR
+        qa["qa-technical-validator"]
+        dead["dead-code-cleaner"]
+        refactor["refactor-optimizer"]
+    end
+
+    subgraph review["Review"]
+        direction LR
+        breview["backend-reviewer"]
+        freview["frontend-reviewer"]
+        secure["security-auditor"]
+        bv["business-validator x2"]
+        ux["ux-reviewer"]
+    end
+
+    subgraph ship["Ship"]
+        direction LR
+        prr["pr-reviewer"]
+    end
+
+    plan --> build --> check --> review --> ship
+    review -->|"fault"| build
+
+    classDef agent fill:#b9d7ff,stroke:#1f4e8c,color:#000
+    class planner,flows,contracts,schema,screens,style1,server,client,tests,qa,dead,refactor,breview,freview,secure,bv,ux,prr agent
+```
+
+The lead sends every agent and checks every report. Agents stacked in one stage can work side by side.
+
 ## The whole run
 
 ```mermaid
 flowchart TD
-    begin(["/marshal + your request"]) --> map["Map the project"]
-    map --> ask["Ask you what only you can settle"]
-    ask --> req["Require: brief, numbered requirements"]
-    req --> split["Split into milestones and tasks"]
-    split --> build["Build a milestone"]
-    build --> check["Check and walk the batch"]
-    check -->|"fault: mend"| check
-    check -->|"next milestone"| build
-    check --> review["Review by fresh readers"]
+    begin(["/marshal + your request"]) --> ask["Map the project, ask you"]
+    ask --> req["Require and split"]
+    req --> build["Build a milestone, check, walk"]
+    build -->|"fault: mend, or next milestone"| build
+    build --> review["Review by fresh readers"]
     review -->|"fault: mend, read again"| review
-    review -->|"green"| ship["Pull request"]
-    ship --> word["Merge and release on your word"]
+    review -->|"green"| ship["Pull request, merge on your word"]
 ```
 
 [The full maps, step by step](docs/workflow.md).
