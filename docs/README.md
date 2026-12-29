@@ -4,6 +4,7 @@ For people changing the package.
 
 | Document | Holds |
 |---|---|
+| [The workflow](workflow.md) | the whole run drawn, start to finish |
 | [The map](map.md) | every rule and what enforces it |
 | [Setup examples](examples.md) | setup played through on two made-up products |
 | [Setup and settings](contracts/setup.md) | project facts and the first questions |
