@@ -46,6 +46,36 @@ class Records(Case):
                     repo.hook("Bash", "sid", {"command": command}))
         self.finish()
 
+    def test_removing_files_elsewhere_under_an_unknown_folder_is_free(self):
+        repo, _ = self.project()
+        common = "$(git rev-parse --git-common-dir)"
+        for command in (
+            f"G={common}; rm -rf ${{G}}/orchestration/{{orch.py,gates.py,__pycache__}} .claude/orchestration && git add -A .",
+            f"G={common}; rm -rf \"$G\"/orchestration/__pycache__ .claude/orchestration; ls .",
+            f"rm -rf \"{common}\"/orchestration/orch.py .claude/orchestration && git add -A .",
+            f"rm -rf \"{common}/orchestration/orch.py\" && git add -A .",
+            f"rm -rf {common}/orchestration/{{orch.py,gates.py,__pycache__}} && git add .",
+            f"cd {repo.here} && git rm -r -q .claude/orchestration && rm -rf {common}/orchestration/__pycache__ && git add .",
+        ):
+            self.ok(not self.refused(repo, command), f"free: {command}",
+                    repo.hook("Bash", "sid", {"command": command}))
+        self.finish()
+
+    def test_a_record_behind_braces_or_a_substitution_stays_refused(self):
+        repo, _ = self.project()
+        folder, top = f"{FOLDER}/work/g", "$(git rev-parse --show-toplevel)"
+        for command in (
+            f"rm -rf {folder}/{{feature.md,pages.md}}",
+            f"rm {FOLDER}/work/{{g,h}}/feature.md",
+            f"rm ${{ROOT}}/{FEATURE}",
+            f"rm \"{top}\"/{FEATURE}",
+            f"rm -rf {top}/{folder}",
+            f"x=$(rm {FEATURE})/y",
+            f"{{ rm {FEATURE}; }}",
+        ):
+            self.ok(self.refused(repo, command), f"refused: {command}")
+        self.finish()
+
     def test_a_record_of_owed_work_stays_refused(self):
         repo, run = self.project()
         here, folder = repo.here, f"{FOLDER}/work/g"
