@@ -7,6 +7,7 @@ import re
 
 import facts as runfacts
 from agentrules import running
+from allowing import open_allowances
 from closing import unlooked
 from facts import Facts
 from repo import root
@@ -48,6 +49,7 @@ def summary(facts: Facts, state: dict | None) -> list[str]:
            f"pages     {'; '.join(owed) or 'no look owed'}",
            f"agents    {agents} running",
            f"refusals  {'; '.join(last) or 'none'}",
+           *[f"allowed   {row}" for row in open_allowances(facts.coord, facts.oid)],
            f"log       {facts.coord / 'gates.log'}"]
     return [line[:150] for line in out]
 

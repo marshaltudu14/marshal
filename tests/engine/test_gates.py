@@ -172,6 +172,7 @@ class Gates(Case):
         self.has("main stays held beside the project's branch", sh("git push origin main"), '"deny"')
         self.hasnt("a message that only mentions it", sh("git commit -m 'then git push origin release'"), "deny")
         self.hasnt("reading the script's name", sh("grep ship-it.sh README"), "deny")
+        sh("git push origin main:release")  # the permission is for the step refused last
         says("allow", "release", "user: yes, release it", me=G1)
         tx.add({"type": "user", "message": {"content": "yes, release it"}})
         self.hasnt("with the recorded word it passes", sh("git push origin main:release"), "deny")

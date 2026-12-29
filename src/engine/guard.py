@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 import facts as runfacts
-from allowing import log
+from allowing import forget_taken, give_back, log
 from binding import bound_run
 from brief import brief_check
 from claims import overlap_remark
@@ -15,20 +15,20 @@ from names import TITLE
 from prcheck import pr_check
 import renew_rule
 from repo import root
-from shipwords import ships
+from shipwords import lapse, ships
 
-def _gate_check(r: Path, payload: dict, oid: str) -> tuple[str, list[str], bool]:
-    """(refusal, remarks, whether the check broke) of the workflow's gates."""
+def _gate_check(r: Path, payload: dict, oid: str) -> tuple[str, list[str], str]:
+    """(refusal, remarks, why the check broke or "") of the workflow's gates."""
     try:
         sid = str(payload["session_id"]).strip()
         facts = runfacts.of(r, oid, sid, str(payload.get("transcript_path") or ""))
         if not facts:
-            return "", [], False
+            return "", [], ""
         _, why, notes = check(payload, facts)
-        return why, notes, False
+        return why, notes, ""
     except Exception as error:
         log(r, "", "error", "check broke", repr(error))
-        return "", [hooklimit.unchecked("guard")["systemMessage"].removeprefix(f"{TITLE}: ")], True
+        return "", [hooklimit.unchecked("guard")["systemMessage"].removeprefix(f"{TITLE}: ")], hooklimit.broke(error)
 
 
 def _deny(why: str) -> None:
@@ -46,11 +46,14 @@ def cmd_guard(args) -> None:
     block. A hook that can block can halt all work when it misbehaves, so an error lets the call through, unless the
     call would ship something: that one is refused."""
     hooklimit.hold("")
+    hooklimit.on_unchecked(None)
+    forget_taken()
     try:
         payload = json.load(sys.stdin)
     except Exception:
         return
     try:
+        hooklimit.on_unchecked(lambda: lapse(payload), give_back)
         forbidden = renew_rule.refusal(payload)  # before the run is looked for: it holds every session
         if forbidden:
             _deny(forbidden)
@@ -65,7 +68,11 @@ def cmd_guard(args) -> None:
         reminder = show = None
         if not refusal:
             refusal, reminder, show = brief_check(payload)
-        refusal = refusal or pr_check(payload) or (hooklimit.refusal() if broke else "")
+        refusal = refusal or pr_check(payload)
+        if broke:
+            unchecked = hooklimit.refusal(broke)
+            hooklimit.settle(unchecked)
+            refusal = refusal or unchecked
         if refusal:
             _deny(refusal)
             return
@@ -86,5 +93,5 @@ def cmd_guard(args) -> None:
             }
         if out:
             print(json.dumps(out))
-    except (Exception, SystemExit):  # a git that is missing ends the call with SystemExit
-        print(json.dumps(hooklimit.answer("guard")))
+    except (Exception, SystemExit) as error:  # a git that is missing ends the call with SystemExit
+        print(json.dumps(hooklimit.answer("guard", hooklimit.broke(error))))

@@ -63,8 +63,10 @@ current, cleanup of dead code, the order of merges.
   compaction), the ledger, the run files, running processes. A sentence claiming it counts for nothing.
 - An exception is the user's word: `orch allow <kind> "<what the user said>"` lets one call of that kind
   through and stands in `gates.log`. It counts only when those are their own words in this session, typed or
-  answered; in an emergency too, ask.
-- `orch state` shows the run in ten lines. `gates.log` in the coordination folder keeps refusals, remarks
+  answered; in an emergency too, ask. It stays open 10 minutes, a new one of the same kind replaces it, after a
+  refused release or merge it frees only that step's repository and branch, and it is dropped when that step is
+  refused for another reason or a step passes unchecked. A step refused as unchecked keeps it.
+- `orch state` shows the run in ten lines, and any open exception. `gates.log` in the coordination folder keeps refusals, remarks
   and exceptions; after a week, a rule that fires for nothing is removed.
 - A paused, parked or queued feature (its row on the Board says so) and a run whose `NOW:` begins with
   `HOLD` or `PAUSED` are not unfinished work.

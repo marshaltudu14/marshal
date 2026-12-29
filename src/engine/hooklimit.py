@@ -7,8 +7,10 @@ import json
 import os
 import sys
 import threading
+from pathlib import Path
 
-from names import TITLE
+from names import RENEW, TITLE
+from package import manifest, root
 
 SECONDS = 7.0  # the tool gives a hook 10, and the launcher takes its share of them
 _EVENTS = {"guard": "PreToolUse", "stopcheck": "Stop", "session-start": "SessionStart", "after-reset": "SessionStart"}
@@ -29,17 +31,58 @@ def hold(what: str) -> None:
     _held = what
 
 
-def refusal() -> str:
+_lapse = None  # drops the permissions a step that passed unchecked might have used
+_keep = None  # gives back the permissions a step refused as unchecked had taken
+
+
+def on_unchecked(lapse_, keep=None) -> None:
+    global _lapse, _keep
+    _lapse, _keep = lapse_, keep
+
+
+def settle(refused: str) -> None:
+    """A step that did not run used no permission; one that passed unchecked may have."""
+    act = _keep if refused else _lapse
+    if act:
+        with contextlib.suppress(Exception):
+            act()
+
+
+def _older() -> str:
+    """What to do when the run's own copy checks and another version is installed; "" otherwise."""
+    at = os.environ.get("ORCH_INSTALLED")  # set by the launcher that starts a run's copy
+    if not at:
+        return ""
+    try:
+        kept = json.loads((root().parent / "run.json").read_text(encoding="utf-8"))["version"]
+        installed = manifest(Path(at).parent)[0]
+    except (OSError, ValueError, KeyError, TypeError):
+        return ""
+    if kept == installed:
+        return ""
+    return (f" This run keeps the checks of version {kept} and {installed} is installed, which may not fail here: "
+            f"the user can renew the run's copy by typing `git {RENEW}` in their own terminal (start or resume a "
+            f"session first if git does not know it).")
+
+
+def refusal(cause: str) -> str:
     """Why the step at hand is refused when it could not be checked; "" when it may pass."""
     if not _held:
         return ""
-    return (f"{TITLE}: this is {_held}, and it could not be checked, so it is refused. Run the command again. If "
-            f"it is refused again, ask the user to run it in their own terminal.")
+    return (f"{TITLE}: this is {_held}, and it could not be checked: {cause}. So it is refused; a recorded word of "
+            f"the user is kept. Run the command again. If it is refused again, ask the user to run it in their own "
+            f"terminal.{_older()}")
 
 
-def answer(command: str) -> dict:
+def broke(error: BaseException) -> str:
+    return f"the check stopped on an error ({type(error).__name__}: {str(error)[:120]})"
+
+
+def answer(command: str, cause: str) -> dict:
     """What a hook says when it could not check."""
-    why = refusal() if command == "guard" else ""
+    why = refusal(cause) if command == "guard" else ""
+    if command == "guard":
+        settle(why)
     if not why:
         return unchecked(command)
     return {"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny",
@@ -57,7 +100,7 @@ def unchecked(command: str) -> dict:
 
 
 def _give_up(command: str, out) -> None:
-    out.write(json.dumps(answer(command)) + "\n")
+    out.write(json.dumps(answer(command, f"the check was not done in {SECONDS:g} seconds")) + "\n")
     out.flush()
     os._exit(0)  # the work may be waiting on another program, so nothing else ends it
 

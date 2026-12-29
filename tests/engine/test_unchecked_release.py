@@ -3,6 +3,7 @@
 import json
 import subprocess
 import sys
+import time
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from unittest import mock
@@ -53,6 +54,16 @@ class Unchecked(Case):
             why = said.get("permissionDecisionReason", "")
             self.has(f"{command} says why", why, "could not be checked")
             self.has(f"{command} says how to retry", why, "again")
+        self.finish()
+
+    def test_a_check_out_of_time_says_so_and_keeps_the_allowance(self):
+        repo = self.repo("kt")
+        oid = next(repo.coord.glob("sessions/*.json")).stem
+        row = {"kind": "release", "reason": "yes, release it now", "by": oid, "at": int(time.time()), "for": ""}
+        (repo.coord / "allow.jsonl").write_text(json.dumps(row) + "\n", encoding="utf-8")
+        out = self.stuck(repo, "npm publish")
+        self.has("the real reason", out, "not done in 0.5 seconds")
+        self.has("the allowance stays", (repo.coord / "allow.jsonl").read_text(encoding="utf-8"), "release it")
         self.finish()
 
     def test_an_ordinary_step_goes_through(self):

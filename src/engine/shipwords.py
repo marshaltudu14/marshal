@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 
 import gitfiles
+from allowing import drop_unchecked
 from layout import run_dir
 from merging import merge_act
 from project import values_in
@@ -19,8 +20,8 @@ _UNKNOWN = "?"  # a branch that cannot be read may be the release branch
 class _Files:
     """What a push asks about the run, answered without starting a program."""
 
-    def __init__(self, top, common):
-        self.top, self.common = top, common
+    def __init__(self, top, common, oid):
+        self.top, self.common, self.oid = top, common, oid
 
     def project(self, key: str) -> list[str]:
         found = values_in(self.top, key)
@@ -31,6 +32,13 @@ class _Files:
 
     def current_branch(self, directory: str) -> str:
         return gitfiles.branch(directory) or _UNKNOWN
+
+
+def lapse(payload: dict) -> None:
+    """Drop what was permitted to this session's run; told from files alone, as time may be up."""
+    files = _run_files(payload)
+    if files:
+        drop_unchecked(files.common / "orchestration", files.oid)
 
 
 def _run_files(payload: dict) -> _Files | None:
@@ -48,7 +56,7 @@ def _run_files(payload: dict) -> _Files | None:
     oid = bound.read_text(encoding="utf-8").strip()
     if not oid or not run_dir(top, oid).is_dir() or not session_path(coord, oid).is_file():
         return None
-    return _Files(top, common)
+    return _Files(top, common, oid)
 
 
 def ships(payload: dict) -> str:
