@@ -19,7 +19,8 @@ With [`../02-coordination/orch-cli.md`](../02-coordination/orch-cli.md).
 - **No remote:** skip every fetch and push; `origin/<base>` reads as the local `<base>`. There is no pull
   request (`PR: N/A`). Never add a remote or publish the repository without the user's word.
 
-1. `orch init <slug>`, `orch heartbeat start`. Writing your Board binds this session to the run, and the hook
+1. `orch init <slug>`, `orch heartbeat start` (beside another live session: `ORCH_ID=<the id init printed>
+   orch heartbeat start`). Writing your Board binds this session to the run, and the hook
    holds its steps from then on ([`../00-core/rules/enforcement.md`](../00-core/rules/enforcement.md)).
 2. List the live peers ([`../02-coordination/channel.md`](../02-coordination/channel.md)).
 3. `git fetch origin`; note the base tip as an observation that goes stale.

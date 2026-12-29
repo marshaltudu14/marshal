@@ -41,7 +41,7 @@ def feed(state: dict, line: bytes, at: int, ts: float = 0.0) -> None:
         return
     if kind == "system":
         if rec.get("subtype") == "compact_boundary":
-            state["comp"] = at
+            state["comp"], state["comp_time"] = at, str(rec.get("timestamp") or "")
         return
     if kind == "queue-operation":
         _done(state, str(rec.get("content") or ""), at)

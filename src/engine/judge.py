@@ -15,8 +15,10 @@ from releasing import release_rule
 from remarks import remarks
 from resetrules import step_owed, unread
 from script_edits import MANY_FILES, script_edits
+from sessions import session_path
 from shellwords import changes_repository, git_calls
 from sizes import size_rule
+from store import read_json
 from transcript import new_scan, scan
 
 def judge(payload: dict, state: dict, facts: Facts, said: dict) -> tuple[str, str, list[str]]:
@@ -93,6 +95,9 @@ def check(payload: dict, facts: Facts) -> tuple[str, str, list[str]]:
     state = scan(str(payload.get("transcript_path") or ""), read / f".scan-{facts.sid}.json")
     if state is None:
         state = dict(new_scan(), truncated=True, unknown=True)
+    started = read_json(session_path(facts.coord, facts.oid), {}).get("started", "")
+    if state.get("comp_time") and state["comp_time"][:19] < started[:19]:
+        state = dict(state, comp=-1)  # the context was compacted before this run existed
     memory = read / f".said-{facts.sid}.json"
     try:
         said = json.loads(memory.read_text(encoding="utf-8"))

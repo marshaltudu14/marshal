@@ -30,6 +30,9 @@ reads, decisions, claims, a merge queue and locks.
 `orch heartbeat start`: it lives as long as your session, so peers learn you are gone without your help.
 Never fake one and never stop yours mid-run.
 
+Beside another live session the directory cannot say which run is yours: put `ORCH_ID=<id>` before every
+`orch` command that writes, `heartbeat start` and `bind` among them.
+
 ## Commands
 
 ```

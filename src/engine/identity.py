@@ -7,7 +7,7 @@ import os
 import sys
 from pathlib import Path
 
-from sessions import live_session_ids, me_file, resolve_me_ex
+from sessions import live_session_ids, liveness, me_file, resolve_me_ex
 
 CWD_DERIVED_CMDS = {
     "register", "heartbeat", "send", "inbox", "drain", "chat", "ack",
@@ -30,6 +30,11 @@ def check_identity_guard(r: Path, cmd: str, args: argparse.Namespace) -> None:
     if source != "cwd":
         return
     live = live_session_ids(r)
+
+    # A run that has never beaten is not a dead one: with nobody else running, it is the one starting.
+    starting = cmd == "bind" or (cmd, getattr(args, "action", None)) == ("heartbeat", "start")
+    if starting and not live and liveness(r, oid) == "none":
+        return
 
     stale = oid not in live
     if not stale and len(live) <= 1:

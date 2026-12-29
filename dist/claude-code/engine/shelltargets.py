@@ -9,6 +9,7 @@ from pathlib import Path
 
 from layout import norm
 from programtargets import changes, code_of
+from shellpaths import whole_paths
 from shellvars import UNKNOWN, expand, variables
 from shellwords import _CD, mask
 
@@ -54,7 +55,7 @@ def changed(command: str, cwd: str, removed: list[Path], rewritten: list[Path],
     """The files the command changes: `removed` when written, moved or deleted; `rewritten` only when
     written, since moving or deleting those is held elsewhere. `under` is a part of a path: a change
     of anything there, new files too, is reported as that part; `inside` says which places count."""
-    base = cwd or os.getcwd()
+    base, command = cwd or os.getcwd(), whole_paths(command)
     known = {norm(os.path.normpath(str(p))): p for p in [*removed, *rewritten]}
     held = {norm(os.path.normpath(str(p))) for p in removed}
     found: list[Path] = []
