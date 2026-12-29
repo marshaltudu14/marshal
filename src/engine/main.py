@@ -17,6 +17,7 @@ import lifecycle
 import locks
 import project
 import reading
+import renewing
 import rounds
 import skills
 import starthooks
@@ -44,6 +45,7 @@ def parser() -> argparse.ArgumentParser:
         return sp
 
     command("install", starthooks.cmd_install, "make this package's launcher callable from every worktree")
+    command("renew-pins", renewing.cmd_renew, "for a person: renew each open run's copy from this package")
     command("init", lifecycle.cmd_init, "mint an ORCH id and create state").add_argument("slug", nargs="?")
 
     sp = command("register", lifecycle.cmd_register, "declare branch, worktree, task, files")

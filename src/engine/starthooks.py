@@ -12,7 +12,8 @@ from names import COMMAND, TITLE
 from oldcopy import wired
 from package import core, manifest, root
 from reading import report
-from repo import home, root as coord
+from renewing import offer
+from repo import common_dir, home, root as coord
 from store import read_json
 
 COMPACTED = ("The context was just compacted. Before you answer, dispatch, or edit anything, read "
@@ -28,6 +29,7 @@ def shim() -> Path:
     text = f'#!/bin/sh\nexec sh "{launcher}" "$@"\n'
     if not path.is_file() or path.read_text(encoding="utf-8") != text:
         path.write_bytes(text.encode("utf-8"))
+    offer()
     return path
 
 
@@ -61,6 +63,9 @@ def cmd_session_start(args) -> None:
         payload = _payload()
         oid = bound_run(payload)
         if not oid:
+            common = common_dir()
+            if common and (common / "orchestration" / "launch").is_file():
+                shim()  # after an update the person's command must reach the new package
             return
         top = home()
         facts = runfacts.of(coord(), oid)

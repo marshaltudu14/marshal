@@ -8,7 +8,8 @@ a run.
 ## Only inside a run
 
 A hook acts only for a session bound to an open run. Otherwise it exits at once and says nothing; with no
-session file under `orchestration/sessions/` the launcher leaves before starting Python. A run ends for a
+session file under `orchestration/sessions/` the launcher leaves before starting Python. The one exception: a
+tool call that renews a run's copy (below) is refused in any session the hook reaches. A run ends for a
 session when it is closed, or on the user's words (`orch allow leave`). An exception counts only when its
 words are the user's own in the session's record.
 
@@ -25,6 +26,12 @@ words are the user's own in the session's record.
   shape; **minor** new steps, kinds or tools; **patch** fixes. A new major never arrives by itself. The first
   run on a new version says what changed and whether anything that runs on the computer changed.
 - Going back: hold an earlier tag. A run in progress keeps its copy.
+- **Renewing** gives every open run of the project the installed version's copy. Only a person does it, by
+  typing `git <package>-renew` (for this package `git marshal-renew`) in their own terminal, in the project
+  folder. It is a git alias of this repository, written with the launcher when a run starts, so it is the same
+  in PowerShell, cmd, Git Bash and sh. It names each run and the version it had. It refuses when standard input
+  and output are not a terminal, and the hook refuses an agent's call that runs it or opens a terminal for it,
+  with no `orch allow` for it. A session start points an existing launcher at the installed package again.
 
 ## Project files between versions
 

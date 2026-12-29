@@ -13,6 +13,7 @@ import hooklimit
 from judge import check
 from names import TITLE
 from prcheck import pr_check
+import renew_rule
 from repo import root
 from shipwords import ships
 
@@ -30,6 +31,16 @@ def _gate_check(r: Path, payload: dict, oid: str) -> tuple[str, list[str], bool]
         return "", [hooklimit.unchecked("guard")["systemMessage"].removeprefix(f"{TITLE}: ")], True
 
 
+def _deny(why: str) -> None:
+    print(json.dumps({
+        "hookSpecificOutput": {
+            "hookEventName": "PreToolUse",
+            "permissionDecision": "deny",
+            "permissionDecisionReason": why,
+        }
+    }))
+
+
 def cmd_guard(args) -> None:
     """PreToolUse. Silent outside a run. It refuses only the kinds of allowing.KINDS; overlap and the other remarks never
     block. A hook that can block can halt all work when it misbehaves, so an error lets the call through, unless the
@@ -40,6 +51,10 @@ def cmd_guard(args) -> None:
     except Exception:
         return
     try:
+        forbidden = renew_rule.refusal(payload)  # before the run is looked for: it holds every session
+        if forbidden:
+            _deny(forbidden)
+            return
         hooklimit.hold(ships(payload))  # first, and from files alone: the rest may never finish
         oid = bound_run(payload)
         if not oid:
@@ -52,13 +67,7 @@ def cmd_guard(args) -> None:
             refusal, reminder, show = brief_check(payload)
         refusal = refusal or pr_check(payload) or (hooklimit.refusal() if broke else "")
         if refusal:
-            print(json.dumps({
-                "hookSpecificOutput": {
-                    "hookEventName": "PreToolUse",
-                    "permissionDecision": "deny",
-                    "permissionDecisionReason": refusal,
-                }
-            }))
+            _deny(refusal)
             return
         if reminder:
             notes.append(reminder)
