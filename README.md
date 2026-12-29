@@ -8,22 +8,41 @@ subagents: multi-agent orchestration from an idea to a reviewed result, released
 
 **It is early.** It has been tried on one large project and one empty folder. Expect rough edges.
 
+## The team at work
+
+```mermaid
+flowchart TD
+    you(["You"]) <--> lead["The lead"]
+    lead --> plan["business-planner · ux-flow-architect"]
+    plan --> design["architect-tech-lead · database-migration-architect<br/>ui-architect · design-director"]
+    design --> server["backend-implementer"]
+    design --> client["frontend-builder"]
+    design --> tests["test-engineer"]
+    server --> walk["qa-technical-validator<br/>dead-code-cleaner · refactor-optimizer"]
+    client --> walk
+    tests --> walk
+    walk --> read["backend-reviewer · frontend-reviewer · security-auditor<br/>business-validator x2 · ux-reviewer"]
+    read -->|"fault"| server
+    read -->|"fault"| client
+    read --> prr["pr-reviewer"]
+
+    classDef agent fill:#b9d7ff,stroke:#1f4e8c,color:#000
+    class plan,design,server,client,tests,walk,read,prr agent
+```
+
+Blue: agents. Every hand-off goes through the lead. Side by side: at the same time.
+
 ## The whole run
 
 ```mermaid
 flowchart TD
-    begin(["/marshal + your request"]) --> map["Map the project"]
-    map --> ask["Ask you what only you can settle"]
-    ask --> req["Require: brief, numbered requirements"]
-    req --> split["Split into milestones and tasks"]
-    split --> build["Build a milestone"]
-    build --> check["Check and walk the batch"]
-    check -->|"fault: mend"| check
-    check -->|"next milestone"| build
-    check --> review["Review by fresh readers"]
+    begin(["/marshal + your request"]) --> ask["Map the project, ask you"]
+    ask --> req["Require and split"]
+    req --> build["Build a milestone, check, walk"]
+    build -->|"fault: mend, or next milestone"| build
+    build --> review["Review by fresh readers"]
     review -->|"fault: mend, read again"| review
-    review -->|"green"| ship["Pull request"]
-    ship --> word["Merge and release on your word"]
+    review -->|"green"| ship["Pull request, merge on your word"]
 ```
 
 [The full maps, step by step](docs/workflow.md).
