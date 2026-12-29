@@ -26,12 +26,13 @@ def take_allow(coord: Path, kind: str, transcript: str) -> bool:
         rows = [json.loads(l) for l in path.read_text(encoding="utf-8").splitlines() if l.strip()]
     except (OSError, ValueError):
         return False
-    for row in rows:
-        if row.get("kind") == kind and not row.get("used") and said(transcript, str(row.get("reason"))):
-            row["used"] = True
-            path.write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
-            return True
-    return False
+    unused = [row for row in rows if row.get("kind") == kind and not row.get("used")]
+    found = said(transcript, [str(row.get("reason")) for row in unused]) if unused else None
+    if found is None:
+        return False
+    unused[found]["used"] = True
+    path.write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+    return True
 
 
 def _append(path: Path, row: dict) -> None:
