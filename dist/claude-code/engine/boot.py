@@ -69,6 +69,9 @@ def run(argv: list[str]) -> None:
         engine = _pinned(argv, installed) or installed
     except Exception:  # a hook that fails here would stop all work
         engine = installed
+    os.environ.pop("ORCH_INSTALLED", None)
+    if engine != installed:  # a run's copy says when the installed one differs
+        os.environ["ORCH_INSTALLED"] = str(installed)
     sys.path[0] = str(engine)
     sys.argv = [str(engine / "main.py"), *argv]
     runpy.run_path(str(engine / "main.py"), run_name="__main__")

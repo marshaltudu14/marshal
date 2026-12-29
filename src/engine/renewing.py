@@ -5,12 +5,12 @@ from __future__ import annotations
 import atterminal
 import runs
 from layout import private
-from names import FOLDER, PACKAGE
+from names import FOLDER
+from names import RENEW as ALIAS
 from package import manifest
 from repo import git, home
 from say import die
 
-ALIAS = f"{PACKAGE}-renew"
 WORD = "renew-pins"  # the engine command the alias runs
 # Git runs this with its own shell, so one line serves every shell a person types in.
 _CALL = f'!sh "$(git rev-parse --git-common-dir)/orchestration/launch" {WORD}'

@@ -16,3 +16,4 @@ if PACKAGE.startswith("{" * 2):  # run from a tree the build has not filled: nam
             break
 
 TITLE = PACKAGE.upper()  # the name as it is read; the others are what is typed or on disk
+RENEW = f"{PACKAGE}-renew"  # the git alias a person types to renew a run's copy

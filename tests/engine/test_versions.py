@@ -101,6 +101,37 @@ class Versions(Case):
         self.finish()
 
 
+class OldCopy(Case):
+    def test_a_check_of_a_run_on_an_older_copy_says_how_to_renew(self):
+        repo, installed = Repo(self.base, "p"), package(self.base / "pkg", "1.0.0")
+
+        def boot(*args, payload=""):
+            done = subprocess.run([sys.executable, "-B", str(installed / "engine" / "boot.py"), *args],
+                                  cwd=repo.path, input=payload, capture_output=True, text=True,
+                                  encoding="utf-8", timeout=60)
+            return done.stdout
+
+        run = boot("init", "a").strip().splitlines()[-1]
+        boot("bind", "sid", run)
+        kept = repo.path / FOLDER / "private" / "runs" / run / "pinned" / "engine"
+        for name, old, new in (("guard.py", "r = root()", '__import__("time").sleep(60)'),
+                               ("hooklimit.py", "SECONDS = 7.0", "SECONDS = 1.0")):
+            text = (kept / name).read_text(encoding="utf-8")
+            self.ok(old in text, f"{name} can be slowed")
+            (kept / name).write_text(text.replace(old, new), encoding="utf-8")
+        call = json.dumps({"session_id": "sid", "cwd": repo.here, "tool_name": "Bash",
+                           "tool_input": {"command": "git push origin main"}})
+        out = boot("guard", payload=call)
+        self.has("refused", out, '"deny"')
+        self.hasnt("same version, nothing to renew", out, "renew")
+        (installed / ".claude-plugin" / "plugin.json").write_text('{"version": "1.1.0"}', encoding="utf-8")
+        out = boot("guard", payload=call)
+        self.has("the run's version", out, "version 1.0.0")
+        self.has("the installed one", out, "1.1.0")
+        self.has("how to renew", out, "git marshal-renew")
+        self.finish()
+
+
 SH = shutil.which("sh")
 
 

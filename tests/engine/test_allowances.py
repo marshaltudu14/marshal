@@ -8,6 +8,8 @@ from unittest import mock
 from harness import FOLDER, Case, Repo, Transcript, posix
 
 import judge
+import merging
+import prcheck
 
 WORDS = "yes, release it now"
 
@@ -87,19 +89,37 @@ class Allowances(Case):
         self.has("another step's refusal leaves it", self.state(repo), "allowed   release")
         self.finish()
 
-    def test_a_step_that_could_not_be_checked_drops_it(self):
-        for command in ("git push origin main", "DATABASE_URL=x://u:p@db.example.com/x npm run migrate"):
-            repo = self.project()
-            self.allow(repo)
-            with mock.patch.object(judge, "lesson_rule", side_effect=RuntimeError("boom")):
-                with mock.patch.object(judge, "release_act", return_value=""):
-                    self.sh(repo, command)
-            self.hasnt(f"{command}: gone", self.state(repo), "allowed")
+    def test_a_step_that_passed_unchecked_drops_it(self):
         repo = self.project()
         self.allow(repo)
+        with mock.patch.object(judge, "lesson_rule", side_effect=RuntimeError("boom")):
+            with mock.patch.object(judge, "release_act", return_value=""):
+                self.sh(repo, "DATABASE_URL=x://u:p@db.example.com/x npm run migrate")
+        self.hasnt("it may have used it: gone", self.state(repo), "allowed")
+        self.finish()
+
+    def test_a_step_refused_as_unchecked_keeps_it(self):
+        repo = self.project()
+        self.allow(repo)
+        with mock.patch.object(judge, "lesson_rule", side_effect=RuntimeError("boom")):
+            with mock.patch.object(judge, "release_act", return_value=""):
+                out = self.sh(repo, "git push origin main")
+        self.has("refused with the reason", out, "boom")
+        self.has("a broken check keeps it", self.state(repo), "allowed   release")
         with mock.patch.object(judge, "scan", side_effect=SystemExit(1)):
-            self.sh(repo, "git push origin main")
-        self.hasnt("a check that ended early drops it too", self.state(repo), "allowed")
+            self.has("refused", self.sh(repo, "git push origin main"), "deny")
+        self.has("a check that ended early keeps it", self.state(repo), "allowed   release")
+        self.hasnt("and it still frees the step", self.sh(repo, "git push origin main"), "deny")
+        self.finish()
+
+    def test_one_taken_by_a_step_then_refused_as_unchecked_is_given_back(self):
+        repo = self.project()
+        self.allow(repo)
+        with mock.patch.object(merging, "view", return_value=None):
+            with mock.patch.object(prcheck, "rounds_verdict", side_effect=RuntimeError("boom")):
+                out = self.sh(repo, "gh pr merge topic")
+        self.has("refused as unchecked", out, "could not be checked")
+        self.has("still open", self.state(repo), "allowed   release")
         self.finish()
 
     def test_a_row_without_a_time_is_not_open(self):

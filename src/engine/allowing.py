@@ -17,6 +17,7 @@ KINDS = ("unread", "brief", "close", "wave", "release", "helper-git",
 
 LASTS = 600  # seconds an exception stays open
 _STEPS = ("release", "wave")  # dropped when their step is refused for something else
+_taken: list[tuple[Path, dict]] = []  # used by the step at hand
 
 
 def _rows(coord: Path) -> list[dict]:
@@ -61,7 +62,22 @@ def take_allow(coord: Path, kind: str, transcript: str, target: str = "") -> boo
         return False
     rows.remove(fits[found])
     _save(coord, rows)
+    _taken.append((coord, fits[found]))
     return True
+
+
+def forget_taken() -> None:
+    """A new step begins: what earlier ones used stays used."""
+    _taken.clear()
+
+
+def give_back() -> None:
+    """The step did not run, so what it took is open again."""
+    while _taken:
+        coord, row = _taken.pop()
+        rows = _rows(coord)
+        if row not in rows:
+            _save(coord, rows + [row])
 
 
 def drop(coord: Path, who: str, kinds: tuple = _STEPS) -> None:
@@ -73,7 +89,7 @@ def drop(coord: Path, who: str, kinds: tuple = _STEPS) -> None:
 
 
 def drop_unchecked(coord: Path, who: str) -> None:
-    """A step that could not be checked may have been the one: nothing recorded for it stays to free another."""
+    """A step that passed unchecked may have been the one: nothing recorded for it stays to free another."""
     drop(coord, who, tuple(k for k in KINDS if k != "leave"))
 
 
