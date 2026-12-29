@@ -8,6 +8,26 @@ subagents: multi-agent orchestration from an idea to a reviewed result, released
 
 **It is early.** It has been tried on one large project and one empty folder. Expect rough edges.
 
+## The whole run
+
+```mermaid
+flowchart TD
+    begin(["/marshal + your request"]) --> map["Map the project"]
+    map --> ask["Ask you what only you can settle"]
+    ask --> req["Require: brief, numbered requirements"]
+    req --> split["Split into milestones and tasks"]
+    split --> build["Build a milestone"]
+    build --> check["Check and walk the batch"]
+    check -->|"fault: mend"| check
+    check -->|"next milestone"| build
+    check --> review["Review by fresh readers"]
+    review -->|"fault: mend, read again"| review
+    review -->|"green"| ship["Pull request"]
+    ship --> word["Merge and release on your word"]
+```
+
+[The full maps, step by step](docs/workflow.md).
+
 ## Needs
 
 - Claude Code.
