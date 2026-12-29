@@ -11,26 +11,55 @@ subagents: multi-agent orchestration from an idea to a reviewed result, released
 ## The team at work
 
 ```mermaid
-flowchart TD
-    you(["You"]) <--> lead["The lead"]
-    lead --> plan["business-planner · ux-flow-architect"]
-    plan --> design["architect-tech-lead · database-migration-architect<br/>ui-architect · design-director"]
-    design --> server["backend-implementer"]
-    design --> client["frontend-builder"]
-    design --> tests["test-engineer"]
-    server --> walk["qa-technical-validator<br/>dead-code-cleaner · refactor-optimizer"]
-    client --> walk
-    tests --> walk
-    walk --> read["backend-reviewer · frontend-reviewer · security-auditor<br/>business-validator x2 · ux-reviewer"]
-    read -->|"fault"| server
-    read -->|"fault"| client
-    read --> prr["pr-reviewer"]
+flowchart LR
+    lead(["The lead"]) --> plan
+
+    subgraph plan["Plan"]
+        direction LR
+        planner["business-planner"]
+        flows["ux-flow-architect"]
+        contracts["architect-tech-lead"]
+        schema["database-migration-architect"]
+        screens["ui-architect"]
+        style1["design-director"]
+    end
+
+    subgraph build["Build"]
+        direction LR
+        server["backend-implementer"]
+        client["frontend-builder"]
+        tests["test-engineer"]
+    end
+
+    subgraph check["Check"]
+        direction LR
+        qa["qa-technical-validator"]
+        dead["dead-code-cleaner"]
+        refactor["refactor-optimizer"]
+    end
+
+    subgraph review["Review"]
+        direction LR
+        breview["backend-reviewer"]
+        freview["frontend-reviewer"]
+        secure["security-auditor"]
+        bv["business-validator x2"]
+        ux["ux-reviewer"]
+    end
+
+    subgraph ship["Ship"]
+        direction LR
+        prr["pr-reviewer"]
+    end
+
+    plan --> build --> check --> review --> ship
+    review -->|"fault"| build
 
     classDef agent fill:#b9d7ff,stroke:#1f4e8c,color:#000
-    class plan,design,server,client,tests,walk,read,prr agent
+    class planner,flows,contracts,schema,screens,style1,server,client,tests,qa,dead,refactor,breview,freview,secure,bv,ux,prr agent
 ```
 
-Blue: agents. Every hand-off goes through the lead. Side by side: at the same time.
+The lead sends every agent and checks every report. Agents stacked in one stage can work side by side.
 
 ## The whole run
 

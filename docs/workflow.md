@@ -19,76 +19,55 @@ The team and seven maps of one run. The steps themselves are in [`src/core`](../
 
 ## The team
 
-The lead sends every agent and checks every report: an arrow between agents is work passed on through the lead.
+The lead sends every agent and checks every report. Agents stacked in one stage can work side by side.
 
 ```mermaid
-flowchart TD
-    you(["You"]) <--> lead["The lead<br/>decides, delegates, checks, gates"]
-    lead -->|"a brief to each,<br/>a report back"| planner
+flowchart LR
+    lead(["The lead"]) --> plan
 
-    subgraph s1["Plan"]
+    subgraph plan["Plan"]
+        direction LR
         planner["business-planner"]
         flows["ux-flow-architect"]
-    end
-
-    subgraph s2["Architect and design"]
         contracts["architect-tech-lead"]
         schema["database-migration-architect"]
         screens["ui-architect"]
         style1["design-director"]
     end
 
-    subgraph s3["Build, side by side"]
+    subgraph build["Build"]
+        direction LR
         server["backend-implementer"]
         client["frontend-builder"]
         tests["test-engineer"]
     end
 
-    subgraph s4["Walk and clean up"]
+    subgraph check["Check"]
+        direction LR
         qa["qa-technical-validator"]
         dead["dead-code-cleaner"]
         refactor["refactor-optimizer"]
     end
 
-    subgraph s5["Review wave, side by side"]
+    subgraph review["Review"]
+        direction LR
         breview["backend-reviewer"]
         freview["frontend-reviewer"]
         secure["security-auditor"]
-        bv1["business-validator 1"]
-        bv2["business-validator 2"]
+        bv["business-validator x2"]
+        ux["ux-reviewer"]
     end
 
-    ux["ux-reviewer"]
-    prr["pr-reviewer"]
+    subgraph ship["Ship"]
+        direction LR
+        prr["pr-reviewer"]
+    end
 
-    planner --> flows
-    planner --> contracts
-    contracts --> schema
-    flows --> screens
-    screens --> style1
-    schema --> server
-    contracts --> server
-    contracts --> client
-    style1 --> client
-    tests -.->|"failing tests first"| server
-    tests -.-> client
-    server --> qa
-    client --> qa
-    qa --> dead
-    qa --> refactor
-    dead --> breview
-    dead --> freview
-    refactor --> secure
-    refactor --> bv1
-    refactor --> bv2
-    breview -->|"fault: back to the builders"| server
-    freview -->|"fault"| client
-    bv1 --> ux
-    bv2 --> ux
-    ux --> prr
+    plan --> build --> check --> review --> ship
+    review -->|"fault"| build
 
     classDef agent fill:#b9d7ff,stroke:#1f4e8c,color:#000
-    class planner,flows,contracts,schema,screens,style1,server,client,tests,qa,dead,refactor,breview,freview,secure,bv1,bv2,ux,prr agent
+    class planner,flows,contracts,schema,screens,style1,server,client,tests,qa,dead,refactor,breview,freview,secure,bv,ux,prr agent
 ```
 
 ## 1. Whole run
