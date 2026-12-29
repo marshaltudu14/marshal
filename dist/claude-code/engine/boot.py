@@ -14,7 +14,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 
 HOOKS = ("guard", "stopcheck", "after-reset")
-INSTALLED_ONLY = ("init", "install", "session-start")
+INSTALLED_ONLY = ("init", "install", "session-start", "renew-pins")
 
 
 def _read(path: Path) -> str:

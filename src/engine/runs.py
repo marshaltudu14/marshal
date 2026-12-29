@@ -71,11 +71,7 @@ def _changes(version: str) -> list[str]:
             f"{version} for what is new."]
 
 
-def _pin(run: Path) -> None:
-    pinned = run / "pinned"
-    if pinned.exists():
-        return
-    half = run / "pinned.tmp"
+def _copy(half: Path) -> None:
     shutil.rmtree(half, ignore_errors=True)
     for part in PARTS:
         if (root() / part).is_dir():
@@ -84,7 +80,40 @@ def _pin(run: Path) -> None:
         if names.is_file():  # an unbuilt tree takes its names from name.json
             shutil.copy2(names, half / "name.json")
             break
-    half.replace(pinned)
+
+
+def _pin(run: Path) -> None:
+    pinned = run / "pinned"
+    if pinned.exists():
+        return
+    _copy(run / "pinned.tmp")
+    (run / "pinned.tmp").replace(pinned)
+
+
+def _swap(run: Path) -> None:
+    """Put the new copy where the old one was; the old one stays when that cannot be done."""
+    pinned, old = run / "pinned", run / "pinned.old"
+    shutil.rmtree(old, ignore_errors=True)
+    pinned.replace(old)
+    try:
+        (run / "pinned.tmp").replace(pinned)
+    except OSError:
+        old.replace(pinned)
+        raise
+    shutil.rmtree(old, ignore_errors=True)
+
+
+def repin(run: Path) -> str:
+    """Give an open run the installed package's copy; the version it had."""
+    before = read_json(run / "run.json", {}).get("version", "unknown")
+    version, tool = manifest()
+    try:
+        _copy(run / "pinned.tmp")
+        _swap(run)
+    finally:
+        shutil.rmtree(run / "pinned.tmp", ignore_errors=True)
+    write_json(run / "run.json", {"version": version, "tool": tool})
+    return before
 
 
 def start(home: Path, oid: str) -> list[str]:
@@ -105,5 +134,5 @@ def start(home: Path, oid: str) -> list[str]:
 
 
 def close(home: Path, oid: str) -> None:
-    for name in ("pinned", "pinned.tmp"):
+    for name in ("pinned", "pinned.tmp", "pinned.old"):
         shutil.rmtree(run_dir(home, oid) / name, ignore_errors=True)

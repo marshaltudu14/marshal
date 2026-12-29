@@ -40,6 +40,19 @@ Nothing to fill in. It reads your project and asks only what it cannot find.
 | A bug | `/marshal customers can book the same slot twice` | It takes the report through the same steps, scoped to the fault, and has the fix reviewed. |
 | Work under way, and you were away | `/marshal` | It says where the work stands and offers to carry on. |
 
+## Renewing a run's checks
+
+A run keeps the version it started with. To give the open runs of a project the installed version, type this
+yourself, in your own terminal, in the project folder:
+
+```
+git marshal-renew
+```
+
+It is the same in PowerShell, cmd, Git Bash and sh, and it names each run it renewed. After updating the
+plugin, start a session first. The command is there once a run has been started, or resumed, with a version
+that has it. Only you can run it: agents are refused, and so is anything that is not a terminal.
+
 ## How it works
 
 You are the founder or client: money, release and direction are yours. One agent is **the lead**. It plans,
@@ -69,8 +82,8 @@ in seven steps:
 - Honest reports: done, not done, not checked.
 - Everything in files, so the work survives a long or interrupted session.
 - Nothing switches a review or a gate off inside a run.
-- It works only when you call it. Outside a run no hook refuses or says anything, also in a repository where
-  others use it. To stop, say you leave the run.
+- It works only when you call it. Outside a run no hook says anything or refuses, also in a repository where
+  others use it; the one exception is an agent renewing a run's checks. To stop, say you leave the run.
 
 [All the rules, and what enforces each](docs/map.md).
 
