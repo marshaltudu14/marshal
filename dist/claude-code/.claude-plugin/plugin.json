@@ -1,7 +1,7 @@
 {
   "name": "marshal",
   "displayName": "MARSHAL",
-  "version": "0.1.8",
+  "version": "0.2.0",
   "description": "MARSHAL, a full dev team: Map, Ask, Require, Split, Hold, Audit, Learn. Orchestrate a feature, a larger change or a bug from idea to a reviewed result, and say where such work stands. Not for a one-line fix or a question.",
   "author": {
     "name": "MARSHAL"
