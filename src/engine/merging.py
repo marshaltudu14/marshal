@@ -11,6 +11,14 @@ from shellwords import _CD, GH_PR, mask, runs
 
 _MERGE = GH_PR + r"merge\b"
 _BY_API = re.compile(r"(?:-X\s*|--method[\s=])PUT\b", re.I)
+_TAKES_VALUE = {"-b", "--body", "-F", "--body-file", "-t", "--subject", "-R", "--repo", "-A", "--author-email",
+                "--match-head-commit"}
+
+
+def selector(words: list[str]) -> str:
+    """The pull request the words after `merge` name; "" for the current branch's."""
+    return next((w for i, w in enumerate(words)
+                 if not w.startswith("-") and not (i and words[i - 1] in _TAKES_VALUE)), "")
 
 
 def view(args: list[str], cwd: str) -> dict | None:
@@ -44,7 +52,8 @@ def merge_act(command: str, cwd: str, ask=None) -> str:
             continue
         rest = [w.strip("\"'") for w in re.findall(r"\"[^\"]*\"|'[^']*'|\S+", part[found.end():])]
         repo = re.findall(r"(?:-R|--repo)[\s=](\S+)", part)
-        args = [w for w in rest[:1] if not w.startswith("-")] + (["--repo", repo[0]] if repo else [])
+        named = selector(rest)
+        args = ([named] if named else []) + (["--repo", repo[0]] if repo else [])
         moved = _CD.findall(command[:hit.start()])
         where = cwd
         if moved:

@@ -45,9 +45,11 @@ the user is away.
    read again by **fresh readers**, who are not told what was found or that something was mended. Read again: the
    code reader's angles that had a fault or whose code the repair touched, and one business reader; **both**
    business readers when what people see or can do changed. Angles that were clean and untouched stay clean. **In
-   doubt whether it was touched, it was.** Back to 2.
-6. A later code change reopens the units it touches. The same part with faults in **three waves** is not patched
-   again: think it through anew (brief, plan, rebuild) and tell the user.
+   doubt whether it was touched, it was.** A page whose looks changed is pictured again first. Back to 2.
+6. A later code change reopens the units it touches. **The same part with faults in three waves in a row** is not
+   patched again. With the user there, think it through anew (brief, plan, rebuild) and tell them. **Unattended,
+   stop mending it:** list its open faults under the Board's "awaiting the user", mark the feature `parked` on its
+   Board row, tell the user, and go on only with what does not depend on it.
 7. **The crossing**, when all units of an area are green: one wave that plays whole days across them
    ([`review/brief.md`](review/brief.md)); repeated until green; a fault reopens only its units.
 

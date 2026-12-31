@@ -27,6 +27,29 @@ class Reviews(Case):
             self.ok(merging.merge_act(command, "", ask=lambda args, cwd: None), command + " needs a person")
         self.finish()
 
+    def test_a_merge_is_asked_about_the_pull_request_it_names(self):
+        for command, named in (("gh pr merge --squash feat/x", "feat/x"), ("gh pr merge feat/x --squash", "feat/x"),
+                               ("gh pr merge -t 'a title' feat/x", "feat/x"), ("gh pr merge -R o/r -d 7", "7")):
+            asked = []
+            merging.merge_act(command, "", ask=lambda args, cwd: asked.append(args))
+            self.ok(asked and asked[0][:1] == [named], command, asked)
+        self.finish()
+
+    def test_a_release_refusal_names_the_review_that_is_owed(self):
+        repo = Repo(self.base, "ow")
+        run = repo.init("ow")
+        repo.says("bind", "s", run, me=run)
+        repo.git("checkout", "-q", "-b", "feat/x")
+        repo.write("app.py", "b\n")
+        repo.commit("work")
+        repo.write(f"{FOLDER}/work/pay/feature.md", "# pay\n")
+        repo.says("rounds", "init", "pay", "--branch", "feat/x", me=run)
+        repo.git("checkout", "-q", "main")
+        out = repo.hook("Bash", "s", {"command": "git push origin main"})
+        self.has("held for the user's word", out, "needs the user's word")
+        self.has("and says what is owed", out, "review of pay is not finished")
+        self.finish()
+
     def test_waves_ledger_units_and_stop(self):
         repo = Repo(self.base, "rv", {"app.py": "a\nb\nc\nd\ne\nf\ng\nh\n", "docs/d.md": "d\n"})
         orch, says, git = repo.orch, repo.says, repo.git

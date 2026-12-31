@@ -71,9 +71,8 @@ def cmd_guard(args) -> None:
             refusal, reminder, show = brief_check(payload)
         refusal = refusal or pr_check(payload)
         if broke:
-            unchecked = hooklimit.refusal(broke)
-            hooklimit.settle(unchecked)
-            refusal = refusal or unchecked
+            refusal = refusal or hooklimit.refusal(broke)
+            hooklimit.settle(refusal)
         if refusal:
             _deny(refusal)
             return

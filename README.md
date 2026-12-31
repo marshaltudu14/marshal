@@ -161,8 +161,9 @@ in seven steps:
 
 - Honest reports: done, not done, not checked.
 - Everything in files, so the work survives a long or interrupted session.
-- Inside a run, only your own words lift a review or a gate. New work waits until the feature in hand is
-  reviewed until nothing is found, unless you say to start it now; you may also waive a review.
+- Inside a run, only your own words lift a refusal: of publishing, deploying and releasing, and of
+  `gh pr create` or `gh pr merge` while a review is owed. New work waits until the feature in hand is reviewed
+  until nothing is found, unless you say to start it now; you may also waive a review.
 - It works only when you call it. Outside a run no hook says anything or refuses, also in a repository where
   others use it. To stop, say you leave the run.
 
@@ -173,7 +174,7 @@ in seven steps:
 - Inside a run it holds the usual publishing, deploying and merging commands. It cannot hold what is done
   outside that session.
 - The rule is that nothing reaches the base unreviewed. The review gate catches obvious slips only: it reads
-  `gh pr create` and `gh pr merge`, typed plainly. The review gate does not check git merges or pushes; a push to
+  `gh pr create` and `gh pr merge` (GitHub's `gh` only), typed plainly. The review gate does not check git merges or pushes; a push to
   `main` still waits for your word.
 - A run sends many agents, so it uses far more of your model allowance than a single chat.
 - A plan can be committed to git for others to read. Claims between people on different computers are not

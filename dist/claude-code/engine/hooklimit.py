@@ -16,9 +16,11 @@ from pointers import ENFORCEMENT
 SECONDS = 7.0  # the tool gives a hook 10, and the launcher takes its share of them
 _EVENTS = {"guard": "PreToolUse", "stopcheck": "Stop", "session-start": "SessionStart", "after-reset": "SessionStart"}
 _WORDS = {
-    "PreToolUse": "this step was not checked, because the check did not finish.",
-    "Stop": "the check for open work did not finish, so this turn was not checked.",
-    "SessionStart": "the start of this session was not checked.",
+    "PreToolUse": "this step was not checked, because the check did not finish. If it removes, closes or ships "
+                  "something, look at what it did, and run `orch state`.",
+    "Stop": "the check for open work did not finish, so this turn was not checked. Run `orch state` to see what "
+            "is open.",
+    "SessionStart": "the start of this session was not checked. Run `orch state` before going on.",
 }
 
 

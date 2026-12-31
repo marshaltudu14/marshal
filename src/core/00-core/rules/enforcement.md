@@ -96,7 +96,9 @@ current, cleanup of dead code, the order of merges.
 - A paused, parked or queued feature (its row on the Board says so) and a run whose `NOW:` begins with
   `HOLD` or `PAUSED` are not unfinished work.
 - A call that could not be checked, the check being too slow or broken, goes through and says so; one that would
-  publish, deploy, release, push to a release branch or merge a pull request is refused instead: run it again.
+  publish, deploy, release, push to a release branch, merge a pull request or renew a run's copy is refused
+  instead: run it again.
+- A release refused while a review is not finished names the feature: say it when you ask for the word.
 
 ## Where the tool cannot refuse
 

@@ -196,7 +196,8 @@ flowchart TD
     verify --> faults{"Faults?"}
     faults -->|"yes"| third{"Same part,<br/>third wave?"}
     third -->|"no"| mend["Mend all together<br/>backend-implementer, frontend-builder"]
-    third -->|"yes"| rethink["Think it anew: brief, plan,<br/>rebuild, tell you"]
+    third -->|"yes, you are there"| rethink["Think it anew: brief, plan,<br/>rebuild, tell you"]
+    third -->|"yes, unattended"| stopped["Stop mending it,<br/>record it, tell you"]
     mend -->|"new readers, not told<br/>what was found"| units
     rethink --> units
     faults -->|"no"| green["Units green"]

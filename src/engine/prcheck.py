@@ -8,6 +8,7 @@ import re
 import gitfiles
 from allowing import log, take_allow, want
 from layout import norm
+from merging import selector
 from pointers import ENFORCEMENT, doc
 from repo import git, root
 from rounds import rounds_verdict
@@ -47,12 +48,9 @@ def pr_check(payload: dict) -> str | None:
             elif word.startswith("--head="):
                 branch = word[7:]
         if hit.group(1) == "merge":
-            takes_value = {"-b", "--body", "-F", "--body-file", "-t", "--subject",
-                           "-R", "--repo", "-A", "--author-email", "--match-head-commit"}
-            plain = [w for i, w in enumerate(words) if not w.startswith("-")
-                     and not (i and words[i - 1] in takes_value)]
-            if plain:
-                branch = plain[0]
+            named = selector(words)
+            if named:
+                branch = named
                 if re.match(r"^(#?\d+|https?://.*)$", branch):
                     return (f"The review wave is checked by branch, and this merge gives a number or an address: "
                             f"name the branch instead. Read {doc(ENFORCEMENT)}")

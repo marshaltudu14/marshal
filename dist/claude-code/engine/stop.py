@@ -171,8 +171,8 @@ def cmd_stopcheck(args) -> None:
                               f"{TITLE}: {len(unticked)} task(s) still open, but the "
                               f"continue-hook ceiling ({limit} stops with no task "
                               f"ticked) was reached, so it is standing down rather than looping. "
-                              f"Read {doc('RESUME.md')}. The hook re-arms by itself as soon as a "
-                              f"task is ticked."}))
+                              f"Ask it to go on, or to show what is open. Read {doc('RESUME.md')}. The hook "
+                              f"re-arms by itself as soon as a task is ticked."}))
             return
 
         state.write_text(f"{count + 1}:{len(unticked)}:{ticked}", encoding="utf-8")

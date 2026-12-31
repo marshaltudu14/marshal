@@ -13,11 +13,16 @@ A crashed session cleans nothing, so peers do it. `orch reap` judges each sessio
 
 | Heartbeat | Work | State | Do |
 |---|---|---|---|
-| fresh | unmerged | `LIVE` | leave |
+| fresh | unmerged, or merged with its run in use | `LIVE` | leave |
 | fresh | merged or gone | `LEAKED` | ask the owner to sweep |
+| old | merged or gone, its run in use | `HELD` | leave; see below |
 | old | merged or gone | `DEAD` | `--apply` reaps |
 | old | unmerged | `ORPHANED` | never delete; ask the user |
+| old | cannot be told | `UNCLEAR` | check the branch by hand first |
 | none | any | `LEGACY` | treat as live; never reap |
+
+A run is in use while it has an open feature or its Board changed in the last seven days. When a `HELD` run's
+owner is gone for good, ask the user; on their word, `ORCH_ID=<its id> orch sweep`.
 
 - Run it at §0.5 and at each integration point; `--apply` when sure of the base you pass.
 - An old shared notes file of an earlier scheme may hold intent nobody received: resend it through the

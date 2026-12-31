@@ -41,7 +41,7 @@ everything in the run folder is **deleted**.
 | What | Kept until | Then, at |
 |---|---|---|
 | Agent briefs and reports | the work they led to is read, checked and committed; what is owed moves to the milestone, plan or board first | deleted at the commit |
-| Pictures, logs, test output | they live in the session's scratch folder; in the run folder only while a finding needs them | deleted: unit reviewed green, or fault mended |
+| Pictures, logs, test output | they live in the session's scratch folder; in the run folder only while a finding needs them | deleted: unit reviewed green; outside a review, fault mended |
 | A committed milestone file | its range is committed and the rest of the plan is cut anew; one plan row keeps the range | closed at reground |
 | Business briefs | one file per decision, replaced in place; what holds for good moves to the product document or a ruling | closed at the feature's merge |
 | Notes for the user | what is still to be told or still valid | deleted when told and built |

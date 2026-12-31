@@ -37,7 +37,11 @@ def judge(payload: dict, state: dict, facts: Facts, said: dict) -> tuple[str, st
     if command:
         what = release_act(command, cwd, facts)
         if what:
-            return "release", f"This is {what}, which needs the user's word. Read {doc(ENFORCEMENT)}", []
+            owed = [d.name for d in facts.features() if facts.wave_owed(d.name)]
+            review = (f" The review of {', '.join(owed)} is not finished: say so when you ask."
+                      if owed else "")
+            return "release", (f"This is {what}, which needs the user's word.{review} "
+                               f"Read {doc(ENFORCEMENT)}"), []
         named = script_edits(command, cwd, facts)
         if 0 < len(named) < MANY_FILES:
             shown = ", ".join(os.path.basename(p) for p in named[:4])

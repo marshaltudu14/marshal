@@ -35,6 +35,7 @@ class Limit(Case):
             said = json.loads(out)
             self.ok(code == 0, f"{command} exits cleanly", code)
             self.has(f"{command} says it did not check", said["systemMessage"], "not checked")
+            self.has(f"{command} says what to do, not only where to read", said["systemMessage"], "orch state")
             self.ok(said.get("hookSpecificOutput", {}).get("hookEventName") == event,
                     f"{command} speaks to the agent where it can", out)
             self.ok("decision" not in said and "permissionDecision" not in out, f"{command} blocks nothing", out)

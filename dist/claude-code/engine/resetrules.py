@@ -43,7 +43,7 @@ def unread(tool: str, call: dict, command: str, cwd: str, state: dict, facts: Fa
     if not missing:
         return ""
     return (f"The context was compacted and these were not read since: {', '.join(missing)}. "
-            f"Read them, and {doc('01-protocol/sop-7-context-compaction.md')}")
+            f"Read them; what to do after a reset is in {doc('RESUME.md')}")
 def step_owed(tool: str, call: dict, command: str, cwd: str, state: dict, facts: Facts,
               closes: bool) -> tuple[str, str]:
     """(the step's file, "costly" or "plain") when an act of the step comes before its file."""
