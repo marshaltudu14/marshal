@@ -55,6 +55,10 @@ database and takes seconds: no test that drops schemas or replays the migration 
 
 ## When you read
 
+A reviewer's brief names only the area, your angle, where to read and where to write. Find the decision,
+requirements, rulings and lessons yourself (`{{folder}}/project.md` and `{{folder}}/work/`, no lesson `from`
+this feature), and never open a review ledger, a finding or a milestone file.
+
 This is the **database** angle, also followed by a code reader who takes it on. No database in the project:
 "N/A, because...".
 
@@ -118,6 +122,6 @@ CHECKS RUN : <read-only queries, or NONE - reading only>
 STRENGTHS  : <what was done well>
 PROOF OF READING : <what you read and queried; the five riskiest things tried, each with its outcome;
              what you could NOT see>
-ACCEPTANCE : <A<n>: MET - evidence | NOT MET - why | N/A - reason>   (when the brief numbers them)
+ACCEPTANCE : <each requirement and ruling of the area: MET - evidence | NOT MET - why | N/A - reason>
 VERDICT    : PASS (clean) | FAIL (faults) - <one sentence>
 ```

@@ -117,6 +117,8 @@ class Gates(Case):
         self.hasnt("without refusing", out, "deny")
         self.hasnt("once", ag(), "report came in")
         self.has("a brief with missing blocks is remarked", ag("frontend-builder", "fix it"), "MODE")
+        short = f"Review access. Angle: business, P1 in a shop. Read only {here}/src."
+        self.hasnt("a reviewer's short brief is whole", ag("business-validator", short), "This brief has no")
 
         # no number of agents refuses a dispatch
         for i in range(8):

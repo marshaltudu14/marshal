@@ -22,8 +22,8 @@ part-of: orchestrate
    resolved. The product document is already on the branch. A rebase that brought schema or data access
    changes re-earns the walk and scale records.
 4. Required pipeline checks must pass on the current head; red is blocking; never merge to make one run.
-5. **`pr-reviewer`**: number, branches, repository path, product and convention documents, summary,
-   milestone ranges. It reads what no unit reader could: seams between units, order of migrations, checks,
+5. **`pr-reviewer`**, with [the reviewer's brief](../05-stages/review-rounds.md): the pull request's number,
+   branches, repository path, where to write. It reads what no unit reader could: seams between units, order of migrations, checks,
    description. It never merges.
 6. **`§14` You decide.** Spot-check its findings. `RED` or your own doubt: mend in small slices, push, review
    again; a repair reopens the units it touched ([`../05-stages/review-rounds.md`](../05-stages/review-rounds.md)).

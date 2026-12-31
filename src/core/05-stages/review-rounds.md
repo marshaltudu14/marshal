@@ -15,6 +15,9 @@ part-of: orchestrate
 A feature is **complete** when every unit and the crossing are **green**: a wave of fresh readers found
 nothing. Until then it is "written and checked", never "complete", "done" or "ready".
 
+**Built and checked, a feature is reviewed, mended and reviewed again until green.** The next feature or new
+work waits for that, unless the user says otherwise.
+
 ## One wave, repeated until it finds nothing
 
 1. A wave reads **every angle** of a unit: backend, database, security, scalability, every client's code,
@@ -69,10 +72,8 @@ again.
 | One code reader | server side, database (integrity, rights, order of migrations, query plans at the largest real size), security, scalability, the code of every client | `backend-reviewer`, or `frontend-reviewer` when the unit is mostly screens |
 | Two business readers, with different points of view | the business of it, and the screens in pictures, as the people who use them | `business-validator` |
 
-- The brief of the code reader names every angle and the definition file to open for each neighboring one
-  (`database-migration-architect`, `security-auditor`, `architect-tech-lead`, `frontend-reviewer`,
-  `ux-reviewer`). **Each angle is reported separately with its own proof; an angle without proof was not
-  read.**
+- The code reader takes every code angle of the unit. **Each angle is reported separately with its own proof;
+  an angle without proof was not read.**
 - **Security has a reader of its own** (`security-auditor`) where the unit touches sign-in, rights, money,
   personal data, files or people from outside. Elsewhere it is one of the code reader's angles.
 - An angle the feature does not have is written `N/A, because…`. Business and security never are.
@@ -86,25 +87,27 @@ The business readers, from three points of view:
 
 Each is put into a **named organization**, unlike the others in sector, size and country (from the project
 facts; else choose: a shop, a school, a plant with shifts, a clinic, a firm of thousands in several
-countries). What they owe: the `business-validator` definition. The extra readers each kind of the project
-names (`readers` in its `kind.json`) join the wave.
+countries). The extra readers each kind of the project names (`readers` in its `kind.json`) join the wave.
 Two who disagree are not averaged: decide by the better-proven working day and write a brief.
 
-## What the wave covers beyond the angles
+## The reviewer's brief
 
-Share these in the briefs:
+It holds only:
 
-- every part against its promise;
-- the journeys across parts, roles and devices, begun at the **end** of each;
-- trying to break it: two at once, twice, too late, too many, taken back, no connection, wrong person,
-  old data.
+- the **area** to review, as a name ("access"): the unit, the crossing or the pull request;
+- the reader's **angle** or angles: backend, database, frontend, security, UI/UX, business;
+- for a business reader, **who they are**: the seat and the organization;
+- the practical basics: **where** (the tree, and the pictures or running product), **read only**, **where to
+  write**.
+
+No checklist, no hint what or how to look, no file or page lists, no earlier findings. How to review is in the
+reader's definition; the rest the reader finds in the project.
 
 ## The crossing
 
 When all units of an area are green, one wave plays whole days **across** them: two business readers (P3 is
 always one; P1 and P2 take turns) and one `ux-reviewer` who looks at all pages of the area side by side for
-one look and one language. A plan that was simulated ([`simulate.md`](simulate.md)) has its cases played here
-on the real screens. Repeated until green. A fault there reopens only the units it lies in.
+one look and one language. A simulated plan ([`simulate.md`](simulate.md)) has its cases played here. Repeated until green; a fault reopens only its units.
 
 ## What a clean reader owes
 
@@ -124,12 +127,9 @@ What they read and played · the riskiest five things they tried, each with its 
 - Read every report, see each finding in the code or try it, record it, and name wrong findings with the
   reason.
 - Each finding: [lessons](../01-protocol/sop-11-lessons.md).
-- Readers may work while others write **other** features,
-  never while somebody writes in the feature they read.
+- Readers never work while somebody writes in the feature they read.
 - The user changes their mind during a wave: judge it first. If it touches the unit being read, let the readers
   finish, keep what still holds, change, and read the unit again; other units go on.
-- Give readers the pictures of the look (every surface and size, light and dark), the brief, `business.md`
-  and `requirements.md` in full, the pages, help texts, messages and prices; never earlier findings.
 - A removal, or a larger change or addition, that a reader proposes: you decide, tell the user in your next
   message with the example, and build it
   ([`../00-core/rules/business-authority.md`](../00-core/rules/business-authority.md)).
@@ -137,8 +137,8 @@ What they read and played · the riskiest five things they tried, each with its 
 ## Finished work that was never reviewed
 
 Such work is only "written and checked". List those features in the order a customer meets them, one
-ledger each, reviewed the same way, several at once. Commit in small topics as
-read; committed is not complete.
+ledger each, one after another unless the user says otherwise. Commit in small topics as read; committed is
+not complete.
 
 ## Recorded and enforced
 

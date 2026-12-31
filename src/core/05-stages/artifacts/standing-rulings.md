@@ -32,7 +32,8 @@ enforced: none yet
 
 1. Write the file **before the next dispatch**; announce it with `orch decide`
    ([`../../02-coordination/decisions-and-contracts.md`](../../02-coordination/decisions-and-contracts.md)).
-2. Every build and review brief quotes the rulings that match; the report ticks each with evidence.
+2. Every build brief quotes the rulings that match, and a reviewer looks them up itself; the report ticks
+   each with evidence.
 3. A ruling added after screens exist gets one sweep slice over its whole class.
 4. A QA `RULING-MISS` asks why it was not a guard: add one in the fix or record why it cannot be.
 5. At reground retire (`state: done`) and tighten. At closeout the rulings in force are listed in the final

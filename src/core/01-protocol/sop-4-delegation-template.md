@@ -12,7 +12,8 @@ part-of: orchestrate
 > brief exists ([`sop-10-business-brief.md`](sop-10-business-brief.md)).
 
 An agent starts with no memory. Its prompt is complete in itself and holds only what its job needs. All
-eleven blocks, in this order; a prompt missing one is not sent. A builder with no brief that names no
+eleven blocks, in this order; a prompt missing one is not sent. A reviewer is the exception and gets only
+[the reviewer's brief](../05-stages/review-rounds.md), none of these blocks. A builder with no brief that names no
 decision and mends nothing is refused by the hook; the other blocks are only remarked on.
 
 **0. MODE.** `MODE: DETAILED` or `MODE: QUICK` ([`../04-modes/README.md`](../04-modes/README.md)), never
@@ -34,11 +35,11 @@ No other agent gets a live surface or opens a browser or device.
 ones you know apply. Add at most three from `orch skills --agent <name>`, with their paths: the agent reads
 only those, and the project's own win ([`sop-12-skills.md`](sop-12-skills.md)).
 
-**The kinds.** Every plan, build, read and walk brief carries the paths of the project's `kinds/<id>/kind.json`
-files; a code reader's brief also the definitions of the agents whose angles it reads.
+**The kinds.** Every plan, build and walk brief carries the paths of the project's `kinds/<id>/kind.json`
+files.
 
 **3. BUSINESS CONTEXT.** First the business brief of what this delivers, pasted whole between its `<brief>`
-tags (a fix, check or review says `SERVES: BB-<nn>` or `NO DECISION: <why nobody notices>` instead). Then: "Work from this brief, not from
+tags (a fix or check says `SERVES: BB-<nn>` or `NO DECISION: <why nobody notices>` instead). Then: "Work from this brief, not from
 what the code does today. The code tells you the cost of a change, never what is right. If a choice a person
 would notice is not settled here, stop and ask, with your recommendation and an example. If something you are
 asked to build or keep serves nobody in the brief, say so before building it." Then the excerpts of the
@@ -66,7 +67,6 @@ than a fragment.
 supersede, with its tests, fixtures, exports, imports, types, styles and dead conditions; never comment out,
 rename `old`, or mark. What you cannot prove unreachable, report. Never delete a migration or database
 object. List every new file and deletion." Planners: name the new files and all that is superseded.
-Reviewers: a grown file and every dead-code survivor are faults.
 **Screens, on every surface**, add: "`PP1` Build only from the shared parts of the project's page-pattern rules,
 copied from the reference page named there; a missing part is changed in the shared part or asked for, never
 drawn again in the page." "`PP2` The look it replaces, and every part that did the same job, is deleted."
@@ -78,13 +78,12 @@ internal status words or implementation words."
   server), once when done and once after mending, one command at a time with one worker. No type check, lint,
   guards, server, browser or device. End with `FOR YOU TO RUN`: exact commands and files for the batch check."
 - Planners: run no tests; hand back the test plan.
-- Reviewers: read, do not run; to confirm a finding, run the single most targeted thing and say so.
 - `qa-technical-validator`: driving the running app is its instrument and mandatory.
 
 **9. STANDING RULES.** Paste from [`../06-team/delegation-craft.md`](../06-team/delegation-craft.md).
 
 **10. RETURN FORMAT.** The block of the agent's role ([`sop-5-return-formats.md`](sop-5-return-formats.md)):
-"Return exactly these fields, in this order." Every build and review return has `ACCEPTANCE`, one line per
+"Return exactly these fields, in this order." Every build return has `ACCEPTANCE`, one line per
 `A` and per quoted ruling or row: `MET (evidence)`, `NOT MET (why)` or `N/A (reason)`.
 
 ## Before sending

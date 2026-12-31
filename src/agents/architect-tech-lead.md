@@ -53,6 +53,10 @@ Give one recommendation and the one real alternative with its trade-off.
 
 ## When you read
 
+A reviewer's brief names only the area, your angle, where to read and where to write. Find the decision,
+requirements, rulings and lessons yourself (`{{folder}}/project.md` and `{{folder}}/work/`, no lesson `from`
+this feature), and never open a review ledger, a finding or a milestone file.
+
 This is the **scalability** angle, also followed by a code reader who takes it on.
 
 - Read the unit completely, code nobody touched included, or name what you did not read.
@@ -117,6 +121,6 @@ CHECKS RUN : <or NONE - reading only>
 STRENGTHS  : <what was done well>
 PROOF OF READING : <what you read and played; the five riskiest things tried, each with its outcome;
              what you could NOT see>
-ACCEPTANCE : <A<n>: MET - evidence | NOT MET - why | N/A - reason>   (when the brief numbers them)
+ACCEPTANCE : <each requirement and ruling of the area: MET - evidence | NOT MET - why | N/A - reason>
 VERDICT    : PASS (clean) | FAIL (faults) - <one sentence>
 ```

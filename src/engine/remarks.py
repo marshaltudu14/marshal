@@ -24,8 +24,11 @@ def remarks(tool: str, call: dict, command: str, cwd: str, state: dict, facts: F
         prompt = str(call.get("prompt") or "")
         kind = bare(call.get("subagent_type"))
         if kind in BUILDERS | READERS:
-            lost = [n for n, p in (("MODE", r"\bMODE\s*:"), ("the tree", r"[A-Za-z]:[\\/]|(?<!\w)/\w+/"),
-                                   ("RETURN FORMAT", r"(?i)\breturn\b")) if not re.search(p, prompt)]
+            needed = (("MODE", r"\bMODE\s*:"), ("the tree", r"[A-Za-z]:[\\/]|(?<!\w)/\w+/"),
+                      ("RETURN FORMAT", r"(?i)\breturn\b"))
+            if kind in READERS:  # a reviewer's brief holds no blocks; only where to read is basic
+                needed = needed[1:2]
+            lost = [n for n, p in needed if not re.search(p, prompt)]
             if lost:
                 out.append(("blocks", ",".join(lost), f"This brief has no {', '.join(lost)} "
                             "(sop-4-delegation-template.md)."))

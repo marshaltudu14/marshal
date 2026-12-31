@@ -57,7 +57,7 @@ setup once. A one-line fix goes the way of the steps too.
 4. **Never trust a report.** Check the diff yourself. `00-core/rules/delegation-and-verification.md`
 5. **Code first, one check and one look at the end of the batch;** nobody runs the full suite here.
    `05-stages/batch-build-and-check.md`
-6. **A feature is complete, and its pull request opens, only after a green review wave.**
+6. **A feature is complete, and its pull request opens, only after a green review wave;** new work waits.
    `05-stages/review-rounds.md`
 7. **One milestone is a commit range and one requirements document is one pull request.**
    `05-stages/artifacts/plan-file.md`
@@ -149,7 +149,7 @@ First request (empty here: the words after the command):
 
 > $ARGUMENTS
 
-It seeds the first feature. More may come at any time; each begins at §1.5, and you decide at §5 whether it
-runs now in its own tree or waits behind one it collides with. Later words enter the
+It seeds the first feature. More may come at any time; each begins at §1.5 once the one in hand is green, or
+at once if the user says so (§5: where it runs). Later words enter the
 plan at the level they change (BRD, PRD, milestones, tasks), resetting what they invalidate. Run to
 completion: every feature reviewed green, merged and torn down.

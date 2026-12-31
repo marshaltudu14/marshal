@@ -2,13 +2,14 @@
 id: 01-protocol/returns/review-audit
 title: "Return format: readers, auditors, QA and pull request review"
 sections: []
-read-when: "Writing block 10 for a reader or walker, and when its findings come back."
+read-when: "Writing block 10 for a walker, and when findings of a reader or walker come back."
 part-of: orchestrate
 ---
 
 # Return: reading and walking
 
-> **Read when:** Writing block 10 for a reader or walker, and when its findings come back.
+> **Read when:** Writing block 10 for a walker, and when findings of a reader or walker come back. A reader's
+> return is in its own definition.
 
 They report and change nothing.
 

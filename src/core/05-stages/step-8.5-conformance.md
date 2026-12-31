@@ -23,16 +23,9 @@ slice's line in the milestone file; the agent brief and report go once committed
 
 ## Once per milestone
 
-The conformance table (every matrix cell, journey step, ruling, acceptance line and screen-data row with its
-enforcing code and test) is filled by the code reader of the review wave
-([`review-rounds.md`](review-rounds.md)) or, where a milestone gets no wave of its own, by
-`backend-reviewer` and `frontend-reviewer` reading only:
-
-```
-ITEM | MET / GAP / UNVERIFIABLE | file:line or test | note
-```
-
-`MET` without a place is `UNVERIFIABLE`. Every gap is mended in this milestone; an unverifiable item gets a
+The conformance table is the `ACCEPTANCE` of the code reader of the review wave
+([`review-rounds.md`](review-rounds.md)) or, where a milestone gets no wave of its own, of
+`backend-reviewer` and `frontend-reviewer`. Every gap is mended in this milestone; an unverifiable item gets a
 test or is walked by hand.
 
 **Done when** no `GAP` is open.

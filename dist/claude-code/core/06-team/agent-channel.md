@@ -24,6 +24,8 @@ ORCH_ID=<PARENT>.<SLICE> <orch> drain > /dev/null
 
 ## The wave block, pasted into every prompt of the wave
 
+Never into a reviewer's brief.
+
 ```
 CONCURRENT WAVE: you are one of these agents, running now in this tree:
   <slice> <task> owns <paths>     (one line each; mark "you")

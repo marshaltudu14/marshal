@@ -32,7 +32,7 @@ I'D PICK : <recommendation and why>
 MEANWHILE: <what keeps running>
 ```
 
-Ask with the asking tool. One blocked feature is parked with its question and the rest goes on; collect
+Ask with the asking tool. What is blocked is parked with its question and the rest of the feature goes on; collect
 questions and ask them together.
 
 ## The stop hook
