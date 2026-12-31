@@ -25,5 +25,4 @@ NOT READ : none | <your parts you did not read, and why>
 NOT SEEN : none | <what nobody here could see: no pictures, no device, no live data>
 ```
 
-`NOT READ` counts only as the single word `none`, with nothing after it. So never write `none` for a part of
-yours that you skimmed or did not open.
+Never write `none` under `NOT READ` for a part of yours that you skimmed or did not open.

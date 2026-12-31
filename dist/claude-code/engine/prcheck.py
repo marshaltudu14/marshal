@@ -9,13 +9,12 @@ import gitfiles
 from allowing import log, take_allow, want
 from layout import norm
 from pointers import ENFORCEMENT, doc
-from repo import common_dir, git, root
+from repo import git, root
 from rounds import rounds_verdict
 from sessions import sid_file
-from shellwords import gh_calls
 
-_VALUED = {"-b", "--body", "-F", "--body-file", "-t", "--subject", "-R", "--repo", "-A", "--author-email",
-           "--match-head-commit"}
+PR_COMMAND = re.compile(
+    r"(?:^|[;&|({\n])\s*(?:\w+=\S*\s+)*gh(?:\.exe)?\s+pr\s+(create|merge)\b")
 
 
 def pr_check(payload: dict) -> str | None:
@@ -23,24 +22,35 @@ def pr_check(payload: dict) -> str | None:
     if payload.get("tool_name") not in ("Bash", "PowerShell"):
         return None
     command = str((payload.get("tool_input") or {}).get("command") or "")
-    calls = [(args, where) for args, where in gh_calls(command, str(payload.get("cwd") or ""))
-             if args[:2] in (["pr", "create"], ["pr", "merge"])]
-    if not calls:
+    if "gh" not in command or " pr " not in command:
         return None
-    own = common_dir()  # before any directory is entered: only the run's repository is held
-    for args, where in calls:
+    masked = re.sub(r"<<-?\s*['\"]?(\w+)['\"]?.*?^\s*\1\s*$|'[^']*'|\"(?:\\.|[^\"\\])*\"",
+                    lambda m: "_" * len(m.group(0)), command, flags=re.S | re.M)
+    for hit in PR_COMMAND.finditer(masked):
+        end = re.search(r"[;&|\n)]", masked[hit.end():])
+        args = command[hit.end():hit.end() + end.start() if end else len(command)]
+        words = re.findall(r"\"[^\"]*\"|'[^']*'|\S+", args)
+        words = [w.strip("\"'") for w in words]
+        moved = re.findall(r"(?:^|[;&|\n])\s*(?:cd|Set-Location)\s+(\"[^\"]+\"|'[^']+'|[^\s;&|]+)",
+                           command[:hit.start()])
+        where = payload.get("cwd") or os.getcwd()
+        if moved:
+            target = moved[-1].strip("\"'")
+            target = re.sub(r"^/([A-Za-z])/", r"\1:/", target) if os.name == "nt" else target
+            where = os.path.join(where, target)
         if os.path.isdir(where):
-            if gitfiles.common(where) != own:
-                continue
             os.chdir(where)
-        words, branch = args[2:], ""
+        branch = ""
         for i, word in enumerate(words):
             if word in ("--head", "-H") and i + 1 < len(words):
                 branch = words[i + 1]
             elif word.startswith("--head="):
                 branch = word[7:]
-        if args[1] == "merge":
-            plain = [w for i, w in enumerate(words) if not w.startswith("-") and not (i and words[i - 1] in _VALUED)]
+        if hit.group(1) == "merge":
+            takes_value = {"-b", "--body", "-F", "--body-file", "-t", "--subject",
+                           "-R", "--repo", "-A", "--author-email", "--match-head-commit"}
+            plain = [w for i, w in enumerate(words) if not w.startswith("-")
+                     and not (i and words[i - 1] in takes_value)]
             if plain:
                 branch = plain[0]
                 if re.match(r"^(#?\d+|https?://.*)$", branch):

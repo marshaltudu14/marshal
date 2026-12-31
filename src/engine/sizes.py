@@ -14,12 +14,12 @@ REFUSED_AT = 1.5  # times the limit
 
 ARTIFACTS = "05-stages/artifacts/00-overview.md"
 
-# A review report and a finding have no limit: each is written whole.
-_PATTERNS = (("board", r"private/runs/[^/]+/board\.md"),
+_PATTERNS = (("board", r"private/runs/[^/]+/board\.md"), ("agentReport", r"private/runs/[^/]+/agents/.+\.md"),
              ("projectFacts", r"project\.md"), ("brief", r"work/briefs/[^/]+\.md"),
              ("requirement", r"work/[^/]+/feature\.md"), ("plan", r"work/[^/]+/plan\.md"),
              ("milestone", r"work/[^/]+/milestones/[^/]+\.md"),
-             ("skill", r"skills/[^/]+/skill\.md"), ("lesson", r"(?:work|private)/lessons/[^/]+\.md"))
+             ("skill", r"skills/[^/]+/skill\.md"), ("lesson", r"(?:work|private)/lessons/[^/]+\.md"),
+             ("finding",r"(?:work/[^/]+/reviews|private/findings/[^/]+)/(?!ledger\.md|[^/]*-wave-)[^/]+\.md"))
 
 
 def limit_key(path: str, facts: Facts) -> str:

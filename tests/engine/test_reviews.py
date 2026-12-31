@@ -9,6 +9,8 @@ from harness import FOLDER, Case, Repo, Transcript, posix
 
 import merging
 
+ALL = "backend database frontend security scalability P1-shop P2-school P3-factory"
+
 
 class Reviews(Case):
     def test_waves_ledger_units_and_stop(self):
@@ -29,8 +31,8 @@ class Reviews(Case):
         def pr(command, tool="Bash", cwd=None):
             return repo.hook(tool, "s", {"command": command}, **({"cwd": cwd} if cwd else {}))
 
-        def record(feature, *args):
-            return orch("rounds", "record", feature, *args)
+        def record(feature, *args, readers=ALL):
+            return orch("rounds", "record", feature, "--readers", readers, *args)
 
         out = pr("gh pr create --fill")
         self.has("a branch without a ledger is refused", out, '"deny"')
@@ -43,10 +45,16 @@ class Reviews(Case):
         out = pr("gh pr create --fill")
         self.has("no wave is refused", out, "needs a green review wave")
         self.has("names the file", out, "ledger.md")
+        self.ok(record("pay", "--clean", readers="backend security P1-shop")[0] != 0,
+                "a green wave with one business reader is refused")
+        self.ok(record("pay", "--clean", readers="backend P1-shop P2-school")[0] != 0,
+                "a green wave without security is refused")
+        self.ok(record("pay", "--clean", "--carried", "security P2-school", readers="backend P1-shop")[0] != 0,
+                "the first wave carries nothing over")
         record("pay", "--clean")
         self.hasnt("one green wave is allowed", pr("gh pr create --fill"), "deny")
         self.hasnt("merge is allowed by branch name", pr("gh pr merge feat/pay --merge"), "deny")
-        self.has("merge by number asks for the branch", pr("gh pr merge 12"), "checked by branch")
+        self.has("merge by number asks for the branch", pr("gh pr merge 12"), "name the branch")
         with open(repo.path / "docs/d.md", "a", encoding="utf-8") as fh:
             fh.write("more\n")
         repo.commit("docs")
@@ -66,14 +74,22 @@ class Reviews(Case):
         record("pay", "--clean")
         record("pay", "--faults", "2")
         self.has("a fault opens the review again", says("rounds", "show", "pay"), "needs a green review wave")
-        record("pay", "--clean")
-        self.has("a clean wave after a repair is green", says("rounds", "show", "pay"), "pay: green")
+        self.ok(record("pay", "--clean", "--carried", "security P1 P2", readers="backend")[0] != 0,
+                "a wave after a repair has a fresh business reader")
+        record("pay", "--clean", "--carried", "security P2-school", readers="backend P1-shop")
+        self.has("a wave of some angles is green with the rest carried over",
+                 says("rounds", "show", "pay"), "pay: green")
+        waves = "".join(p.read_text(encoding="utf-8") for p in (repo.path / ledger).parent.glob("*-wave-*.md"))
+        self.has("the ledger names what was carried over", waves, "carried: security P2-school")
         says("rounds", "reset", "pay", "owner found a fault")
         self.has("a fault outside a wave opens it as well",
                  says("rounds", "show", "pay"), "needs a green review wave")
+        record("pay", "--clean", "--milestone", "M01")
+        self.has("a milestone wave does not count for the feature",
+                 says("rounds", "show", "pay"), "needs a green review wave")
         repo.replace(ledger, "Kind: feature", "Kind: repair - production stopped")
-        record("pay", "--clean")
-        self.hasnt("a single repair is green the same way", pr("gh pr create --fill"), "deny")
+        record("pay", "--clean", readers="backend")
+        self.hasnt("a single repair names only the angles it touches", pr("gh pr create --fill"), "deny")
         repo.replace(ledger, "Kind: repair - production stopped", "Kind: feature")
         repo.replace(ledger, "Waiver: none", "Waiver: owner said ship it, 2001-01-01")
         self.hasnt("a recorded owner decision is allowed", pr("gh pr create --fill"), "deny")
@@ -105,7 +121,9 @@ class Reviews(Case):
         for unit in ("invite", "roles"):
             record("big", "--unit", unit, "--clean")
         self.has("green units without the crossing are refused", pr("gh pr create --fill"), "crossing")
-        record("big", "--unit", "crossing", "--clean")
+        self.ok(record("big", "--unit", "crossing", "--clean", readers="P1-a")[0] != 0,
+                "the crossing has two business readers")
+        record("big", "--unit", "crossing", "--clean", readers="P1-a P3-c ux")
         self.hasnt("green units and crossing are allowed", pr("gh pr create --fill"), "deny")
         repo.write("inv/a.py", "1\n2\n")
         repo.commit("fix")
@@ -116,10 +134,10 @@ class Reviews(Case):
         repo.write("shared/s.py", "1\n2\n")
         repo.commit("shared")
         self.has("shared code reopens every unit that holds it", says("rounds", "show", "big"), "roles open")
-        self.ok(record("big", "--unit", "crossing", "--faults", "1")[0] != 0,
+        self.ok(record("big", "--unit", "crossing", "--faults", "1", readers="P1-a P3-b")[0] != 0,
                 "a fault in the crossing names its units")
         record("big", "--unit", "roles", "--clean")
-        record("big", "--unit", "crossing,roles", "--faults", "1")
+        record("big", "--unit", "crossing,roles", "--faults", "1", readers="P1-a P3-b")
         self.has("a crossing fault reopens its unit", says("rounds", "show", "big"), "roles open")
         repo.write("orphan.py", "1\n")
         git("add", "orphan.py")

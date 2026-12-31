@@ -16,7 +16,6 @@ from names import TITLE
 from prcheck import pr_check
 import renew_rule
 from repo import root
-import sent
 from shipwords import lapse, ships
 
 def _gate_check(r: Path, payload: dict, oid: str) -> tuple[str, list[str], str]:
@@ -77,12 +76,8 @@ def cmd_guard(args) -> None:
             hooklimit.settle(unchecked)
             refusal = refusal or unchecked
         if refusal:
-            give_back()  # the step does not run, so what it took of the user's word is open again
             _deny(refusal)
             return
-        uncounted = sent.mark(payload, r)
-        if uncounted:
-            notes.insert(0, uncounted)
         if reminder:
             notes.append(reminder)
         if not payload.get("agent_id"):

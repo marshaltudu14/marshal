@@ -1,119 +1,57 @@
-"""What the merge and push check reads: plain commands, what reaches the base, and only this repository."""
+"""A merge or push into the base waits for the wave, only in a run, and an open run is not reaped."""
 
+import json
+import os
+import time
 import unittest
 
-from harness import FOLDER, Case, Repo, posix
+from harness import FOLDER, Case, Repo
 
 
 class Landing(Case):
-    def setup_run(self, name="ln", remote_name="origin"):
-        repo = Repo(self.base, name, {"app.py": "a\n", "other.py": "o\n",
-                                      f"{FOLDER}/project.md": "Base branch: develop\nRelease branches: main\n"})
+    def setup_run(self, name):
+        repo = Repo(self.base, name, {"app.py": "a\n", f"{FOLDER}/project.md": "Base branch: develop\n"
+                                                                               "Release branches: main\n"})
         repo.git("checkout", "-q", "-b", "develop")
-        remote = self.base / f"{name}.git"
-        repo.git("init", "-q", "--bare", str(remote))
-        repo.git("remote", "add", remote_name, str(remote))
-        repo.git("push", "-q", remote_name, "main", "develop")
+        repo.git("checkout", "-q", "-b", "feat/x")
+        repo.write("app.py", "b\n")
+        repo.commit("work")
+        repo.git("checkout", "-q", "develop")
         run = repo.init("a")
         repo.says("bind", "s", run, me=run)
         return repo, run
 
-    def feature(self, repo, run, branch="feat/x", file="app.py", text="b\n", review=True):
-        repo.git("checkout", "-q", "-b", branch, "develop")
-        repo.write(file, text)
-        repo.commit("work")
-        if review:
-            name = branch.split("/")[-1]
-            repo.says("rounds", "init", name, "--branch", branch, me=run)
-            repo.orch("rounds", "record", name, "--clean")
-        repo.git("checkout", "-q", "develop")
+    def run_it(self, repo, command, sid="s"):
+        return repo.hook("Bash", sid, {"command": command})
 
-    def said(self, repo, command):
-        return repo.hook("Bash", "s", {"command": command})
-
-    def refused(self, repo, command):
-        self.has(command, self.said(repo, command), '"deny"')
-
-    def passes(self, repo, command):
-        self.hasnt(command, self.said(repo, command), '"deny"')
-
-    def test_a_reviewed_branch_may_be_squashed_picked_or_deleted(self):
-        for how in ("merge and delete", "squash and delete", "pick"):
-            repo, run = self.setup_run(how.replace(" ", ""))
-            self.feature(repo, run)
-            if how == "merge and delete":
-                repo.git("merge", "-q", "--no-ff", "-m", "m", "feat/x")
-            elif how == "squash and delete":
-                repo.git("merge", "-q", "--squash", "feat/x")
-                repo.git("commit", "-qm", "squashed")
-            else:
-                repo.git("cherry-pick", "feat/x")
-            repo.git("branch", "-q", "-D", "feat/x")
-            self.hasnt(how, self.said(repo, "git push origin develop"), '"deny"')
+    def test_merge_and_push_wait_for_the_wave(self):
+        repo, run = self.setup_run("lg")
+        for command in ("git merge feat/x", "git merge --no-ff -m done feat/x", "git push origin feat/x:develop",
+                        "git checkout develop && git merge feat/x"):
+            self.has(command, self.run_it(repo, command), '"deny"')
+            self.ok(self.run_it(repo, command, sid="someone-else") == "", "not held outside the run", command)
+        for command in ("git merge origin/main", "git merge --abort", "git push origin feat/x",
+                        "git push origin develop"):
+            self.hasnt(command, self.run_it(repo, command), '"deny"')
+        repo.says("rounds", "init", "x", "--branch", "feat/x", me=run)
+        repo.says("rounds", "record", "x", "--clean", "--readers", "security P1-shop P2-school", me=run)
+        self.hasnt("reviewed, it merges", self.run_it(repo, "git merge feat/x"), '"deny"')
         self.finish()
 
-    def test_code_added_in_a_merge_commit_is_not_read(self):
-        repo, run = self.setup_run()
-        self.feature(repo, run)
-        repo.git("merge", "-q", "--no-ff", "--no-commit", "feat/x")
-        repo.write("other.py", "slipped in\n")
-        repo.commit("merge")
-        self.refused(repo, "git push origin develop")
-        self.finish()
-
-    def test_a_direct_change_that_restores_old_content_is_not_read(self):
-        repo, run = self.setup_run()
-        self.feature(repo, run)
-        repo.git("merge", "-q", "--no-ff", "-m", "m", "feat/x")
-        repo.git("push", "-q", "origin", "develop")
-        repo.write("app.py", "a\n")
-        repo.commit("undone on the base")
-        self.refused(repo, "git push origin develop")
-        self.finish()
-
-    def test_plain_spellings_of_the_same_step(self):
-        repo, run = self.setup_run()
-        self.feature(repo, run, review=False)
-        repo.git("checkout", "-q", "feat/x")
-        repo.git("checkout", "-q", "develop")
-        for command in ("git merge -", "git merge feat/x # done", "gh pr merge feat/x",
-                        "gh api -X PUT repos/{owner}/{repo}/pulls/12/merge",
-                        "gh api --method PUT repos/{owner}/{repo}/pulls/12/merge"):
-            self.refused(repo, command)
-        repo.write("app.py", "direct\n")
-        repo.commit("straight onto the base")
-        for command in ("git push origin :", "git push origin 'refs/heads/*:refs/heads/*'"):
-            self.refused(repo, command)
-        self.passes(repo, "ls # never gh pr merge feat/x")
-        self.finish()
-
-    def test_a_base_known_only_at_the_remote(self):
-        repo, run = self.setup_run()
-        self.feature(repo, run, review=False)
-        repo.git("checkout", "-q", "feat/x")
-        repo.git("branch", "-q", "-D", "develop")
-        for command in ("git switch develop && git merge feat/x", "git checkout develop && git merge feat/x"):
-            self.refused(repo, command)
-        self.finish()
-
-    def test_a_remote_by_another_name(self):
-        repo, run = self.setup_run(remote_name="up")
-        repo.write("app.py", "direct\n")
-        repo.commit("straight onto the base")
-        self.refused(repo, "git push up develop")
-        self.finish()
-
-    def test_another_repository_is_left_alone(self):
-        repo, _ = self.setup_run()
-        other = Repo(self.base, "other")
-        other.git("checkout", "-q", "-b", "topic")
-        other.write("z.py", "1\n")
-        other.commit("work")
-        other.git("checkout", "-q", "main")
-        for command in (f"git -C {other.here} merge topic", f"cd {other.here} && git merge topic",
-                        f"cd {other.here} && gh pr create --head topic"):
-            self.passes(repo, command)
-        self.ok(not other.coord.exists(), "nothing is made there")
+    def test_a_run_between_merges_is_not_reaped(self):
+        repo = Repo(self.base, "hd")
+        run = repo.init("a")
+        repo.says("bind", "s", run, me=run)
+        repo.write(f"{FOLDER}/private/runs/{run}/board.md", "NOW: x\n")
+        repo.says("register", "--branch", "main", me=run)
+        repo.write(f".git/orchestration/heartbeat/{run}.json", json.dumps({"epoch": time.time() - 3600}))
+        self.has("held", repo.says("reap", "main"), "HELD")
+        repo.says("reap", "main", "--apply")
+        self.ok((repo.coord / "sessions" / f"{run}.json").is_file(), "session kept")
+        old = time.time() - 30 * 86400
+        os.utime(repo.path / FOLDER / "private" / "runs" / run / "board.md", (old, old))
+        repo.says("reap", "main", "--apply")
+        self.ok(not (repo.coord / "sessions" / f"{run}.json").exists(), "a finished old run is reaped")
         self.finish()
 
 

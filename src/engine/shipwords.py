@@ -25,9 +25,7 @@ class _Files:
 
     def project(self, key: str) -> list[str]:
         found = values_in(self.top, key)
-        if key == "Release branches":  # unchecked, a push to the base is held like a release
-            return found + values_in(self.top, "Base branch") + [_UNKNOWN]
-        return found
+        return found + [_UNKNOWN] if key == "Release branches" else found
 
     def in_repository(self, directory: str) -> bool:
         return not os.path.isdir(directory) or gitfiles.common(directory) == self.common
@@ -82,15 +80,6 @@ def ships(payload: dict) -> str:
         what = pushed(args, where, files) if sub == "push" else ""
         if what:
             return "a push whose branch could not be told" if what.endswith(f" {_UNKNOWN}") else what
-    entered = ""  # a lasting branch the command moves to before it merges
-    for sub, args, where in git_calls(command, cwd):
-        lasting = files.project("Base branch") + files.project("Release branches") + ["main", "master"]
-        if sub in ("checkout", "switch"):
-            entered = next((a for a in args if a in lasting), "")
-        elif sub == "merge" and not {"--abort", "--quit", "--help"} & set(args):
-            branch = entered or gitfiles.branch(where)
-            if branch in lasting:
-                return f"a merge into {branch}"
     what = merge_act(command, cwd, ask=lambda args, where: None)
     if what:
         return what

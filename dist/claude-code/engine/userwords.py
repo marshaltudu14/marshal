@@ -8,10 +8,8 @@ import re
 
 WHOLE_ONLY_UNDER = 8  # a shorter phrase counts only when it is the whole message
 CHUNK = 4 * 1024 * 1024  # read at a time, from the end
-_NOT_THEIRS = re.compile(r"<(system-reminder|task-notification|local-command-stdout|"
-                         r"teammate-message)\b.*?(?:</\1>|\Z)"
-                         # a report may quote its closing tag, so only one that starts a line ends it
-                         r"|<agent-message\b.*?(?:\n</agent-message>|\Z)", re.S)
+_NOT_THEIRS = re.compile(r"<(system-reminder|task-notification|local-command-stdout|agent-message|"
+                         r"teammate-message)\b.*?(?:</\1>|\Z)", re.S)
 _COMMAND = re.compile(r"<command-args>(.*?)</command-args>", re.S)
 
 

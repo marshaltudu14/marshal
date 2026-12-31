@@ -72,8 +72,7 @@ filled: [`../batch-build-and-check.md`](../batch-build-and-check.md).
 - **A feature's head** has `run: <run-id>`; whoever takes it over writes their own.
 - **Read the index, then only the entry the work needs.** `private/index/briefs.md`, `decisions.md` and
   `<feature>-reviews.md` list the open ones. Never edit or commit an index; never read a whole folder.
-- **A write over a file's size limit** is said at once: delete what is stale or split it (`limits.json`).
-  A review report and a finding have no limit: each is written whole, in one file.
+- **A write over a file's size limit** is said at once; cut it (`limits.json`).
 
 ## Private or shared
 

@@ -202,7 +202,7 @@ flowchart TD
     faults -->|"no"| green["Units green"]
     green --> many{"More than one unit?"}
     many -->|"yes"| days["Crossing: whole days<br/>two business-validator"]
-    many -->|"yes"| oneui["Crossing: one look and language<br/>ux-reviewer, where there are screens"]
+    many -->|"yes"| oneui["Crossing: one look and language<br/>ux-reviewer"]
     many -->|"yes"| seams["Crossing: the seams between units<br/>one code reader"]
     seams -->|"fault"| units
     seams -->|"clean"| done
@@ -212,7 +212,7 @@ flowchart TD
     oneui -->|"clean"| done
     many -->|"no"| done
     done -.->|"later code change"| units
-    done --> pr{{"HOOK: no pull request, merge or push<br/>without a green wave and its readers"}}
+    done --> pr{{"HOOK: no pull request, merge or push<br/>without a green wave"}}
     units -.->|"only in your words"| waive["ASK: waive the review"]
 
     classDef ask fill:#ffe08a,stroke:#8a6d00,color:#000

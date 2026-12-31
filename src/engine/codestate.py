@@ -20,16 +20,6 @@ DOC_SUFFIXES = (".md", ".mdx", ".rst", ".adoc", ".txt", ".pdf",
 CODE_TXT = re.compile(r"(requirements[^/]*|CMakeLists)\.txt$", re.I)
 
 
-def is_document(path: str, extra: list[str]) -> bool:
-    """A file whose change ships no code; `extra` are the project's document paths."""
-    plain = path.lower().endswith(DOC_SUFFIXES) and not CODE_TXT.search(path)
-    return plain or any(path.startswith(e.rstrip("*")) for e in extra)
-
-
-def document_paths() -> list[str]:
-    return values("Document paths") + [FOLDER + "/"]
-
-
 def matching(globs: list[str]):
     """`fnmatch` against any of these patterns, for a path already through `os.path.normcase`.
 
@@ -70,7 +60,7 @@ def code_changes(cwd: str, ref: str) -> list[tuple[str, str, bytearray]] | None:
     tip = git("rev-parse", "--verify", "--quiet", ref + "^{commit}") if fork else None
     if not tip:
         return None
-    extra = document_paths()
+    extra = values("Document paths") + [FOLDER + "/"]
     key = "\n".join([fork, tip, CODE_TXT.pattern, *DOC_SUFFIXES, "", *extra])
     kept = keptdiff.load(key)
     if kept is not None:
@@ -85,7 +75,9 @@ def code_changes(cwd: str, ref: str) -> list[tuple[str, str, bytearray]] | None:
     for line in out.stdout.split(b"\n"):
         if line.startswith(b"diff --git "):
             path = line.decode("utf-8", "replace").rsplit(" b/", 1)[-1]
-            counting, in_hunk = not is_document(path, extra), False
+            is_doc = (path.lower().endswith(DOC_SUFFIXES) and not CODE_TXT.search(path)) \
+                or any(path.startswith(e.rstrip("*")) for e in extra)
+            counting, in_hunk = not is_doc, False
             if counting:
                 part = bytearray(line)
                 files.append((path, os.path.normcase(path), part))

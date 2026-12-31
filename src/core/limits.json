@@ -13,7 +13,9 @@
     "plan": 6000,
     "reviewsIndex": 4000,
     "milestonesIndex": 1000,
+    "finding": 3000,
     "milestone": 7000,
+    "agentReport": 8000,
     "skill": 8192,
     "skillsIndex": 4000,
     "lesson": 1024

@@ -165,10 +165,8 @@ in seven steps:
 
 - Inside a run it holds the usual publishing, deploying and merging commands. It cannot hold what is done
   outside that session.
-- The review gate is there to stop honest mistakes, not someone set on getting round it. It reads
-  `gh pr create`, `gh pr merge`, a merge by `gh api`, and `git merge`, `git pull` or `git push` typed in the
-  usual ways. A command inside a script or another shell, a file edited by hand, a changed environment
-  variable or a merge made on the website all pass.
+- The review gate catches obvious slips; it is not tamper-proof. It reads `gh pr create`, `gh pr merge`, and
+  `git merge` or `git push` into the base or a release branch, typed plainly.
 - A run sends many agents, so it uses far more of your model allowance than a single chat.
 - A plan can be committed to git for others to read. Claims between people on different computers are not
   there yet.

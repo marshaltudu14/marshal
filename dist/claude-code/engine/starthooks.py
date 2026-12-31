@@ -9,7 +9,7 @@ import hooklimit
 import indexes
 from binding import bound_run
 from layout import show
-from names import COMMAND, RENEW, TITLE
+from names import COMMAND, TITLE
 from oldcopy import wired
 from package import core, manifest, root
 from reading import report
@@ -84,8 +84,7 @@ def cmd_session_start(args) -> None:
         version = manifest()[0]
         if kept and kept.get("version") != version:
             shown.append(f"{TITLE}: this run keeps version {kept.get('version')}; the installed one "
-                         f"is {version}. Agent definitions follow the installed version. The user renews the "
-                        f"run's copy by typing `git {RENEW}` in their own terminal.")
+                         f"is {version}. Agent definitions follow the installed version.")
         _say(context + shown, shown)
     except (Exception, SystemExit):
         return

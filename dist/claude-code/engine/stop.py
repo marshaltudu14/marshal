@@ -69,9 +69,6 @@ def _housekeeping(r: Path, own: str) -> None:
                     and work_state(s.get("branch"), base) in ("merged", "gone"):
                 _reap_session(r, s["orch"])
     known = {s["orch"] for s in sessions(r)}
-    for f in r.glob("read/.sent-*"):
-        if time.time() - f.stat().st_mtime > 30 * 86400:
-            f.unlink(missing_ok=True)
     for f in [p for mark in (".sid-*", ".me-*", ".left-*") for p in r.glob(mark)]:
         if time.time() - f.stat().st_mtime > 14 * 86400 and f.read_text(encoding="utf-8").strip() not in known:
             f.unlink(missing_ok=True)

@@ -11,7 +11,6 @@ from names import TITLE
 from lesson_rule import lesson_rule
 from ownfiles import touched
 from pointers import ENFORCEMENT, doc
-from readers import review_record
 from release import release_act, release_target
 from releasing import release_rule
 from remarks import remarks
@@ -44,9 +43,6 @@ def judge(payload: dict, state: dict, facts: Facts, said: dict) -> tuple[str, st
             shown = ", ".join(os.path.basename(p) for p in named[:4])
             return "script-edit", (f"This changes {shown} by script, and a script is for one same change across "
                                    f"{MANY_FILES} files or more. Read {doc(ENFORCEMENT)}"), []
-    unproven = review_record(tool, call, facts)
-    if unproven:
-        return "wave", unproven, []
     full, sized = size_rule(tool, call, facts)
     if full:
         return "size", full, []
@@ -113,11 +109,10 @@ def check(payload: dict, facts: Facts) -> tuple[str, str, list[str]]:
         notes = [unchecked("guard")["systemMessage"].removeprefix(f"{TITLE}: ")] + notes
     command, cwd = str((payload.get("tool_input") or {}).get("command") or ""), str(payload.get("cwd") or "")
     target = release_target(command, cwd, facts) if kind and command else ""
-    step = "by hand" if kind == "wave" else target if kind == "release" else ""
-    if kind and take_allow(facts.coord, kind, facts.transcript, step):
+    if kind and take_allow(facts.coord, kind, facts.transcript, target if kind == "release" else ""):
         kind, why = "", ""
-    elif kind in ("release", "wave"):
-        want(facts.coord, facts.oid, kind, step)
+    elif kind == "release":
+        want(facts.coord, facts.oid, kind, target)
     elif target:
         drop(facts.coord, facts.oid)
     if said != before:
