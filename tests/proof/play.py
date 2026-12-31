@@ -177,7 +177,7 @@ These show in no table above. The text that carries each was compared sentence b
 | 2 the lead does not build | text | text | router, delegation-and-verification |
 | 4 small things decided, business questions asked | text | text | step-2-clarify, business-authority |
 | 5 tests are written with the code | text | text | batch-build-and-check, step-11 |
-| 7 honest reports | text | text | sop-5 and the return formats, final-report |
+| 7 honest reports | text | text | the agents' returns, sop-6, final-report |
 | 11 replaced code is deleted | text | text | craft-and-code, step-10-cleanup |
 
 A repair (`Kind: repair`, the one-line fix here) records a wave without the security and business readers

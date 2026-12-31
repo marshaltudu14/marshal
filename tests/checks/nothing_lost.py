@@ -1,6 +1,7 @@
 """Nothing lost: every file of today has a row in docs/map.md, and what each row names is there.
 
-today.txt lists the files of the workflow the package is made from.
+today.txt lists the files of the workflow the package is made from. A row that says "joined into" names,
+instead of its own file, the files that now hold its text.
 """
 
 import re
@@ -21,6 +22,10 @@ def rows(text, heading):
     return [[cell.strip() for cell in line.strip("|").split("|")] for line in table[2:]]
 
 
+def _carrier(root, core, name):
+    return (root if name.startswith("src/") else core) / name
+
+
 def run(root):
     root = Path(root)
     need(root, "src/core/router.md")
@@ -28,19 +33,24 @@ def run(root):
     text = read(root / "docs" / "map.md")
     found = []
 
-    listed = [row[0].strip("`") for row in rows(text, "Every file of today")]
+    moved = rows(text, "Every file of today")
+    listed = [row[0].strip("`") for row in moved]
     for line in read(root / "tests" / "checks" / "today.txt").split():
         if line not in listed:
             found.append("docs/map.md: no row for %s, a file of today" % line)
-    for name in listed:
-        if not (core / name).is_file():
+    for row in moved:
+        name = row[0].strip("`")
+        if len(row) > 1 and row[1].startswith("joined into"):
+            for carrier in CARRIER.findall(row[1]):
+                if not _carrier(root, core, carrier).exists():
+                    found.append("%s: joined into %s, which is not there" % (name, carrier))
+        elif not (core / name).is_file():
             found.append("src/core/%s: has a row in the map and is not there" % name)
 
     rules = rows(text, "The rules that must hold")
     for row in rules:
         for carrier in CARRIER.findall(row[2]):
-            base = root if carrier.startswith("src/") else core
-            if not (base / carrier).exists():
+            if not _carrier(root, core, carrier).exists():
                 found.append("rule %s: its carrier %s is not there" % (row[0], carrier))
 
     agents = [row[0].strip("`") for row in rows(text, "Every agent of today")]

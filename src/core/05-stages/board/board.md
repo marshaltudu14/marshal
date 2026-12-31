@@ -55,7 +55,7 @@ make.**
 
 ## `pages.md`
 
-One per feature, one row per page: [`../batch-build-and-check.md`](../batch-build-and-check.md) §5.
+One per feature, one row per page: [`../batch-build-and-check.md`](../batch-build-and-check.md), "One look per page".
 
 ## `board.md`: seven parts, no others
 
