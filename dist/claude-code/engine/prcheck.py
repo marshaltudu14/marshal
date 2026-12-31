@@ -8,7 +8,8 @@ import re
 import gitfiles
 from allowing import log, take_allow, want
 from layout import norm
-from repo import git, root
+from pointers import REVIEW, doc
+from repo import common_dir, git, root
 from rounds import rounds_verdict
 from sessions import sid_file
 from shellwords import invoked
@@ -23,6 +24,7 @@ def pr_check(payload: dict) -> str | None:
     command = str((payload.get("tool_input") or {}).get("command") or "")
     if "gh" not in command or " pr " not in command:
         return None
+    own = common_dir()  # before any directory is entered: only the run's repository is held
     for part, hit in invoked(command, PR_COMMAND):
         args = command[part.start() + hit.end():part.end()]
         words = re.findall(r"\"[^\"]*\"|'[^']*'|\S+", args)
@@ -35,6 +37,8 @@ def pr_check(payload: dict) -> str | None:
             target = re.sub(r"^/([A-Za-z])/", r"\1:/", target) if os.name == "nt" else target
             where = os.path.join(where, target)
         if os.path.isdir(where):
+            if gitfiles.common(where) != own:
+                continue
             os.chdir(where)
         branch = ""
         for i, word in enumerate(words):
@@ -50,8 +54,8 @@ def pr_check(payload: dict) -> str | None:
             if plain:
                 branch = plain[0]
                 if re.match(r"^(#?\d+|https?://.*)$", branch):
-                    return ("The review wave is checked by branch: name the branch, "
-                            "as in gh pr merge <branch>.")
+                    return (f"The review wave is checked by branch, and this merge gives a number or an address. "
+                            f"Read {doc(REVIEW)}")
         branch = branch.split(":")[-1] or git("rev-parse", "--abbrev-ref", "HEAD") or ""
         if branch and branch != "HEAD":
             why = held(rounds_verdict(branch), branch, payload)

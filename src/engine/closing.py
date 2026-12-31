@@ -8,7 +8,10 @@ from facts import Facts
 from kinds import surfaces
 from layout import done_text, is_record, norm
 from lesson_files import folders
+from pointers import doc
 from shellwords import mask
+
+MILESTONE = "05-stages/artifacts/milestone-file.md"
 
 _TICK = re.compile(r"^\s*- \[[xX]\]\s+(M\d+\w*)-(CHECK|G\d+[\w-]*)\b(.*)$", re.M)
 # A gate is known by its words; run files use the numbers for other things too.
@@ -109,21 +112,21 @@ def close_refusal(tool: str, call: dict, cwd: str, facts: Facts) -> tuple[str, s
                         "walk": (rf"QA\s+{ms}\s*:\s*(PASS|N/A)", f"QA {ms}: PASS"),
                         "scale": (rf"SCALE\s+{ms}\s*:", f"SCALE {ms}:")}.get(gate, ("", ""))
         if record and not re.search(record, after + "\n" + facts.board()):
-            return (f"{ms}-{ident} is ticked without its record. Write the line '{name} ...' in the "
-                    f"milestone file or the Board first, then tick."), ""
+            return (f"{ms}-{ident} is ticked without its record, the line '{name} ...' in the milestone file "
+                    f"or the Board. Read {doc(MILESTONE)}"), ""
         if gate == "wave":
             owed = facts.wave_owed(path.parent.parent.name) or ", ".join(
                 unlooked(path.parent.parent, "", facts)[:4])
             if owed:
                 return (f"{ms}-{ident} is ticked while a review wave or a page look is owed: {owed[:120]}. "
-                        f"Record it, then tick."), ""
+                        f"Read {doc(MILESTONE)}"), ""
     for milestone, folder in closed:
         folders = [folder] if folder else [d for d in facts.features() if (d / "pages.md").is_file()]
         for f in folders:
             owed = unlooked(f, milestone, facts)
             if owed:
-                return (f"{milestone} cannot close: no look is recorded for {', '.join(owed[:4])}. "
-                        f"Look at them and fill their surface cells in {f.name}/pages.md."), ""
+                return (f"{milestone} cannot close: no look is recorded for {', '.join(owed[:4])} in "
+                        f"{f.name}/pages.md. Read {doc(MILESTONE)}"), ""
         if folder and not (folder / "pages.md").is_file():
             return "", f"{folder.name} has no pages.md, so no page look is held for {milestone}."
     return "", ""

@@ -21,8 +21,8 @@ leave it: record their words with `orch allow leave "<what the user said>"`. To 
 |---|---|---|
 | `release` | a push to `main`, `master` or a release branch, of a tag or of every branch; publishing or deploying by the usual commands and the project's; a migration of a deployed database; a merge of a pull request no person approved | the user's word is recorded |
 | `own-files` | a change of the run's pinned copy or of a session's binding | never |
-| renewing | an agent renewing a run's copy, in any session | never; the user types `git marshal-renew` |
-| `wave` | a pull request opened or merged, a merge or push into the base or a release branch, without a green review wave; a green record whose readers were not sent or left something unread; a hand-written wave or waiver | the wave is recorded green, or the user's word |
+| renewing | an agent of a run renewing a run's copy | never; the user types `git marshal-renew` |
+| `wave` | a pull request opened or merged, a merge or push into the base or a release branch, without a green review wave; a green record without complete readers of that unit; a hand-written wave or waiver ([`review-rounds.md`](../../05-stages/review-rounds.md)) | the wave is recorded green, or the user's word |
 | `unread` | after a compaction: sending an agent, committing or writing outside the run files (`.marshal/work/`, `private/`). At any time: sending an agent, a pull request or closing a milestone before the file on the `NOW:` line was read | the named files are read |
 | `close` | ticking a batch check, QA walk, scale pass or review gate without its record; closing a milestone while a page it touched has no look; closing a finding with no `lesson:` line | the record is written |
 | `lesson` | a command or a write that a project's hook lesson names | the user's word |
@@ -30,6 +30,28 @@ leave it: record their words with `orch allow leave "<what the user said>"`. To 
 | `script-edit` | an inline script, `sed -i` or a redirect that rewrites fewer than ten existing files of the repository, by you or an agent | never; read, then edit or write |
 | `agents` | an agent above the number, or the writers, the project facts allow | one hands in or is stopped |
 | `brief` | a builder that carries no brief, names no decision and mends nothing; a brief without example or `BECAUSE` | the prompt says which |
+
+## What the review gate reads
+
+`gh pr create`, `gh pr merge` (name the branch: a number or address is refused), a merge by `gh api`, and
+`git merge` or `git push` into the base or a release branch; in a run only. A green record counts each reader
+once, on the code that would ship. **Not seen:** a command inside a script, another shell or a wrapper
+(`bash -c`, `sudo`), and a merge made on the website.
+
+## After a refusal
+
+A refusal names what was refused and the file that covers it; what to do stands there, not in the hook.
+
+- `release`, `wave`, `lesson`, or a `close` you hold is wrong: ask the user, record their words with
+  `orch allow <kind> "<what they said>"`, repeat the call.
+- `close`: write the owed record first (milestone file, Board, `pages.md`), then tick. A feature the user
+  drops gets `dropped: <their words, date>` in the head of `feature.md`, in the edit that closes it. A
+  record of a feature that owes work is changed with Edit or Write, never a shell command.
+- `script-edit`: read, then edit or write. A script is for one same change across ten files or more.
+- `helper-git`: the agent leaves the files as they are and reports what is to be committed or undone.
+- `own-files`: leave the file as it is. The checks end when the user asks to leave the run or it is closed.
+- A call that could not be checked: run it again. Refused again, ask the user to run it in their own
+  terminal. A check that did not finish: look at what the step did, and run `orch state`.
 
 ## Said once, never refused
 

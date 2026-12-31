@@ -31,7 +31,8 @@ Waiver: none
   Angles that were not read again are named with `--carried "security P2"`; a fresh business reader is still
   required, and nothing is carried into the first wave. `--milestone M<NN>` records an earlier wave; it does
   not count. A fault found outside a wave: `orch rounds reset <feature> "what"`. Whether it is green is
-  worked out from the files; nobody types it.
+  worked out from the files; nobody types it. In a run, `--clean` takes only readers sent for this unit
+  (`AREA: <feature>/<unit>` in their brief) that no earlier wave used ([`../review-rounds.md`](../review-rounds.md)).
 - **Units** (a large feature): in `ledger.md` one line each, `Unit: <name> = <path patterns>`, shared code in
   every unit that uses it. A changed file in no unit is refused. Record with `--unit <name>`; the crossing
   (two business readers and a code reader for the seams) with `--unit crossing`; a fault found across pages with

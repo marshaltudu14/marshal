@@ -11,6 +11,7 @@ from agents import LOOKUP_AGENTS, bare
 from allowing import log, take_allow
 from layout import norm
 from names import FOLDER
+from pointers import doc
 from repo import root
 from sessions import sid_file
 
@@ -90,9 +91,8 @@ def brief_check(payload: dict) -> tuple[str | None, str | None, str | None]:
             if needs_brief(call) and not take_allow(r, "brief", str(payload.get("transcript_path") or "")):
                 log(r, "", "brief", "refused", "builder without a brief")
                 return (
-                    "This builder has no business brief and mends nothing. Put the brief between "
-                    "<brief> tags (or 'SERVES: BB-<nn>', or 'NO DECISION: why nobody notices') in "
-                    "the prompt, then repeat the call."), None, None
+                    f"This builder has no business brief, names no decision (SERVES: or NO DECISION:) and "
+                    f"mends nothing. Read {doc('01-protocol/sop-4-delegation-template.md')}"), None, None
             briefs = _briefs_in(text, BRIEF_TITLE)
         elif tool == "SendMessage":
             briefs = _briefs_in(str(call.get("message") or ""), BRIEF_TITLE)
@@ -112,9 +112,8 @@ def brief_check(payload: dict) -> tuple[str | None, str | None, str | None]:
                 if "example" not in b.lower() or "because" not in b.lower()]
         if thin:
             return (
-                f"This brief has no example or no BECAUSE: {'; '.join(thin)}. The user reads it as "
-                f"you give it here, so give it whole, without an empty line inside "
-                f"(sop-10-business-brief.md), then repeat the call."), None, None
+                f"This brief has no example or no BECAUSE: {'; '.join(thin)}. "
+                f"Read {doc('01-protocol/sop-10-business-brief.md')}"), None, None
         seen = r / "read" / f".briefs-{re.sub(r'[^A-Za-z0-9_-]', '', sid)}"
         done = seen.read_text(encoding="utf-8").split() if seen.exists() else []
         show = []

@@ -12,6 +12,7 @@ from indexes import fitted
 from lesson_files import Lesson, load, matches, one_line
 from names import COMMAND, FOLDER
 from package import limits
+from pointers import doc
 from shellwords import mask
 from shelltargets import _segments
 
@@ -22,6 +23,7 @@ _PREFIX = re.compile(r"^\s*(?:(?:do|then|else|sudo|command|env|time)\s+|\w+=\S*\
 _GIT_READS = re.compile(r"git(?:\.exe)?(?:\s+-[Cc]\s+\S+)*\s+(?:log|diff|show|grep|blame|status)\b", re.I)
 _OWN = re.compile(rf"(?:\borch\b|\b{re.escape(COMMAND)}\b|\blaunch[\"']?|\bmain\.py[\"']?)\s+(?:allow|lesson)\b")
 _SEPARATORS = re.compile(r"[;&|\n(){}]")
+LESSONS = "01-protocol/sop-11-lessons.md"
 _MENDING = re.compile(rf"(?:^|/){re.escape(FOLDER)}/(?:work|private)/lessons/", re.I)
 
 
@@ -74,8 +76,7 @@ def failed_examples(lesson: Lesson) -> list[str]:
 
 
 def _refusal(lesson: Lesson) -> str:
-    return (f"{lesson.title}. {lesson.rule} (lesson {lesson.name}). If this one call is right, ask the user "
-            f"and record it: orch allow lesson \"<what the user said>\".")
+    return f"{lesson.title}. {lesson.rule} (lesson {lesson.name}). Read {doc(LESSONS)}"
 
 
 def lesson_rule(tool: str, call: dict, command: str, agent: str, facts: Facts, said: dict) -> tuple[str, list]:
@@ -84,7 +85,7 @@ def lesson_rule(tool: str, call: dict, command: str, agent: str, facts: Facts, s
         return "", []
     lessons, broken = load(facts.home)
     notes = [(f"lesson:{p.name}", "unread", f"The lesson {p.name} cannot be read, so it is not applied: "
-                                            f"mend it, then run orch lesson check.") for p in broken]
+                                            f"Read {doc(LESSONS)}") for p in broken]
     hooks = []
     for lesson in lessons:
         if lesson.held != "hook":
@@ -92,7 +93,7 @@ def lesson_rule(tool: str, call: dict, command: str, agent: str, facts: Facts, s
         wrong = failed_examples(lesson)
         if wrong:
             notes.append((f"lesson:{lesson.name}", wrong[0], f"The lesson {lesson.name} is not applied: "
-                                                             f"{wrong[0]}. Mend it."))
+                                                             f"{wrong[0]}. Read {doc(LESSONS)}"))
         else:
             hooks.append(lesson)
 

@@ -102,7 +102,7 @@ class Gates(Case):
         self.has("a builder for a decision without its brief is refused",
                  built("add a button that exports. Return files."), '"deny"')
         self.hasnt("with its brief named it starts", built("SERVES: BB-07 add the export. Return files."), "deny")
-        out = ag("backend-reviewer", f"MODE: DETAILED {here}/src read the export unit. Return findings.")
+        out = ag("backend-reviewer", f"MODE: DETAILED {here}/src read it. Return findings.\nAREA: shop/export")
         self.hasnt("a reader needs none and hears nothing", out, "BRIEF")
         self.hasnt("a repair hears nothing", ag(), "BRIEF")
         out = ag("backend-implementer", f"{here}/src Your brief with all blocks: C:/tmp/briefs/export.md "
@@ -117,8 +117,9 @@ class Gates(Case):
         self.hasnt("without refusing", out, "deny")
         self.hasnt("once", ag(), "report came in")
         self.has("a brief with missing blocks is remarked", ag("frontend-builder", "fix it"), "MODE")
-        short = f"Review access. Angle: business, P1 in a shop. Read only {here}/src."
+        short = f"MODE: DETAILED\nAREA: shop/access\nAngle: business, P1 in a shop. Read only {here}/src."
         self.hasnt("a reviewer's short brief is whole", ag("business-validator", short), "This brief has no")
+        self.has("one without its area is remarked", ag("security-auditor", f"Read only {here}/src."), "AREA")
 
         # no number of agents refuses a dispatch
         for i in range(8):
@@ -164,7 +165,7 @@ class Gates(Case):
 
         # release and deployed data
         out = sh("git push origin main:release")
-        self.has("a push to the release branch needs the user's word", out, "allow release")
+        self.has("a push to the release branch needs the user's word", out, "needs the user's word")
         self.has("from PowerShell too", sh("git push origin main:release", "PowerShell"), '"deny"')
         self.has("a deploy command of the project", sh("./tools/ship-it.sh all"), '"deny"')
         self.has("a migration of a deployed database",
@@ -206,7 +207,7 @@ class Gates(Case):
         SC = posix(scratch)
         out = scr("python - <<'E'\np='src/one.ts'; s=open(p).read()\nopen(p,'w').write(s)\nE")
         self.has("one file changed by an inline script is refused", out, "one.ts")
-        self.has("with the way to do it", out, "Edit or Write")
+        self.has("with the way to do it", out, "enforcement.md")
         out = scr(f"cd {here} && python - <<'E'\nR='src/'\ndef wr(p,s): open(p,'w').write(s)\n"
                   "p=R+'one.ts'\nwr(p,'x')\nE", **helper)
         self.has("from an agent, through a helper function too", out, '"deny"')

@@ -26,12 +26,19 @@ def mask(command: str) -> str:
                   lambda m: "_" * len(m.group(0)), command, flags=re.S | re.M)
 
 
+def _command_words(command: str) -> str:
+    """The command masked for finding what it runs: a comment ends its part and hides its words, and braces
+    inside a word ({owner}, @{-1}) do not group."""
+    masked = re.sub(r"\{[\w.,:~^-]*\}", lambda m: "_" * len(m.group(0)), mask(command))
+    return re.sub(r"(?<![^\s;&|()])#[^\n]*", lambda m: ";" + "_" * (len(m.group(0)) - 1), masked)
+
+
 _GIT = re.compile(r"(?:^|[;&|({\n])\s*(?:\w+=\S*\s+)*git(?:\.exe)?((?:\s+-[Cc]\s+(?:\"[^\"]*\"|'[^']*'|\S+))*(?:\s+--?[\w-]+(?:=\S+)?)*)\s+([a-z][\w-]*)")
 
 
 def git_calls(command: str, cwd: str) -> list[tuple[str, list[str], str]]:
     """(subcommand, arguments, directory) of each git call a command makes."""
-    masked, out = mask(command), []
+    masked, out = _command_words(command), []
     for hit in _GIT.finditer(masked):
         end = re.search(r"[;&|\n)}]", masked[hit.end():])
         stop = hit.end() + end.start() if end else len(command)
@@ -67,7 +74,7 @@ _NAMES_ONLY = re.compile(r"\s*(?:#|(?:echo|printf|grep|egrep|rg|ag|findstr|selec
 def invoked(command: str, pattern: str):
     """(start of its part, match) for each unquoted `pattern` a command may run, behind any wrapper; a part that
     only reads or prints what it is given runs nothing."""
-    masked = mask(command)
+    masked = _command_words(command)
     for part in re.finditer(r"[^;&|\n(){}]+", masked):
         if not _NAMES_ONLY.match(part.group(0)):
             for hit in re.finditer(pattern, part.group(0)):

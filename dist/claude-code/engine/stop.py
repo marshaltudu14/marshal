@@ -18,6 +18,7 @@ from inflight import work_in_flight
 from layout import open_milestones
 from lifecycle import _reap_session
 from names import TITLE
+from pointers import doc
 from repo import detect_base, home, root, work_state
 from rounds import rounds_owed
 from runs import holds
@@ -170,8 +171,8 @@ def cmd_stopcheck(args) -> None:
                               f"{TITLE}: {len(unticked)} task(s) still open, but the "
                               f"continue-hook ceiling ({limit} stops with no task "
                               f"ticked) was reached, so it is standing down rather than looping. "
-                              f"Something is stuck: read the active milestone file. The hook "
-                              f"re-arms by itself as soon as a task is ticked."}))
+                              f"Read {doc('RESUME.md')}. The hook re-arms by itself as soon as a "
+                              f"task is ticked."}))
             return
 
         state.write_text(f"{count + 1}:{len(unticked)}:{ticked}", encoding="utf-8")
@@ -182,7 +183,7 @@ def cmd_stopcheck(args) -> None:
             "decision": "block",
             "reason": (
                 f"{lead}{len(unticked)} task(s) open: {'; '.join(t[:60] for t in unticked[:3])}{more}.\n"
-                "Go on with them (RESUME.md if unsure), or ask the user with the asking tool."),
+                f"Read {doc('RESUME.md')}"),
         }))
     except Exception:
         print(json.dumps(unchecked("stopcheck")))

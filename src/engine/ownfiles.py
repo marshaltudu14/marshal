@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from layout import norm
 from names import FOLDER
+from pointers import ENFORCEMENT, doc
 from shelltargets import changed
 
 _PINNED = "/pinned/"
@@ -29,5 +30,4 @@ def touched(tool: str, call: dict, command: str, cwd: str, trees: list[str]) -> 
             for part in (_PINNED.rstrip("/") + "/", _BINDING))
     if not hit:
         return ""
-    return ("This changes a file the checks of this run rest on. Leave it as it is. To end the checks, the "
-            "user asks to leave the run, or the run is closed.")
+    return f"This changes a file the checks of this run rest on. Read {doc(ENFORCEMENT)}"

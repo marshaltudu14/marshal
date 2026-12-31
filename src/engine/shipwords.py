@@ -25,7 +25,9 @@ class _Files:
 
     def project(self, key: str) -> list[str]:
         found = values_in(self.top, key)
-        return found + [_UNKNOWN] if key == "Release branches" else found
+        if key == "Release branches":  # unchecked, a push to the base is held like a release
+            return found + values_in(self.top, "Base branch") + [_UNKNOWN]
+        return found
 
     def in_repository(self, directory: str) -> bool:
         return not os.path.isdir(directory) or gitfiles.common(directory) == self.common

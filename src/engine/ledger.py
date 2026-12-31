@@ -57,7 +57,8 @@ def read_ledger(path: Path) -> dict:
         elif what == "wave":
             body = kept.read_text(encoding="utf-8", errors="replace")
             missing = [k for k in WAVE_KEYS if not re.search(rf"^{k}:", body, re.M)]
-            row = {"scope": head(kept, "scope"), "state": head(kept, "code"), "result": head(kept, "result")}
+            row = {"scope": head(kept, "scope"), "state": head(kept, "code"), "result": head(kept, "result"),
+                   "agents": head(kept, "agents").split(), "tip": head(kept, "tip")}
             if missing or row["result"] not in RESULTS or not row["scope"] or not row["state"]:
                 broken.append("reviews/" + kept.name)
             else:
@@ -76,6 +77,7 @@ def add_wave(path: Path, row: dict) -> None:
     number = max(taken, default=0) + 1
     scope = re.sub(r"[^\w.-]+", "-", row["scope"])
     body = "".join(f"{key}: {' '.join(str(row[key]).split())}\n" for key in WAVE_KEYS)
+    body += "".join(f"{key}: {row[key]}\n" for key in ("agents", "tip") if row.get(key))
     day = time.strftime("%Y-%m-%d", time.gmtime())
     while True:
         try:

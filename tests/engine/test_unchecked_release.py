@@ -53,7 +53,7 @@ class Unchecked(Case):
             self.ok(said.get("permissionDecision") == "deny", f"{command} is refused", out)
             why = said.get("permissionDecisionReason", "")
             self.has(f"{command} says why", why, "could not be checked")
-            self.has(f"{command} says how to retry", why, "again")
+            self.has(f"{command} says where the way on stands", why, "enforcement.md")
         self.finish()
 
     def test_a_check_out_of_time_says_so_and_keeps_the_allowance(self):

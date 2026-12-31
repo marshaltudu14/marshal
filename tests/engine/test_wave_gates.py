@@ -5,9 +5,7 @@ import os
 import time
 import unittest
 
-from harness import FOLDER, Case, Repo, Transcript, posix
-
-READ_ALL = "PARTS : orders: read\nNOT READ : none\nVERDICT : PASS"
+from harness import FOLDER, Case, Repo, posix
 
 
 class Landing(Case):
@@ -55,33 +53,6 @@ class Landing(Case):
         repo.commit("straight onto the base")
         self.has("unread code on the base is not pushed", self.run_it(repo, "git push origin develop"),
                  "no green review wave read")
-        self.finish()
-
-    def test_a_green_record_needs_complete_readers(self):
-        repo, run = self.setup_run("rd")
-        repo.says("rounds", "init", "x", "--branch", "feat/x", me=run)
-        said = Transcript(self.base / "t.jsonl")
-
-        def record(*extra):
-            command = 'sh l rounds record x --clean --readers "backend security P1 P2" --not-read none'
-            return repo.hook("Bash", "s", {"command": command + "".join(extra)},
-                             transcript_path=posix(said.path))
-
-        def reader(ident, kind, report=READ_ALL):
-            said.agent(ident, f"marshal:{kind}")
-            said.add({"type": "queue-operation", "operation": "enqueue", "content":
-                      f"<task-notification><task-id>{ident}</task-id><result>{report}</result></task-notification>"})
-
-        self.has("nobody was sent", record(), "no complete reading")
-        reader("aaaaaaaa1", "backend-reviewer", "PARTS : x\nNOT READ : the server\nVERDICT : PASS")
-        reader("aaaaaaaa2", "business-validator")
-        reader("aaaaaaaa3", "business-validator")
-        self.has("a partial code reading does not count", record(), "a code reader")
-        reader("aaaaaaaa4", "backend-reviewer")
-        self.hasnt("complete readers", record(), '"deny"')
-        self.has("the crossing wants the ux reader", record(" --unit crossing"), "ux-reviewer")
-        said.use("Bash", {"command": "orch rounds record x --faults 1"})
-        self.has("after a fault the readers are fresh", record(), "no complete reading")
         self.finish()
 
     def test_a_wave_or_waiver_is_not_written_by_hand(self):

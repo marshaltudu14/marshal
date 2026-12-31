@@ -203,13 +203,16 @@ flowchart TD
     green --> many{"More than one unit?"}
     many -->|"yes"| days["Crossing: whole days<br/>two business-validator"]
     many -->|"yes"| oneui["Crossing: one look and language<br/>ux-reviewer"]
+    many -->|"yes"| seams["Crossing: the seams between units<br/>one code reader"]
+    seams -->|"fault"| units
+    seams -->|"clean"| done
     days -->|"fault: reopen<br/>only those units"| units
     oneui -->|"fault"| units
     days -->|"clean"| done["Feature green"]
     oneui -->|"clean"| done
     many -->|"no"| done
     done -.->|"later code change"| units
-    done --> pr{{"HOOK: no pull request or merge<br/>without a green wave"}}
+    done --> pr{{"HOOK: no pull request, merge or push<br/>without a green wave and its readers"}}
     units -.->|"only in your words"| waive["ASK: waive the review"]
 
     classDef ask fill:#ffe08a,stroke:#8a6d00,color:#000
@@ -217,7 +220,7 @@ flowchart TD
     classDef agent fill:#b9d7ff,stroke:#1f4e8c,color:#000
     class waive ask
     class pr hook
-    class code,bv1,bv2,secure,mend,days,oneui agent
+    class code,bv1,bv2,secure,mend,days,oneui,seams agent
 ```
 
 ## 5. Ship and close

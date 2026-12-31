@@ -125,7 +125,7 @@ git marshal-renew
 
 It is the same in PowerShell, cmd, Git Bash and sh, and it names each run it renewed. After updating the
 plugin, start a session first. The command is there once a run has been started, or resumed, with a version
-that has it. Only you can run it: agents are refused, and so is anything that is not a terminal.
+that has it. Only you can run it: an agent of a run is refused, and so is anything that is not a terminal.
 
 ## How it works
 
@@ -157,7 +157,7 @@ in seven steps:
 - Everything in files, so the work survives a long or interrupted session.
 - Nothing switches a review or a gate off inside a run.
 - It works only when you call it. Outside a run no hook says anything or refuses, also in a repository where
-  others use it; the one exception is an agent renewing a run's checks. To stop, say you leave the run.
+  others use it. To stop, say you leave the run.
 
 [All the rules, and what enforces each](docs/map.md).
 
@@ -165,6 +165,9 @@ in seven steps:
 
 - Inside a run it holds the usual publishing, deploying and merging commands. It cannot hold what is done
   outside that session.
+- The review gate reads `gh pr create`, `gh pr merge`, a merge by `gh api`, and `git merge` or `git push`
+  typed as they are. It does not see a command inside a script, another shell or a wrapper (`bash -c`,
+  `sudo`), or a merge made on the website.
 - A run sends many agents, so it uses far more of your model allowance than a single chat.
 - A plan can be committed to git for others to read. Claims between people on different computers are not
   there yet.

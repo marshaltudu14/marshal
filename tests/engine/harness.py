@@ -78,10 +78,15 @@ class Repo:
     def coord(self) -> Path:
         return self.path / ".git" / "orchestration"
 
-    def orch(self, *args, stdin: str = "", me: str = "", cwd: Path | None = None) -> tuple[int, str]:
-        """(exit code, everything printed) of one command, as `orch_id=<me> orch <args>` in the repository."""
+    def orch(self, *args, stdin: str = "", me: str = "", cwd: Path | None = None,
+             sid: str = "") -> tuple[int, str]:
+        """(exit code, everything printed) of one command, as `orch_id=<me> orch <args>` in the repository,
+        from the session `sid` or, without one, a person's terminal."""
         out = io.StringIO()
         before, was_in, was_me = os.getcwd(), sys.stdin, os.environ.pop("ORCH_ID", None)
+        session = os.environ.pop("CLAUDE_CODE_SESSION_ID", None)  # the tests may run inside one
+        if sid:
+            os.environ["CLAUDE_CODE_SESSION_ID"] = sid
         real_pid, number = os.getpid, next(_pids)
         os.getpid = lambda: number
         if me:
@@ -100,6 +105,9 @@ class Repo:
             os.chdir(before)
             sys.stdin = was_in
             os.environ.pop("ORCH_ID", None)
+            os.environ.pop("CLAUDE_CODE_SESSION_ID", None)
+            if session is not None:
+                os.environ["CLAUDE_CODE_SESSION_ID"] = session
             if was_me is not None:
                 os.environ["ORCH_ID"] = was_me
         return code, out.getvalue()
@@ -153,6 +161,28 @@ class Transcript:
     def agent(self, ident, kind):
         self.use("Agent", {"subagent_type": kind, "prompt": "x"}, "Async agent launched successfully.",
                  {"agentId": ident, "isAsync": True})
+
+    def reader(self, repo, ident, kind, area, sid="s"):
+        """A reviewer is sent for an area: the guard sees the dispatch, then the record keeps it."""
+        call = {"subagent_type": f"marshal:{kind}", "prompt": f"MODE: DETAILED\nAREA: {area}\nread {repo.here}"}
+        use = f"toolu_{ident}"
+        repo.hook("Agent", sid, call, tool_use_id=use, transcript_path=posix(self.path))
+        self.add({"type": "assistant", "message": {"content": [
+                     {"type": "tool_use", "id": use, "name": "Agent", "input": call}]}},
+                 {"type": "user", "toolUseResult": {"agentId": ident, "isAsync": True}, "message": {"content": [
+                     {"type": "tool_result", "tool_use_id": use, "content": "Async agent launched successfully."}]}})
+
+    def notified(self, ident, result="", status="completed"):
+        body = f"<result>{result}</result>" if result else ""
+        self.add({"type": "queue-operation", "operation": "enqueue", "content":
+                  f"<task-notification><task-id>{ident}</task-id><status>{status}</status>{body}</task-notification>"})
+
+    def handback(self, ident, report):
+        """A report handed back by the agent's own call, as the tool writes it into the lead's record."""
+        lines = "\n".join("  " + line for line in report.split("\n"))
+        self.add({"type": "user", "message": {"content":
+                  f'Another Claude session sent a message:\n<agent-message from="{ident}">\n[Subagent hand-back] '
+                  f"The report follows:\n{lines}\n</agent-message>"}})
 
     def done(self, ident):
         self.add({"type": "queue-operation", "operation": "enqueue",

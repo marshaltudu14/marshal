@@ -54,7 +54,7 @@ class Reviews(Case):
         record("pay", "--clean")
         self.hasnt("one green wave is allowed", pr("gh pr create --fill"), "deny")
         self.hasnt("merge is allowed by branch name", pr("gh pr merge feat/pay --merge"), "deny")
-        self.has("merge by number asks for the branch", pr("gh pr merge 12"), "name the branch")
+        self.has("merge by number asks for the branch", pr("gh pr merge 12"), "checked by branch")
         with open(repo.path / "docs/d.md", "a", encoding="utf-8") as fh:
             fh.write("more\n")
         repo.commit("docs")

@@ -16,6 +16,9 @@ HOOK_TIMEOUT = 10
 MODELS = {"default": "sonnet", "strong": "opus"}
 LICENSE = "Apache-2.0"
 TERMS = ("LICENSE", "NOTICE")
+# Before anything else a reviewer reads how a review is run.
+FIRST = ("**%sFirst, before any other file, read `%s/core/05-stages/review-rounds.md` and follow it.** It is "
+         "the one home of how a review is run; do not read only the surface of your unit.\n\n")
 
 
 def generate(src, names, tool, out_root):
@@ -71,7 +74,8 @@ def generate(src, names, tool, out_root):
     reading = read_text(shared) if shared.is_file() else ""
     for path, fields, body in agents(src):
         if reading and (fields.get("role") == "reader" or "When you read" in body):
-            body = body.rstrip("\n") + "\n\n" + reading
+            when = "" if fields.get("role") == "reader" else "When you are sent to review: "
+            body = FIRST % (when, ROOT) + body.rstrip("\n") + "\n\n" + reading
         model = MODELS.get(fields["tier"])
         if not model:
             raise BuildError("%s: unknown tier %s" % (path, fields["tier"]))

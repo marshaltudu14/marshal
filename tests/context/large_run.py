@@ -114,7 +114,7 @@ def build(project, briefs=200, waves=100, milestones=40, findings=60):
     for number in range(findings):
         put(reviews / f"2026-05-02-finding-{number:03d}.md", filled(
             f"state: open\nkind: finding\nscope: unit{number % 10}\nseverity: MAJOR\n\n"
-            f"# the total on page {number} is wrong after a price is changed twice", files["finding"]))
+            f"# the total on page {number} is wrong after a price is changed twice", 3000))
     make_indexes(project)
 
 

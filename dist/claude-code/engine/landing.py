@@ -1,17 +1,22 @@
-"""Refusing a local merge or a push that brings code no green review wave read into the base or a release branch."""
+"""Refusing a local merge or a push that brings code no green review wave read into the base or a release branch.
+
+It reads plain git commands and `gh`; a command inside a script or another shell, and a merge made on the host's
+website, are not seen.
+"""
 
 from __future__ import annotations
 
 import os
 
-from codestate import document_paths, is_document
-from ledger import ledgers, read_ledger
+import gitfiles
+from merging import by_api
+from pointers import REVIEW, doc
 from prcheck import held
 from project import base_ref, values
-from repo import git
+from repo import common_dir, git
 from rounds import rounds_verdict
-from merging import by_api
 from shellwords import git_calls
+from unreviewed import unread
 
 _SKIP = {"--abort", "--continue", "--quit", "--help", "--dry-run"}
 _VALUED = {"-m", "-F", "-s", "-X", "-o", "--message", "--file", "--strategy", "--strategy-option",
@@ -24,7 +29,8 @@ def _long_lived_names() -> set[str]:
 
 
 def _plain(args: list[str]) -> list[str]:
-    return [a for i, a in enumerate(args) if not a.startswith("-") and not (i and args[i - 1] in _VALUED)]
+    return [a for i, a in enumerate(args)
+            if (a == "-" or not a.startswith("-")) and not (i and args[i - 1] in _VALUED)]
 
 
 def _short(ref: str) -> str:
@@ -35,33 +41,14 @@ def _exists(ref: str) -> bool:
     return git("rev-parse", "--verify", "--quiet", ref + "^{commit}") is not None
 
 
-def _reviewed_tips(lasting: set[str]) -> list[str]:
-    """Branches whose ledger lets them ship."""
-    found = []
-    for path in ledgers():
-        branch = read_ledger(path)["branch"]
-        if branch and branch not in lasting and rounds_verdict(branch) is None:
-            found += [r for r in (branch, f"origin/{branch}") if _exists(r)]
-    return found
+def _known(branch: str) -> bool:
+    """A branch here, or one only a remote has so far."""
+    return _exists(branch) or any(_exists(f"{r}/{branch}") for r in (git("remote") or "").split())
 
 
-def _unread(source: str, lasting: set[str]) -> str | None:
-    """Why this long-lived branch may not be pushed: code on it that came from no reviewed branch."""
-    published = [f"origin/{n}" for n in lasting if _exists(f"origin/{n}")]
-    if not published or not _exists(source):
-        return None
-    out = git("log", "--no-merges", "--no-renames", "--name-only", "--format=%x00%h", source, "--not",
-              *published, *_reviewed_tips(lasting))
-    extra = document_paths()
-    bare = []
-    for block in (out or "").split("\0"):
-        commit, _, files = block.partition("\n")
-        if any(f and not is_document(f, extra) for f in files.split("\n")):
-            bare.append(commit.strip())
-    if not bare:
-        return None
-    return (f"This push carries code that no green review wave read ({', '.join(bare[:5])}). Put it on a feature "
-            f"branch, review it until green (orch rounds), and merge that branch.")
+def _previous() -> str:
+    """The branch `-` stands for."""
+    return git("rev-parse", "--abbrev-ref", "@{-1}") or "-"
 
 
 def landing_check(payload: dict) -> str | None:
@@ -69,29 +56,30 @@ def landing_check(payload: dict) -> str | None:
     if payload.get("tool_name") not in ("Bash", "PowerShell"):
         return None
     command = str((payload.get("tool_input") or {}).get("command") or "")
+    own = common_dir()  # before any directory is entered: only the run's repository is held
     if by_api(command):
-        return held("A merge by the host's interface is not checked against its review: use "
-                    "gh pr merge <branch>.", "by-api", payload)
+        return held(f"A merge by the host's interface is not checked against its review. Read {doc(REVIEW)}",
+                    "by-api", payload)
     on: dict[str, str] = {}  # the branch each directory is on, as the command leaves it
     for sub, args, where in git_calls(command, str(payload.get("cwd") or "")):
-        if not os.path.isdir(where):
+        if not os.path.isdir(where) or gitfiles.common(where) != own:
             continue
         os.chdir(where)
         here = on.get(where) or git("rev-parse", "--abbrev-ref", "HEAD") or ""
         if sub in ("checkout", "switch"):
-            named = _plain(args)
+            named = [_previous() if a == "-" else a for a in _plain(args)]
             made = next((args[i + 1] for i, a in enumerate(args[:-1]) if a in ("-b", "-B", "-c", "-C")), "")
-            if made or (len(named) == 1 and "--" not in args and _exists(named[0])):
+            if made or (len(named) == 1 and "--" not in args and _known(named[0])):
                 on[where] = made or _short(named[0])
             continue
         if sub not in ("merge", "pull", "push") or _SKIP & set(args):
             continue
         lasting = _long_lived_names()
-        plain = _plain(args)
+        plain = [_previous() if a == "-" else a for a in _plain(args)]
         if sub == "push":
             specs = plain[1:] or [here]
-            if {"--all", "--mirror"} & set(args):
-                specs = sorted(lasting)
+            if {"--all", "--mirror"} & set(args) or any(s.lstrip("+") == ":" or "*" in s for s in specs):
+                specs = sorted(lasting)  # every matching branch goes, the lasting ones among them
             for spec in specs:
                 source, colon, target = spec.lstrip("+").partition(":")
                 target = _short(target if colon else source)
@@ -100,7 +88,7 @@ def landing_check(payload: dict) -> str | None:
                 if target not in lasting or not source:
                     continue
                 source = here if source in ("HEAD", "@") else source
-                why = (_unread(source, lasting) if _short(source) in lasting
+                why = (unread(source, lasting) if _short(source) in lasting
                        else rounds_verdict(_short(source), source))
                 why = held(why, _short(source), payload)
                 if why:

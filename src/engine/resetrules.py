@@ -6,6 +6,7 @@ from pathlib import Path
 from agents import is_dispatch
 from facts import Facts
 from layout import is_record, norm, show
+from pointers import doc
 from shellwords import git_calls, mask
 from transcript import was_read
 
@@ -42,7 +43,7 @@ def unread(tool: str, call: dict, command: str, cwd: str, state: dict, facts: Fa
     if not missing:
         return ""
     return (f"The context was compacted and these were not read since: {', '.join(missing)}. "
-            f"Read them, then repeat the call.")
+            f"Read them, and {doc('01-protocol/sop-7-context-compaction.md')}")
 def step_owed(tool: str, call: dict, command: str, cwd: str, state: dict, facts: Facts,
               closes: bool) -> tuple[str, str]:
     """(the step's file, "costly" or "plain") when an act of the step comes before its file."""

@@ -10,17 +10,21 @@ import threading
 from pathlib import Path
 
 from names import RENEW, TITLE
-from package import manifest, root
+from package import core, manifest, root
+from pointers import ENFORCEMENT
 
 SECONDS = 7.0  # the tool gives a hook 10, and the launcher takes its share of them
 _EVENTS = {"guard": "PreToolUse", "stopcheck": "Stop", "session-start": "SessionStart", "after-reset": "SessionStart"}
 _WORDS = {
-    "PreToolUse": "this step was not checked, because the check did not finish. If it removes, closes or ships "
-                  "something, look at what it did.",
-    "Stop": "the check for open work did not finish, so this turn was not checked. Run `orch state` to see "
-            "what is open.",
-    "SessionStart": "the start of this session was not checked. Run `orch state` to see where the work stands.",
+    "PreToolUse": "this step was not checked, because the check did not finish.",
+    "Stop": "the check for open work did not finish, so this turn was not checked.",
+    "SessionStart": "the start of this session was not checked.",
 }
+
+
+def _see() -> str:
+    """The pointer every one of these ends with; told from the package alone, as git may be what failed."""
+    return f" Read {(core() / ENFORCEMENT).as_posix()}"
 
 
 _held = ""  # what the step at hand would ship: it does not pass unchecked
@@ -77,8 +81,7 @@ def refusal(cause: str) -> str:
     if not _held:
         return ""
     return (f"{TITLE}: this is {_held}, and it could not be checked: {cause}. So it is refused; a recorded word of "
-            f"the user is kept. Run the command again. If it is refused again, ask the user to run it in their own "
-            f"terminal.{_older()}")
+            f"the user is kept.{_older()}{_see()}")
 
 
 def broke(error: BaseException) -> str:
@@ -101,7 +104,7 @@ def answer(command: str, cause: str) -> dict:
 def unchecked(command: str) -> dict:
     """What a hook answers when it could not check: it blocks nothing."""
     event = _EVENTS[command]
-    words = f"{TITLE}: {_WORDS[event]}"
+    words = f"{TITLE}: {_WORDS[event]}{_see()}"
     out = {"systemMessage": words}
     if event != "Stop":  # there a word to the agent would keep the turn going
         out["hookSpecificOutput"] = {"hookEventName": event, "additionalContext": words}

@@ -30,7 +30,7 @@ work waits for that, unless the user says otherwise.
 5. The same part with faults in **three waves** is not patched again: think it through anew (brief, plan,
    rebuild) and tell the user.
 
-The bar is never lowered to meet a date. Only the user may waive the review, in words, recorded with the
+Only the user may waive the review, in words, recorded with the
 date in the ledger's `Waiver:` line.
 
 ## What is a fault
@@ -53,7 +53,8 @@ them with why. No fault moves there to save a wave.
 
 A large feature is read in **units**: one job of one person end to end (screens, server, database, rights,
 messages, help, every device), about ten screens. Every reader reports each part as read or not read; a unit
-with anything unread is not green: cut it in two and read it again.
+with anything unread is not green: cut it in two and read it again. What nobody here can see goes
+under `NOT SEEN` and to the user.
 
 - Units are cut from the page list, each page in exactly one unit; shared code is named in every unit that
   uses it.
@@ -92,14 +93,14 @@ Two who disagree are not averaged: decide by the better-proven working day and w
 
 It holds only:
 
-- the **area** to review, as a name ("access"): the unit, the crossing or the pull request;
+- the **area**, as its own line `AREA: <feature>/<unit>` (the feature alone without units; unit `crossing`);
 - the reader's **angle** or angles: backend, database, frontend, security, UI/UX, business;
 - for a business reader, **who they are**: the seat and the organization;
-- the practical basics: **where** (the tree, and the pictures or running product), **read only**, **where to
-  write**.
+- the practical basics: **mode**, **where** (the tree, and the pictures or running product), **read only**,
+  **where to write**.
 
-It may state the unit's pages as scope, never what or how to look: no checklist, hint, file list or earlier
-findings. How to review is in the reader's definition.
+It may state the unit's pages as scope, never how to look: no checklist, hint, file list or earlier
+findings.
 
 ## The crossing
 
@@ -119,14 +120,15 @@ What they read and played · the riskiest five things they tried, each with its 
 |---|---|
 | A feature | green, unit by unit and crossing, before its pull request |
 | A milestone | no wave of its own when its units are read before the pull request; its batch check stays. An earlier wave pays when other work will be built on that part |
-| A single repair or a production emergency | one wave with the angles it touches, business and security included; in an emergency it may follow the shipping at once |
+| A single repair or a production emergency | one wave with the angles it touches, business and security included; in an emergency, on the user's word, it may follow the shipping |
 
 ## How it is run
 
 - Read every report, see each finding in the code or try it, record it, and name wrong findings with the
   reason.
 - Each finding: [lessons](../01-protocol/sop-11-lessons.md).
-- Readers never work while somebody writes in the feature they read.
+- Commit a unit before its readers are sent. Nobody writes in the feature they read.
+- Harm happening now does not wait: tell the user and mend it first.
 - The user changes their mind during a wave: judge it first. If it touches the unit being read, let the readers
   finish, keep what still holds, change, and read the unit again; other units go on.
 - A removal, or a larger change or addition, that a reader proposes: you decide, tell the user in your next
@@ -135,20 +137,18 @@ What they read and played · the riskiest five things they tried, each with its 
 
 ## Finished work that was never reviewed
 
-Such work is only "written and checked": one ledger each, in the order a customer meets them, one after
-another unless the user says otherwise. Commit in small topics; committed is not complete.
+One ledger each, in the order a customer meets them, one after another unless the user says otherwise.
 
 ## Recorded and enforced
 
 `orch rounds init | record | reset | show` keeps the ledger
-([`artifacts/reviews-ledger.md`](artifacts/reviews-ledger.md)). The guard refuses `gh pr create` and
-`gh pr merge`, a merge into the base or a release branch and a push of unread code there while a wave is
-owed; a green record without complete, fresh readers; a hand-written wave or waiver. The stop hook names a
-built feature that owes one. That a reader truly read what it reports, only you hold. A change to
-documents only, or a merge of the base branch without a conflict in the
-feature's files, leaves the review standing.
+([`artifacts/reviews-ledger.md`](artifacts/reviews-ledger.md)). In a run, a green record counts only readers
+sent for that `AREA` whose report says `NOT READ : none`, and the guard holds pull requests, merges and pushes
+while a wave is owed ([`../00-core/rules/enforcement.md`](../00-core/rules/enforcement.md)). What it does **not see**
+(named there) only you hold, as you alone hold that a reader truly read what it reports. A change to documents only, or a merge of the base
+branch without a conflict in the feature's files, leaves the review standing.
 
-Say at the end what reading cannot prove: real payments, message delivery, customers' load.
+Say what reading cannot prove: payments, delivery, load.
 
 ## → NEXT
 

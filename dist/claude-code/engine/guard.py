@@ -16,6 +16,7 @@ from names import TITLE
 from prcheck import pr_check
 import renew_rule
 from repo import root
+import sent
 from shipwords import lapse, ships
 
 def _gate_check(r: Path, payload: dict, oid: str) -> tuple[str, list[str], str]:
@@ -78,6 +79,7 @@ def cmd_guard(args) -> None:
         if refusal:
             _deny(refusal)
             return
+        sent.mark(payload, r, "".join(c for c in str(payload.get("session_id") or "") if c.isalnum()))
         if reminder:
             notes.append(reminder)
         if not payload.get("agent_id"):
