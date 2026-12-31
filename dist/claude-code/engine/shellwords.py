@@ -60,6 +60,20 @@ def changes_repository(sub: str, args: list[str]) -> bool:
     return False
 
 
+_NAMES_ONLY = re.compile(r"\s*(?:#|(?:echo|printf|grep|egrep|rg|ag|findstr|select-string|cat|type|head|tail|less|man|"
+                         r"which|write-host|write-output)\b)", re.I)
+
+
+def invoked(command: str, pattern: str):
+    """(start of its part, match) for each unquoted `pattern` a command may run, behind any wrapper; a part that
+    only reads or prints what it is given runs nothing."""
+    masked = mask(command)
+    for part in re.finditer(r"[^;&|\n(){}]+", masked):
+        if not _NAMES_ONLY.match(part.group(0)):
+            for hit in re.finditer(pattern, part.group(0)):
+                yield part, hit
+
+
 def runs(command: str, pattern: str):
     """A match of `pattern` where a command is run, not where it is only named."""
     return re.search(r"(?:^|[;&|\n(])\s*(?:(?:sudo|time|env|nohup|then|do|else|(?:uv|poetry|pipenv)\s+run|bundle\s+exec|"

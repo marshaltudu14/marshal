@@ -11,6 +11,7 @@ from brief import brief_check
 from claims import overlap_remark
 import hooklimit
 from judge import check
+from landing import landing_check
 from names import TITLE
 from prcheck import pr_check
 import renew_rule
@@ -54,21 +55,22 @@ def cmd_guard(args) -> None:
         return
     try:
         hooklimit.on_unchecked(lambda: lapse(payload), give_back)
-        forbidden = renew_rule.refusal(payload)  # before the run is looked for: it holds every session
-        if forbidden:
-            _deny(forbidden)
-            return
+        hooklimit.quiet_outside(payload)
         hooklimit.hold(ships(payload))  # first, and from files alone: the rest may never finish
         oid = bound_run(payload)
         if not oid:
             hooklimit.hold("")
+            return
+        forbidden = renew_rule.refusal(payload)
+        if forbidden:
+            _deny(forbidden)
             return
         r = root()
         refusal, notes, broke = _gate_check(r, payload, oid)
         reminder = show = None
         if not refusal:
             refusal, reminder, show = brief_check(payload)
-        refusal = refusal or pr_check(payload)
+        refusal = refusal or pr_check(payload) or landing_check(payload)
         if broke:
             unchecked = hooklimit.refusal(broke)
             hooklimit.settle(unchecked)
@@ -94,4 +96,6 @@ def cmd_guard(args) -> None:
         if out:
             print(json.dumps(out))
     except (Exception, SystemExit) as error:  # a git that is missing ends the call with SystemExit
-        print(json.dumps(hooklimit.answer("guard", hooklimit.broke(error))))
+        said = hooklimit.answer("guard", hooklimit.broke(error))
+        if said:
+            print(json.dumps(said))

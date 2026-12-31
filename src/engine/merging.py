@@ -7,7 +7,7 @@ import os
 import re
 import subprocess
 
-from shellwords import _CD, mask, runs
+from shellwords import _CD, invoked
 
 _MERGE = r"\bgh(?:\.exe)?(?:\s+(?:-R|--repo)[\s=]\S+)?\s+pr\s+merge\b"
 _BY_API = re.compile(r"(?:-X\s*|--method[\s=])PUT\b", re.I)
@@ -31,16 +31,20 @@ def _approved(seen: dict | None) -> bool:
                for r in seen.get("latestReviews") or [])
 
 
+def by_api(command: str) -> bool:
+    """Does the command merge a pull request by calling the host's interface?"""
+    return any(re.search(r"pulls/[^/\s]+/merge\b", command[part.start():part.end()])
+               and _BY_API.search(command[part.start():part.end()])
+               for part, _ in invoked(command, r"\bgh(?:\.exe)?\s+api\b"))
+
+
 def merge_act(command: str, cwd: str, ask=None) -> str:
     """"a merge of a pull request" when the command merges one that no person approved, else ""."""
-    masked = mask(command)
-    for hit in re.finditer(r"[^;&|\n]+", masked):
+    if by_api(command):
+        return "a merge of a pull request"
+    for hit, found in invoked(command, _MERGE):
         part = command[hit.start():hit.end()]
-        api = runs(part, r"\bgh(?:\.exe)?\s+api\b")
-        if api and re.search(r"pulls/[^/\s]+/merge\b", part) and _BY_API.search(part):
-            return "a merge of a pull request"
-        found = runs(part, _MERGE)
-        if not found or re.search(r"\s(?:--help|--disable-auto)\b", part):
+        if re.search(r"\s(?:--help|--disable-auto)\b", part):
             continue
         rest = [w.strip("\"'") for w in re.findall(r"\"[^\"]*\"|'[^']*'|\S+", part[found.end():])]
         repo = re.findall(r"(?:-R|--repo)[\s=](\S+)", part)

@@ -3,10 +3,11 @@
 import hashlib
 import re
 import shutil
+import time
 from pathlib import Path
 
 import kinds
-from layout import run_dir
+from layout import run_dir, run_features
 from names import FOLDER, TITLE
 from package import manifest, root
 from project import values
@@ -123,14 +124,29 @@ def start(home: Path, oid: str) -> list[str]:
     ignore(home)
     version, tool = manifest()
     said = _changes(version)
+    fresh = not (run / "pinned").exists()
     _pin(run)
     kept = read_json(run / "run.json", None)
-    if not kept:
+    if not kept or fresh:  # a run whose copy was removed gets the installed one
         write_json(run / "run.json", {"version": version, "tool": tool})
     elif kept.get("version") != version:
         said.append(f"{TITLE}: this run keeps version {kept.get('version')}; the installed one is "
                     f"{version}. Agent definitions follow the installed version after a restart.")
     return said
+
+
+HELD_DAYS = 7
+
+
+def holds(home: Path, oid: str) -> bool:
+    """Is this run still in use? A quiet heartbeat and a merged branch do not end it: a run goes on after each
+    merge. It ends when it is swept, or when nothing of it is open and its Board is old."""
+    board = run_dir(home, oid) / "board.md"
+    try:
+        recent = time.time() - board.stat().st_mtime < HELD_DAYS * 86400
+    except OSError:
+        return False
+    return recent or bool(run_features(home, oid))
 
 
 def close(home: Path, oid: str) -> None:

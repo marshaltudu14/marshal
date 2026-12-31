@@ -67,7 +67,11 @@ def generate(src, names, tool, out_root):
     else:
         missing.append("src/core/router.md: not there, so there is no command and skill")
 
+    shared = src / "agents" / "shared" / "reading.md"
+    reading = read_text(shared) if shared.is_file() else ""
     for path, fields, body in agents(src):
+        if reading and (fields.get("role") == "reader" or "When you read" in body):
+            body = body.rstrip("\n") + "\n\n" + reading
         model = MODELS.get(fields["tier"])
         if not model:
             raise BuildError("%s: unknown tier %s" % (path, fields["tier"]))

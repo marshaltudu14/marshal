@@ -32,7 +32,7 @@ class Reviews(Case):
             return repo.hook(tool, "s", {"command": command}, **({"cwd": cwd} if cwd else {}))
 
         def record(feature, *args, readers=ALL):
-            return orch("rounds", "record", feature, "--readers", readers, *args)
+            return orch("rounds", "record", feature, "--readers", readers, "--not-read", "none", *args)
 
         out = pr("gh pr create --fill")
         self.has("a branch without a ledger is refused", out, '"deny"')
@@ -123,7 +123,7 @@ class Reviews(Case):
         self.has("green units without the crossing are refused", pr("gh pr create --fill"), "crossing")
         self.ok(record("big", "--unit", "crossing", "--clean", readers="P1-a")[0] != 0,
                 "the crossing has two business readers")
-        record("big", "--unit", "crossing", "--clean", readers="P1-a P3-c ux")
+        record("big", "--unit", "crossing", "--clean", readers="backend P1-a P3-c ux")
         self.hasnt("green units and crossing are allowed", pr("gh pr create --fill"), "deny")
         repo.write("inv/a.py", "1\n2\n")
         repo.commit("fix")

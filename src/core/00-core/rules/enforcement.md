@@ -22,7 +22,7 @@ leave it: record their words with `orch allow leave "<what the user said>"`. To 
 | `release` | a push to `main`, `master` or a release branch, of a tag or of every branch; publishing or deploying by the usual commands and the project's; a migration of a deployed database; a merge of a pull request no person approved | the user's word is recorded |
 | `own-files` | a change of the run's pinned copy or of a session's binding | never |
 | renewing | an agent renewing a run's copy, in any session | never; the user types `git {{package}}-renew` |
-| `wave` | a pull request opened or merged without a green review wave | the wave is recorded green |
+| `wave` | a pull request opened or merged, a merge or push into the base or a release branch, without a green review wave; a green record whose readers were not sent or left something unread; a hand-written wave or waiver | the wave is recorded green, or the user's word |
 | `unread` | after a compaction: sending an agent, committing or writing outside the run files (`{{folder}}/work/`, `private/`). At any time: sending an agent, a pull request or closing a milestone before the file on the `NOW:` line was read | the named files are read |
 | `close` | ticking a batch check, QA walk, scale pass or review gate without its record; closing a milestone while a page it touched has no look; closing a finding with no `lesson:` line | the record is written |
 | `lesson` | a command or a write that a project's hook lesson names | the user's word |

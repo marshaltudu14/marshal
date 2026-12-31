@@ -17,13 +17,15 @@ SCAN_FIRST_BYTES = 16 * 1024 * 1024
 SCAN_SECONDS = 0.6
 _TASK_ID = re.compile(r"<task-id>\s*([0-9A-Za-z]+)\s*</task-id>")
 _AGENT_ID = re.compile(r"agentId:\s*([0-9a-f]{8,})")
+_NOT_READ = re.compile(r"^[ \t>*_`-]*NOT READ[ \t*_`]*:[ \t*_`]*([^\n]*)", re.M)
+_FAULTED = re.compile(r"\brounds\s+(?:reset\b|record\b[^\n;&|]*--faults)")
 NOW = re.compile(r"^NOW:[^\n]*?([\w./-]*(?:0\d|[\w-]+)/[\w./-]+\.md)", re.M)
 _WANTED = (b'"tool_use"', b'"tool_result"', b"compact_boundary", b"<task-id>", b'"type":"file"')
 
 
 def new_scan() -> dict:
     return {"offset": -1, "comp": -1, "truncated": False, "reads": {}, "pending": {},
-            "agents": {}, "nows": [], "report": "", "recorded": -1, "background": {}}
+            "agents": {}, "nows": [], "report": "", "recorded": -1, "background": {}, "faulted": -1}
 
 
 def feed(state: dict, line: bytes, at: int, ts: float = 0.0) -> None:
@@ -70,6 +72,8 @@ def feed(state: dict, line: bytes, at: int, ts: float = 0.0) -> None:
 def _done(state: dict, text: str, at: int) -> None:
     for ident in _TASK_ID.findall(text):
         a = state["agents"].get(ident)
+        if a:
+            _coverage(a, text)
         if a and not a["done"]:
             a["done"] = True
             if a["type"] in BUILDERS | READERS:
@@ -78,12 +82,23 @@ def _done(state: dict, text: str, at: int) -> None:
         state["background"].pop(ident, None)
 
 
+def _coverage(agent: dict, report: str) -> None:
+    """Did this report say all of its unit was read? Left as it is when the text holds no report."""
+    lines = _NOT_READ.findall(report)
+    if lines:
+        agent["partial"] = not all(re.match(r"(?i)(none|nothing)\b", line.strip()) for line in lines)
+    elif "<result>" in report or "VERDICT" in report:
+        agent["partial"] = True
+
+
 def _use(state: dict, block: dict, at: int) -> None:
     name, call, ident = block.get("name"), block.get("input") or {}, block.get("id")
     if name == "Read":
         state["pending"][ident] = ["read", [norm(call.get("file_path") or "")]]
     elif name in ("Bash", "PowerShell"):
         command = str(call.get("command") or "")
+        if _FAULTED.search(command):
+            state["faulted"] = at
         files = shell_reads(command)
         if files:
             state["pending"][ident] = ["read", files]
@@ -126,12 +141,14 @@ def _result(state: dict, block: dict, result, at: int, ts: float) -> None:
         ident = result.get("agentId") or (found.group(1) if found else None)
         if ident:
             running = bool(result.get("isAsync")) or "Async agent launched" in text
-            state["agents"][ident] = {"type": value, "done": not running, "ts": ts}
+            state["agents"][ident] = {"type": value, "done": not running, "ts": ts, "at": at}
+            if not running:
+                _coverage(state["agents"][ident], text)
     elif what == "send":
         ident = result.get("resumedAgentId")
         if ident:
-            kind = state["agents"].get(ident, {}).get("type", "")
-            state["agents"][ident] = {"type": kind, "done": False, "ts": ts}
+            before = state["agents"].get(ident, {})
+            state["agents"][ident] = {**before, "type": before.get("type", ""), "done": False, "ts": ts}
     elif what == "shell":
         m = re.search(r"running in background with ID:\s*([0-9A-Za-z]{6,})", text)
         ident = result.get("backgroundTaskId") or (m.group(1) if m else None)

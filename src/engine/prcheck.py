@@ -11,9 +11,9 @@ from layout import norm
 from repo import git, root
 from rounds import rounds_verdict
 from sessions import sid_file
+from shellwords import invoked
 
-PR_COMMAND = re.compile(
-    r"(?:^|[;&|({\n])\s*(?:\w+=\S*\s+)*gh(?:\.exe)?\s+pr\s+(create|merge)\b")
+PR_COMMAND = r"(?<![\w.-])gh(?:\.exe)?(?:\s+(?:-R|--repo)[\s=]\S+)?\s+pr\s+(create|merge)\b"
 
 
 def pr_check(payload: dict) -> str | None:
@@ -23,15 +23,12 @@ def pr_check(payload: dict) -> str | None:
     command = str((payload.get("tool_input") or {}).get("command") or "")
     if "gh" not in command or " pr " not in command:
         return None
-    masked = re.sub(r"<<-?\s*['\"]?(\w+)['\"]?.*?^\s*\1\s*$|'[^']*'|\"(?:\\.|[^\"\\])*\"",
-                    lambda m: "_" * len(m.group(0)), command, flags=re.S | re.M)
-    for hit in PR_COMMAND.finditer(masked):
-        end = re.search(r"[;&|\n)]", masked[hit.end():])
-        args = command[hit.end():hit.end() + end.start() if end else len(command)]
+    for part, hit in invoked(command, PR_COMMAND):
+        args = command[part.start() + hit.end():part.end()]
         words = re.findall(r"\"[^\"]*\"|'[^']*'|\S+", args)
         words = [w.strip("\"'") for w in words]
         moved = re.findall(r"(?:^|[;&|\n])\s*(?:cd|Set-Location)\s+(\"[^\"]+\"|'[^']+'|[^\s;&|]+)",
-                           command[:hit.start()])
+                           command[:part.start()])
         where = payload.get("cwd") or os.getcwd()
         if moved:
             target = moved[-1].strip("\"'")
@@ -57,12 +54,21 @@ def pr_check(payload: dict) -> str | None:
                             "as in gh pr merge <branch>.")
         branch = branch.split(":")[-1] or git("rev-parse", "--abbrev-ref", "HEAD") or ""
         if branch and branch != "HEAD":
-            why = rounds_verdict(branch)
-            target = f"branch {branch} in {norm(str(gitfiles.common(os.getcwd()) or os.getcwd()))}"
-            if why and not take_allow(root(), "wave", str(payload.get("transcript_path") or ""), target):
-                bound = sid_file(root(), str(payload.get("session_id") or "").strip())
-                if bound.is_file():
-                    want(root(), bound.read_text(encoding="utf-8").strip(), "wave", target)
-                log(root(), "", "wave", "refused", why)
+            why = held(rounds_verdict(branch), branch, payload)
+            if why:
                 return why
     return None
+
+
+def held(why: str | None, branch: str, payload: dict) -> str | None:
+    """The refusal of a step that ships a branch with its wave owed, unless the user's word frees it."""
+    if not why:
+        return None
+    target = f"branch {branch} in {norm(str(gitfiles.common(os.getcwd()) or os.getcwd()))}"
+    if take_allow(root(), "wave", str(payload.get("transcript_path") or ""), target):
+        return None
+    bound = sid_file(root(), str(payload.get("session_id") or "").strip())
+    if bound.is_file():
+        want(root(), bound.read_text(encoding="utf-8").strip(), "wave", target)
+    log(root(), "", "wave", "refused", why)
+    return why

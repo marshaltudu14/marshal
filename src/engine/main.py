@@ -111,6 +111,7 @@ def parser() -> argparse.ArgumentParser:
     sp.add_argument("--carried", help="record: angles and readers not read again, still green")
     sp.add_argument("--clean", action="store_true", help="record: the wave found nothing (green)")
     sp.add_argument("--faults", type=int)
+    sp.add_argument("--not-read", dest="not_read", help="record: what no reader read; a green wave needs none")
     sp.add_argument("--milestone", help="record: an earlier wave of a milestone; it does not count")
     sp.add_argument("--unit", help="record, reset: the unit read, or crossing")
 

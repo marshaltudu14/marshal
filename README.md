@@ -108,6 +108,12 @@ Nothing to fill in. It reads your project and asks only what it cannot find.
 | A bug | `/marshal customers can book the same slot twice` | It takes the report through the same steps, scoped to the fault, and has the fix reviewed. |
 | Work under way, and you were away | `/marshal` | It says where the work stands and offers to carry on. |
 
+## Updating
+
+Update the plugin, then restart your session. An open run keeps the checks it started with until you renew it
+(below). A run whose folder has a Board but no `pinned/` copy was closed by an earlier version while still in
+use: in its session have the lead run `orch init <run-id>` and save the Board again, which restores it.
+
 ## Renewing a run's checks
 
 A run keeps the version it started with. To give the open runs of a project the installed version, type this

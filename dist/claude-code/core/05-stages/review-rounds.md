@@ -9,8 +9,7 @@ part-of: orchestrate
 
 # REVIEW WAVE: reviewed until green
 
-> **Read when:** before any review, pull request or re-read after a repair, and for finished work. First:
-> the batch check is green. This file is the one home of these rules.
+> **Read when:** as above. First: the batch check is green. The one home of these rules.
 
 A feature is **complete** when every unit and the crossing are **green**: a wave of fresh readers found
 nothing. Until then it is "written and checked", never "complete", "done" or "ready".
@@ -47,15 +46,14 @@ not do the daily work, or would not pay, without it. Everything else added goes 
 does not reopen the unit.
 
 A finding counts once seen in the code or tried. Taste and an equal alternative are not faults: ledger
-them with one line why. Nobody moves a fault into that list to save a wave.
+them with why. No fault moves there to save a wave.
 **In doubt it is a fault.**
 
 ## Units: how much one reader reads
 
-A large feature is read in **units**: a few pages of one task of one person, with all under them (server
-calls, data, rights, messages, help, every device). About ten screens: what one code reader reads
-completely in one sitting. A reader who could not read all of it says so; cut the unit in two and read it
-again.
+A large feature is read in **units**: one job of one person end to end (screens, server, database, rights,
+messages, help, every device), about ten screens. Every reader reports each part as read or not read; a unit
+with anything unread is not green: cut it in two and read it again.
 
 - Units are cut from the page list, each page in exactly one unit; shared code is named in every unit that
   uses it.
@@ -100,14 +98,15 @@ It holds only:
 - the practical basics: **where** (the tree, and the pictures or running product), **read only**, **where to
   write**.
 
-No checklist, no hint what or how to look, no file or page lists, no earlier findings. How to review is in the
-reader's definition; the rest the reader finds in the project.
+It may state the unit's pages as scope, never what or how to look: no checklist, hint, file list or earlier
+findings. How to review is in the reader's definition.
 
 ## The crossing
 
 When all units of an area are green, one wave plays whole days **across** them: two business readers (P3 is
-always one; P1 and P2 take turns) and one `ux-reviewer` who looks at all pages of the area side by side for
-one look and one language. A simulated plan ([`simulate.md`](simulate.md)) has its cases played here. Repeated until green; a fault reopens only its units.
+always one; P1 and P2 take turns), one code reader for the seams between units (what one hands the next:
+calls, data, rights, states, order of migrations) and one `ux-reviewer` who looks at all pages of the area side
+by side for one look and one language. A simulated plan ([`simulate.md`](simulate.md)) has its cases played here. Repeated until green; a fault reopens only its units.
 
 ## What a clean reader owes
 
@@ -136,20 +135,20 @@ What they read and played · the riskiest five things they tried, each with its 
 
 ## Finished work that was never reviewed
 
-Such work is only "written and checked". List those features in the order a customer meets them, one
-ledger each, one after another unless the user says otherwise. Commit in small topics as read; committed is
-not complete.
+Such work is only "written and checked": one ledger each, in the order a customer meets them, one after
+another unless the user says otherwise. Commit in small topics; committed is not complete.
 
 ## Recorded and enforced
 
 `orch rounds init | record | reset | show` keeps the ledger
 ([`artifacts/reviews-ledger.md`](artifacts/reviews-ledger.md)). The guard refuses `gh pr create` and
-`gh pr merge` while a green wave is owed on the code that would ship, and the stop hook names a built
-feature that owes one. Held by the hook; fresh readers only you hold. A change to
+`gh pr merge`, a merge into the base or a release branch and a push of unread code there while a wave is
+owed; a green record without complete, fresh readers; a hand-written wave or waiver. The stop hook names a
+built feature that owes one. That a reader truly read what it reports, only you hold. A change to
 documents only, or a merge of the base branch without a conflict in the
 feature's files, leaves the review standing.
 
-Say at the end what reading cannot prove: real payments, real message delivery, real customers' load.
+Say at the end what reading cannot prove: real payments, message delivery, customers' load.
 
 ## → NEXT
 

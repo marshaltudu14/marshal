@@ -36,12 +36,13 @@ def ledger_template() -> str:
     block = re.search(r"^```markdown\n(.*?)^```", text, re.S | re.M)
     return block.group(1) if block else "# REVIEWS <feature>\nBranch: <branch>\nKind: feature\nWaiver: none\n"
 
-def rounds_verdict(branch: str) -> str | None:
-    """Why this branch may not be shipped, or None when it may."""
+def rounds_verdict(branch: str, ref: str | None = None) -> str | None:
+    """Why this branch may not be shipped, or None when it may. `ref`: the commit that would ship, when it is
+    not the branch itself."""
     if long_lived(branch):
         return None
-    ref = branch if git("rev-parse", "--verify", "--quiet", branch) is not None \
-        else f"origin/{branch}"
+    ref = ref or (branch if git("rev-parse", "--verify", "--quiet", branch) is not None \
+        else f"origin/{branch}")
     state = code_state(ref)
     if state == "" or state is None:
         return None
@@ -127,8 +128,14 @@ def cmd_rounds(args) -> None:
             readers, carried = args.readers or "", args.carried or ""
             fresh = set(re.findall(r"\bP[123]\b", readers))
             business = fresh | set(re.findall(r"\bP[123]\b", carried))
+            if args.clean and not args.milestone and (args.not_read or "").strip().lower() != "none":
+                die("a unit with anything unread is not green: say --not-read none once every reader reports all "
+                    "of its unit read, else cut the unit in two and read the unread part")
             if args.clean and not args.milestone and led["kind"] == "feature":
                 crossing = named == ["crossing"]
+                if crossing and not re.search(r"backend|frontend|code", readers + " " + carried, re.I):
+                    die("the crossing also has a code reader for the seams between units: name it in --readers "
+                        "(backend or frontend)")
                 if carried and (crossing or not any(
                         r["scope"] == named[0] and r["result"] != "RESET" for r in led["rows"])):
                     die("nothing is carried over into the first wave or into the crossing")
@@ -162,10 +169,8 @@ def rounds_owed(features: list[Path], idle: set = frozenset()) -> tuple[list[str
     owed, rows = [], 0
     for feature in features:
         path = feature / "reviews" / "ledger.md"
-        if not path.is_file():
-            continue
-        led = read_ledger(path)
-        rows += len(led["rows"])
+        led = read_ledger(path) if path.is_file() else None
+        rows += len(led["rows"]) if led else 0
         if feature.name in idle:
             continue
         plan = feature / "plan.md"
@@ -173,7 +178,9 @@ def rounds_owed(features: list[Path], idle: set = frozenset()) -> tuple[list[str
             "committed" in line and re.search(r"\b[0-9a-f]{7,40}\b", line)
             for line in plan.read_text(encoding="utf-8", errors="replace").splitlines())
         built = not open_milestones(feature) and (landed or any(path.parent.glob("*-wave-*.md")))
-        if not built or led["waiver"]:
+        if built and not led:
+            owed.append(f"{feature.name}: green review wave owed (it has committed work and no review ledger)")
+        if not built or not led or led["waiver"]:
             continue
         if led["broken"]:
             owed.append(f"{led['name']}: the review ledger cannot be read, mend reviews/")

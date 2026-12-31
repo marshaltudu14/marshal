@@ -25,7 +25,8 @@ Waiver: none
 - **Kind:** `feature`, or `repair - <reason>`.
 - **Waiver:** `none`, or the user's own words that lift the review, with the date. Never yours.
 - **Waves:** one file each, written only by `orch rounds record <feature> --clean | --faults <n>
-  --readers "…"`. `--clean` means green. A green record of a feature names security (a reader of its own or
+  --readers "…" --not-read none`. `--clean` means green, and nothing of the unit left unread by any
+  reader. A green record of a feature names security (a reader of its own or
   an angle of the code reader) and two business readers with their organizations (`P1-shop P2-school`).
   Angles that were not read again are named with `--carried "security P2"`; a fresh business reader is still
   required, and nothing is carried into the first wave. `--milestone M<NN>` records an earlier wave; it does
@@ -33,7 +34,7 @@ Waiver: none
   worked out from the files; nobody types it.
 - **Units** (a large feature): in `ledger.md` one line each, `Unit: <name> = <path patterns>`, shared code in
   every unit that uses it. A changed file in no unit is refused. Record with `--unit <name>`; the crossing
-  (two business readers) with `--unit crossing`; a fault found across pages with
+  (two business readers and a code reader for the seams) with `--unit crossing`; a fault found across pages with
   `--unit crossing,<unit>,…`.
 - **Findings:** one file each, `<date>-<name>.md`, `state: done` when mended:
   `state: open` · `kind: finding` · `scope:` · `severity:` · then `# <one line>` and what was seen. Before it is

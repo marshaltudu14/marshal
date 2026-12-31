@@ -5,10 +5,11 @@ import sys
 from pathlib import Path
 
 import facts as runfacts
+import hooklimit
 import indexes
 from binding import bound_run
 from layout import show
-from names import COMMAND, TITLE
+from names import COMMAND, RENEW, TITLE
 from oldcopy import wired
 from package import core, manifest, root
 from reading import report
@@ -61,6 +62,7 @@ def cmd_session_start(args) -> None:
     """SessionStart at startup and resume. It speaks only to a session in a run, and never stops one."""
     try:
         payload = _payload()
+        hooklimit.quiet_outside(payload)
         oid = bound_run(payload)
         if not oid:
             common = common_dir()
@@ -82,7 +84,8 @@ def cmd_session_start(args) -> None:
         version = manifest()[0]
         if kept and kept.get("version") != version:
             shown.append(f"{TITLE}: this run keeps version {kept.get('version')}; the installed one "
-                         f"is {version}. Agent definitions follow the installed version.")
+                         f"is {version}. Agent definitions follow the installed version. The user renews the "
+                        f"run's copy by typing `git {RENEW}` in their own terminal.")
         _say(context + shown, shown)
     except (Exception, SystemExit):
         return
@@ -92,6 +95,7 @@ def cmd_after_reset(args) -> None:
     """SessionStart after a compaction: what to read, and how large it is."""
     try:
         payload = _payload()
+        hooklimit.quiet_outside(payload)
         oid = bound_run(payload)
         if not oid:
             return

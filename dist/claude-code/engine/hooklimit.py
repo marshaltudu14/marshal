@@ -24,6 +24,13 @@ _WORDS = {
 
 
 _held = ""  # what the step at hand would ship: it does not pass unchecked
+_outside = False  # this session is known to be in no run: nothing is said to it
+
+
+def quiet_outside(payload: dict) -> None:
+    global _outside
+    from shipwords import in_run  # it reads files only, so it cannot hang
+    _outside = not in_run(payload)
 
 
 def hold(what: str) -> None:
@@ -79,7 +86,9 @@ def broke(error: BaseException) -> str:
 
 
 def answer(command: str, cause: str) -> dict:
-    """What a hook says when it could not check."""
+    """What a hook says when it could not check; nothing to a session outside a run."""
+    if _outside:
+        return {}
     why = refusal(cause) if command == "guard" else ""
     if command == "guard":
         settle(why)
@@ -100,7 +109,9 @@ def unchecked(command: str) -> dict:
 
 
 def _give_up(command: str, out) -> None:
-    out.write(json.dumps(answer(command, f"the check was not done in {SECONDS:g} seconds")) + "\n")
+    said = answer(command, f"the check was not done in {SECONDS:g} seconds")
+    if said:
+        out.write(json.dumps(said) + "\n")
     out.flush()
     os._exit(0)  # the work may be waiting on another program, so nothing else ends it
 

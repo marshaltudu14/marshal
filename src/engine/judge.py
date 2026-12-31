@@ -10,6 +10,7 @@ from hooklimit import unchecked
 from names import TITLE
 from lesson_rule import lesson_rule
 from ownfiles import touched
+from readers import review_record
 from release import release_act, release_target
 from releasing import release_rule
 from remarks import remarks
@@ -43,6 +44,9 @@ def judge(payload: dict, state: dict, facts: Facts, said: dict) -> tuple[str, st
             shown = ", ".join(os.path.basename(p) for p in named[:4])
             return "script-edit", (f"This changes {shown} by script. Use Read, then Edit or Write. A script is "
                                    f"for one same change across {MANY_FILES} files or more."), []
+    unproven = review_record(tool, call, command, state, facts)
+    if unproven:
+        return "wave", unproven, []
     full, sized = size_rule(tool, call, facts)
     if full:
         return "size", full, []

@@ -59,6 +59,14 @@ def _run_files(payload: dict) -> _Files | None:
     return _Files(top, common, oid)
 
 
+def in_run(payload: dict) -> bool:
+    """Is this session bound to an open run? True when it cannot be told."""
+    try:
+        return bool(_run_files(payload))
+    except OSError:
+        return True
+
+
 def ships(payload: dict) -> str:
     """What the command would publish, deploy, release or merge; "" when nothing, and outside a run."""
     if payload.get("tool_name") not in ("Bash", "PowerShell"):
@@ -72,6 +80,11 @@ def ships(payload: dict) -> str:
         what = pushed(args, where, files) if sub == "push" else ""
         if what:
             return "a push whose branch could not be told" if what.endswith(f" {_UNKNOWN}") else what
+    for sub, args, where in git_calls(command, cwd):
+        if sub == "merge" and not {"--abort", "--quit", "--help"} & set(args):
+            branch = gitfiles.branch(where)
+            if branch in files.project("Base branch") + files.project("Release branches") + ["main", "master"]:
+                return f"a merge into {branch}"
     what = merge_act(command, cwd, ask=lambda args, where: None)
     if what:
         return what
