@@ -77,9 +77,12 @@ def cmd_guard(args) -> None:
             hooklimit.settle(unchecked)
             refusal = refusal or unchecked
         if refusal:
+            give_back()  # the step does not run, so what it took of the user's word is open again
             _deny(refusal)
             return
-        sent.mark(payload, r, "".join(c for c in str(payload.get("session_id") or "") if c.isalnum()))
+        uncounted = sent.mark(payload, r)
+        if uncounted:
+            notes.insert(0, uncounted)
         if reminder:
             notes.append(reminder)
         if not payload.get("agent_id"):

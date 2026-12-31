@@ -41,10 +41,7 @@ class Landing(Case):
         repo.git("checkout", "-q", "feat/x")
         self.hasnt("the base into a feature", self.run_it(repo, "git merge develop"), '"deny"')
         repo.says("rounds", "init", "x", "--branch", "feat/x", me=run)
-        code, out = repo.orch("rounds", "record", "x", "--clean", "--readers", "backend security P1 P2",
-                              "--not-read", "the server")
-        self.ok(code != 0, "something unread is not green", out)
-        repo.orch("rounds", "record", "x", "--clean", "--readers", "backend security P1 P2", "--not-read", "none")
+        repo.orch("rounds", "record", "x", "--clean")
         repo.git("checkout", "-q", "develop")
         self.hasnt("reviewed, it merges", self.run_it(repo, "git merge feat/x"), '"deny"')
         repo.git("merge", "-q", "--no-ff", "-m", "m", "feat/x")

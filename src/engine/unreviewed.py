@@ -16,16 +16,24 @@ def _exists(ref: str) -> bool:
     return git("rev-parse", "--verify", "--quiet", ref + "^{commit}") is not None
 
 
+def _git(*args: str) -> str:
+    """git's answer; a call that fails leaves the push unchecked, never passed."""
+    out = git("-c", "core.quotepath=false", *args)
+    if out is None:
+        raise RuntimeError(f"git {args[0]} failed")
+    return out
+
+
 def _commits(source: str, known: list[str]) -> dict[str, set[str]]:
     """{commit: its code files} on `source` beyond `known`. A merge commit counts what it adds beyond a plain
     merge of its parents: a conflict resolution, or an edit made while merging."""
-    log = ["log", "--no-renames", "--name-only", "--format=%x00%h"]
+    log = ["log", "--no-renames", "--name-only", "--format=%x00%H"]
     rest = [source, "--not", *known]
-    out = git(*log, "--diff-merges=remerge", *rest)
+    out = git("-c", "core.quotepath=false", *log, "--diff-merges=remerge", *rest)
     if out is None:  # a git older than 2.36
-        out = git(*log, "--diff-merges=dense-combined", *rest)
+        out = _git(*log, "--diff-merges=dense-combined", *rest)
     extra, found = document_paths(), {}
-    for block in (out or "").split("\0"):
+    for block in out.split("\0"):
         commit, _, files = block.partition("\n")
         code = {f for f in files.split("\n") if f and not is_document(f, extra)}
         if code:
@@ -33,14 +41,14 @@ def _commits(source: str, known: list[str]) -> dict[str, set[str]]:
     return found
 
 
-def _reviewed_tips(found: dict, lasting: set[str]) -> list[str]:
-    """Commits a green wave covers: those the ledgers recorded, and green branches holding one of `found`."""
+def _reviewed_tips(source: str, found: dict, lasting: set[str]) -> list[str]:
+    """Commits a green wave covers: those the ledgers recorded, and green branches merged into `source`
+    since it was published, as a rebased one is."""
     every = [read_ledger(p) for p in sorted(ledgers(), key=changed_at, reverse=True)]
-    holding = set()
-    for commit in found:
-        refs = git("for-each-ref", "--contains", commit, "--format=%(refname)", "refs/heads", "refs/remotes") or ""
-        for ref in refs.split():
-            holding.add(ref.removeprefix("refs/heads/").removeprefix("refs/remotes/").removeprefix("origin/"))
+    merged = _git("for-each-ref", "--merged", source, "--format=%(objectname) %(refname:short)",
+                  "refs/heads", "refs/remotes")
+    heads = {name.removeprefix("origin/"): commit
+             for commit, _, name in (line.partition(" ") for line in merged.split("\n")) if commit in found}
     tips = []
     for led in every:
         since = []
@@ -48,8 +56,8 @@ def _reviewed_tips(found: dict, lasting: set[str]) -> list[str]:
             since = [] if row["result"] != "CLEAN" else [*since, row["tip"]]
         tips += [t for t in reversed(since) if t and _exists(t)]
         branch = led["branch"]
-        if branch in holding and branch not in lasting and rounds_verdict(branch, known=every) is None:
-            tips += [r for r in (branch, f"origin/{branch}") if _exists(r)]
+        if branch in heads and branch not in lasting and rounds_verdict(branch, heads[branch], every) is None:
+            tips.append(heads[branch])
     return tips
 
 
@@ -58,10 +66,10 @@ def _same_as_reviewed(source: str, found: dict, tips: list[str]) -> dict:
     base = base_ref()
     for tip in tips[:_COMPARED]:
         fork = git("merge-base", base, tip) if base else None
-        changed = set((git("diff", "--name-only", "--no-renames", fork, tip) or "").split("\n")) if fork else set()
-        read = {f for f in set().union(*found.values()) & changed
-                if git("rev-parse", "--verify", "--quiet", f"{source}:{f}")
-                == git("rev-parse", "--verify", "--quiet", f"{tip}:{f}")}
+        if not fork:
+            continue
+        changed = set(_git("diff", "--name-only", "--no-renames", fork, tip).split("\n"))
+        read = changed - set(_git("diff", "--name-only", "--no-renames", tip, source).split("\n"))
         found = {commit: files - read for commit, files in found.items() if files - read}
         if not found:
             break
@@ -77,12 +85,12 @@ def unread(source: str, lasting: set[str]) -> str | None:
     found = _commits(source, published)
     if not found:
         return None
-    tips = _reviewed_tips(found, lasting)
+    tips = _reviewed_tips(source, found, lasting)
     if tips:
         found = _commits(source, [*published, *tips])
     if found:
         found = _same_as_reviewed(source, found, tips)
     if not found:
         return None
-    return (f"This push carries code that no green review wave read ({', '.join(list(found)[:5])}). "
+    return (f"This push carries code that no green review wave read ({', '.join(c[:9] for c in list(found)[:5])}). "
             f"Read {doc(REVIEW)}")

@@ -111,8 +111,8 @@ Nothing to fill in. It reads your project and asks only what it cannot find.
 ## Updating
 
 Update the plugin, then restart your session. An open run keeps the checks it started with until you renew it
-(below). A run whose folder has a Board but no `pinned/` copy was closed by an earlier version while still in
-use: in its session have the lead run `orch init <run-id>` and save the Board again, which restores it.
+(below). If the lead says its run lost its checks (a run an earlier version closed while still in use), tell it:
+"start this run again", and it restores them.
 
 ## Renewing a run's checks
 
@@ -165,9 +165,10 @@ in seven steps:
 
 - Inside a run it holds the usual publishing, deploying and merging commands. It cannot hold what is done
   outside that session.
-- The review gate reads `gh pr create`, `gh pr merge`, a merge by `gh api`, and `git merge` or `git push`
-  typed as they are. It does not see a command inside a script, another shell or a wrapper (`bash -c`,
-  `sudo`), or a merge made on the website.
+- The review gate is there to stop honest mistakes, not someone set on getting round it. It reads
+  `gh pr create`, `gh pr merge`, a merge by `gh api`, and `git merge`, `git pull` or `git push` typed in the
+  usual ways. A command inside a script or another shell, a file edited by hand, a changed environment
+  variable or a merge made on the website all pass.
 - A run sends many agents, so it uses far more of your model allowance than a single chat.
 - A plan can be committed to git for others to read. Claims between people on different computers are not
   there yet.

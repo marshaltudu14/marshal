@@ -10,12 +10,13 @@ import os
 
 import gitfiles
 from merging import by_api
-from pointers import REVIEW, doc
+from pointers import ENFORCEMENT, REVIEW, doc
 from prcheck import held
 from project import base_ref, values
 from repo import common_dir, git
 from rounds import rounds_verdict
-from shellwords import git_calls
+from shellvars import UNKNOWN, expand, variables
+from shellwords import gh_calls, git_calls
 from unreviewed import unread
 
 _SKIP = {"--abort", "--continue", "--quit", "--help", "--dry-run"}
@@ -34,7 +35,9 @@ def _plain(args: list[str]) -> list[str]:
 
 
 def _short(ref: str) -> str:
-    return ref.lstrip("+").removeprefix("refs/heads/").removeprefix("refs/remotes/").removeprefix("origin/")
+    ref = ref.lstrip("+").removeprefix("refs/").removeprefix("heads/").removeprefix("remotes/")
+    remote, slash, rest = ref.partition("/")
+    return rest if slash and remote in (git("remote") or "origin").split() + ["origin"] else ref
 
 
 def _exists(ref: str) -> bool:
@@ -57,10 +60,11 @@ def landing_check(payload: dict) -> str | None:
         return None
     command = str((payload.get("tool_input") or {}).get("command") or "")
     own = common_dir()  # before any directory is entered: only the run's repository is held
-    if by_api(command):
+    if any(by_api(args) for args, _ in gh_calls(command, str(payload.get("cwd") or ""))):
         return held(f"A merge by the host's interface is not checked against its review. Read {doc(REVIEW)}",
                     "by-api", payload)
     on: dict[str, str] = {}  # the branch each directory is on, as the command leaves it
+    named_in = variables(command)
     for sub, args, where in git_calls(command, str(payload.get("cwd") or "")):
         if not os.path.isdir(where) or gitfiles.common(where) != own:
             continue
@@ -76,11 +80,16 @@ def landing_check(payload: dict) -> str | None:
             continue
         lasting = _long_lived_names()
         plain = [_previous() if a == "-" else a for a in _plain(args)]
+        plain = [w for a in plain for w in (expand(a, named_in) if "$" in a else [a])]
+        untold = (f"Which branch this git {sub} reaches cannot be told: name it in the command. "
+                  f"Read {doc(ENFORCEMENT)}")
         if sub == "push":
             specs = plain[1:] or [here]
             if {"--all", "--mirror"} & set(args) or any(s.lstrip("+") == ":" or "*" in s for s in specs):
                 specs = sorted(lasting)  # every matching branch goes, the lasting ones among them
             for spec in specs:
+                if UNKNOWN in spec or "$" in spec:
+                    return untold
                 source, colon, target = spec.lstrip("+").partition(":")
                 target = _short(target if colon else source)
                 if target in ("HEAD", "@"):
@@ -95,6 +104,8 @@ def landing_check(payload: dict) -> str | None:
                     return why
         elif here in lasting:
             for ref in plain[1:] if sub == "pull" else plain:
+                if UNKNOWN in ref or "$" in ref:
+                    return untold
                 branch = _short(ref)
                 if branch in lasting:
                     continue

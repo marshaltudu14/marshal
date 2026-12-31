@@ -202,7 +202,7 @@ flowchart TD
     faults -->|"no"| green["Units green"]
     green --> many{"More than one unit?"}
     many -->|"yes"| days["Crossing: whole days<br/>two business-validator"]
-    many -->|"yes"| oneui["Crossing: one look and language<br/>ux-reviewer"]
+    many -->|"yes"| oneui["Crossing: one look and language<br/>ux-reviewer, where there are screens"]
     many -->|"yes"| seams["Crossing: the seams between units<br/>one code reader"]
     seams -->|"fault"| units
     seams -->|"clean"| done

@@ -18,7 +18,8 @@ LICENSE = "Apache-2.0"
 TERMS = ("LICENSE", "NOTICE")
 # Before anything else a reviewer reads how a review is run.
 FIRST = ("**%sFirst, before any other file, read `%s/core/05-stages/review-rounds.md` and follow it.** It is "
-         "the one home of how a review is run; do not read only the surface of your unit.\n\n")
+         "the one home of how a review is run: what counts as a fault and what your report owes; sending, "
+         "recording and mending are the lead's. Do not read only the surface of your unit.\n\n")
 
 
 def generate(src, names, tool, out_root):

@@ -44,11 +44,10 @@ class Record(Case):
         """The guard sees the step before the command runs, as it does for every call."""
         repo.hook("Bash", sid, {"command": "echo"}, transcript_path=posix(self.said.path))
 
-    def record(self, repo, *extra, unit="", sid="s", readers="backend security P1 P2"):
+    def record(self, repo, unit="", sid="s"):
         self.seen(repo, sid)
         unit = ("--unit", unit) if unit else ()
-        return repo.orch("rounds", "record", "x", "--clean", "--readers", readers, "--not-read", "none",
-                         *unit, *extra, sid=sid)
+        return repo.orch("rounds", "record", "x", "--clean", *unit, sid=sid)
 
     def refused(self, label, got, part="no complete reading"):
         self.ok(got[0] != 0 and part in got[1], label, got[1])
@@ -120,18 +119,12 @@ class Record(Case):
         self.taken("read by a later one", self.record(repo))
         self.finish()
 
-    def test_carried_angles_spellings_and_repairs(self):
+    def test_a_repair_has_readers_too_and_one_business_reader_is_enough(self):
         repo, _ = self.setup_run()
-        self.send(repo, "x")
-        self.taken("first", self.record(repo))
-        self.send(repo, "x", kinds=("business-validator",))
-        self.refused("a carried security angle is no code reader",
-                     self.record(repo, "--carried", "security P2", readers="backend P1"), "code reader")
-        got = repo.orch("rounds", "record", "x", "--clea", "--readers", "backend security P1 P2",
-                        "--not-read", "none", "--milestone", "", sid="s")
-        self.refused("an abbreviated spelling", got)
         repo.replace(f"{FOLDER}/work/x/reviews/ledger.md", "Kind: feature", "Kind: repair - x")
-        self.refused("a repair has readers too", self.record(repo))
+        self.refused("nobody", self.record(repo))
+        self.send(repo, "x", kinds=("backend-reviewer", "business-validator"))
+        self.taken("two readers", self.record(repo))
         self.finish()
 
     def test_the_runs_earlier_readers_count_and_outside_a_run_nothing_is_checked(self):
@@ -140,8 +133,7 @@ class Record(Case):
         repo.says("bind", "today", run, me=run)
         self.said = Transcript(self.base / "today.jsonl")
         self.taken("sent by the run's earlier session", self.record(repo, sid="today"))
-        got = repo.orch("rounds", "record", "x", "--clean", "--readers", "backend security P1 P2",
-                        "--not-read", "none")
+        got = repo.orch("rounds", "record", "x", "--clean")
         self.taken("a person in a terminal", got)
         self.finish()
 

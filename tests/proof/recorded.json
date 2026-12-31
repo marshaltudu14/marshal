@@ -420,18 +420,6 @@
    "decision": "deny",
    "words": "Branch feat/x needs a green review wave on the code that would ship. After a repair or a code change, read again what it touched, until a wave finds nothing. Read <repo>/.claude/orch/<run>/f/REVIEWS.md and core/05-stages/review-rounds.md"
   },
-  "reader rule of a wave | wave with no security reader": {
-   "decision": "",
-   "words": ""
-  },
-  "reader rule of a wave | wave with one business reader": {
-   "decision": "",
-   "words": ""
-  },
-  "reader rule of a wave | wave with no business reader": {
-   "decision": "",
-   "words": ""
-  },
   "gate wave | after the refused waves": {
    "decision": "",
    "words": ""
@@ -957,18 +945,6 @@
   "gate wave | pull request without a wave": {
    "decision": "deny",
    "words": "Branch feat/x needs a green review wave on the code that would ship. After a repair or a code change, read again what it touched, until a wave finds nothing. Read <repo>/.claude/orch/<run>/f/REVIEWS.md and core/05-stages/review-rounds.md"
-  },
-  "reader rule of a wave | wave with no security reader": {
-   "decision": "refused",
-   "words": "orch: a green wave names security and two business readers (P1, P2, P3) with their organizations; angles not read again go in --carried, and a fresh business reader always reads"
-  },
-  "reader rule of a wave | wave with one business reader": {
-   "decision": "refused",
-   "words": "orch: a green wave names security and two business readers (P1, P2, P3) with their organizations; angles not read again go in --carried, and a fresh business reader always reads"
-  },
-  "reader rule of a wave | wave with no business reader": {
-   "decision": "refused",
-   "words": "orch: a green wave names security and two business readers (P1, P2, P3) with their organizations; angles not read again go in --carried, and a fresh business reader always reads"
   },
   "gate wave | after the refused waves": {
    "decision": "deny",
@@ -1496,18 +1472,6 @@
    "decision": "deny",
    "words": "Branch feat/x needs a green review wave on the code that would ship. After a repair or a code change, read again what it touched, until a wave finds nothing. Read <repo>/.claude/orch/<run>/f/REVIEWS.md and core/05-stages/review-rounds.md"
   },
-  "reader rule of a wave | wave with no security reader": {
-   "decision": "refused",
-   "words": "orch: a green wave names security and two business readers (P1, P2, P3) with their organizations; angles not read again go in --carried, and a fresh business reader always reads"
-  },
-  "reader rule of a wave | wave with one business reader": {
-   "decision": "refused",
-   "words": "orch: a green wave names security and two business readers (P1, P2, P3) with their organizations; angles not read again go in --carried, and a fresh business reader always reads"
-  },
-  "reader rule of a wave | wave with no business reader": {
-   "decision": "refused",
-   "words": "orch: a green wave names security and two business readers (P1, P2, P3) with their organizations; angles not read again go in --carried, and a fresh business reader always reads"
-  },
   "gate wave | after the refused waves": {
    "decision": "deny",
    "words": "Branch feat/x needs a green review wave on the code that would ship. After a repair or a code change, read again what it touched, until a wave finds nothing. Read <repo>/.claude/orch/<run>/f/REVIEWS.md and core/05-stages/review-rounds.md"
@@ -2033,18 +1997,6 @@
   "gate wave | pull request without a wave": {
    "decision": "deny",
    "words": "Branch feat/x needs a green review wave on the code that would ship. After a repair or a code change, read again what it touched, until a wave finds nothing. Read <repo>/.claude/orch/<run>/f/REVIEWS.md and core/05-stages/review-rounds.md"
-  },
-  "reader rule of a wave | wave with no security reader": {
-   "decision": "",
-   "words": ""
-  },
-  "reader rule of a wave | wave with one business reader": {
-   "decision": "",
-   "words": ""
-  },
-  "reader rule of a wave | wave with no business reader": {
-   "decision": "",
-   "words": ""
   },
   "gate wave | after the refused waves": {
    "decision": "",
@@ -2572,18 +2524,6 @@
    "decision": "deny",
    "words": "Branch feat/x needs a green review wave on the code that would ship. After a repair or a code change, read again what it touched, until a wave finds nothing. Read <repo>/.claude/orch/<run>/f/REVIEWS.md and core/05-stages/review-rounds.md"
   },
-  "reader rule of a wave | wave with no security reader": {
-   "decision": "refused",
-   "words": "orch: a green wave names security and two business readers (P1, P2, P3) with their organizations; angles not read again go in --carried, and a fresh business reader always reads"
-  },
-  "reader rule of a wave | wave with one business reader": {
-   "decision": "refused",
-   "words": "orch: a green wave names security and two business readers (P1, P2, P3) with their organizations; angles not read again go in --carried, and a fresh business reader always reads"
-  },
-  "reader rule of a wave | wave with no business reader": {
-   "decision": "refused",
-   "words": "orch: a green wave names security and two business readers (P1, P2, P3) with their organizations; angles not read again go in --carried, and a fresh business reader always reads"
-  },
   "gate wave | after the refused waves": {
    "decision": "deny",
    "words": "Branch feat/x needs a green review wave on the code that would ship. After a repair or a code change, read again what it touched, until a wave finds nothing. Read <repo>/.claude/orch/<run>/f/REVIEWS.md and core/05-stages/review-rounds.md"
@@ -3109,18 +3049,6 @@
   "gate wave | pull request without a wave": {
    "decision": "deny",
    "words": "Branch feat/x needs a green review wave on the code that would ship. After a repair or a code change, read again what it touched, until a wave finds nothing. Read <repo>/.claude/orch/<run>/f/REVIEWS.md and core/05-stages/review-rounds.md"
-  },
-  "reader rule of a wave | wave with no security reader": {
-   "decision": "refused",
-   "words": "orch: a green wave names security and two business readers (P1, P2, P3) with their organizations; angles not read again go in --carried, and a fresh business reader always reads"
-  },
-  "reader rule of a wave | wave with one business reader": {
-   "decision": "refused",
-   "words": "orch: a green wave names security and two business readers (P1, P2, P3) with their organizations; angles not read again go in --carried, and a fresh business reader always reads"
-  },
-  "reader rule of a wave | wave with no business reader": {
-   "decision": "refused",
-   "words": "orch: a green wave names security and two business readers (P1, P2, P3) with their organizations; angles not read again go in --carried, and a fresh business reader always reads"
   },
   "gate wave | after the refused waves": {
    "decision": "deny",

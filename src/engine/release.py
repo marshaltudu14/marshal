@@ -6,7 +6,7 @@ import re
 import gitfiles
 from facts import Facts
 from layout import norm
-from merging import merge_act
+from merging import merge_act, merges
 from publishing import deployment
 from shellwords import _CD, git_calls, mask
 
@@ -81,8 +81,7 @@ def release_target(command: str, cwd: str, facts: Facts) -> str:
     base = cwd or os.getcwd()
     there = _repository(os.path.join(base, moved[-1].strip("\"'")) if moved else base)
     if merge_act(command, cwd, unasked):
-        parts += [f"{' '.join(part.split())} in {there}" for part in re.split(r"[;&|\n]+", command)
-                  if re.search(r"\bpr\s+merge\b|pulls/[^/\s]+/merge\b", part)]
+        parts += [f"gh {' '.join(args)} in {there}" for args, _ in merges(command, cwd)]
     words = deployment(command, facts.project("Release commands"))
     if words:
         parts.append(f"{words[:80]} in {there}")

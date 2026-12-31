@@ -72,8 +72,7 @@ class CodeState(Case):
         repo.says("rounds", "init", "f", "--branch", "feat/x", me=run)
         ledger = f"{FOLDER}/work/f/reviews/ledger.md"
         repo.write(ledger, repo.read(ledger) + "Unit: A = a.py\nUnit: B = b.py\nUnit: C = blob.bin\n")
-        repo.says("rounds", "record", "f", "--unit", "A", "--clean", "--readers",
-                  "security P1-shop P2-school", "--not-read", "none", me=run)
+        repo.says("rounds", "record", "f", "--unit", "A", "--clean", me=run)
         read, real = [], subprocess.run
 
         def counted(args, *more, **kw):

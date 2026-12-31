@@ -117,7 +117,9 @@ def _ended(agent: dict) -> None:
 def _coverage(agent: dict, report: str) -> None:
     """Did the report say, on a line of its own, that all of its unit was read?"""
     lines = _NOT_READ.findall(report)
-    agent["partial"] = not lines or not all(_COMPLETE.match(line.strip()) for line in lines)
+    unread = [line.strip() for line in lines if not _COMPLETE.match(line.strip())]
+    agent["partial"] = not lines or bool(unread)
+    agent["line"] = unread[0][:80] if unread else ""
     agent.pop("stopped", None)
 
 

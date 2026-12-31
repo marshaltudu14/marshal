@@ -15,6 +15,11 @@ part-of: {{command}}
 leave it: record their words with `orch allow leave "<what the user said>"`. To take it up again:
 `orch init <run-id>`, then write the Board.
 
+**What it is for.** It stops the honest mistakes of the lead and its agents: shipping or opening a pull request
+unreviewed, recording green with a reader missing, stopped or partial, in the ordinary ways a command is typed.
+It is **not a defence against someone set on getting round it**: a file edited by hand or by a script, an
+environment variable changed, a command wrapped or disguised, a merge made on the website all pass.
+
 ## Refused
 
 | Kind | Refused | Until |
@@ -22,7 +27,7 @@ leave it: record their words with `orch allow leave "<what the user said>"`. To 
 | `release` | a push to `main`, `master` or a release branch, of a tag or of every branch; publishing or deploying by the usual commands and the project's; a migration of a deployed database; a merge of a pull request no person approved | the user's word is recorded |
 | `own-files` | a change of the run's pinned copy or of a session's binding | never |
 | renewing | an agent of a run renewing a run's copy | never; the user types `git {{package}}-renew` |
-| `wave` | a pull request opened or merged, a merge or push into the base or a release branch, without a green review wave; a green record without complete readers of that unit; a hand-written wave or waiver ([`review-rounds.md`](../../05-stages/review-rounds.md)) | the wave is recorded green, or the user's word |
+| `wave` | a pull request opened or merged, a merge or push into the base or a release branch, without a green review wave; a green record without complete readers of that unit; a hand-written wave or waiver, or a feature's ledger turned into a repair ([`review-rounds.md`](../../05-stages/review-rounds.md)) | the wave is recorded green, or the user's word |
 | `unread` | after a compaction: sending an agent, committing or writing outside the run files (`{{folder}}/work/`, `private/`). At any time: sending an agent, a pull request or closing a milestone before the file on the `NOW:` line was read | the named files are read |
 | `close` | ticking a batch check, QA walk, scale pass or review gate without its record; closing a milestone while a page it touched has no look; closing a finding with no `lesson:` line | the record is written |
 | `lesson` | a command or a write that a project's hook lesson names | the user's word |
@@ -34,9 +39,10 @@ leave it: record their words with `orch allow leave "<what the user said>"`. To 
 ## What the review gate reads
 
 `gh pr create`, `gh pr merge` (name the branch: a number or address is refused), a merge by `gh api`, and
-`git merge` or `git push` into the base or a release branch; in a run only. A green record counts each reader
-once, on the code that would ship. **Not seen:** a command inside a script, another shell or a wrapper
-(`bash -c`, `sudo`), and a merge made on the website.
+`git merge`, `git pull` or `git push` into the base or a release branch (name the branch a push reaches); in a
+run only. A green record counts each reading once, on the code that would ship. **Not seen:** a command inside
+a script or another shell (`bash -c`), a merge or a branch changed through the host by other calls, and
+anything done on the website.
 
 ## After a refusal
 

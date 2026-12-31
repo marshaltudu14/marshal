@@ -13,7 +13,7 @@ from ledger import (ROUNDS_NEEDED, add_wave, changed_at, counts, ledgers, read_l
 from package import core
 from pointers import LEDGER, REVIEW, doc
 from project import long_lived
-from readers import require, session
+from readers import require, session, unit_readers
 from repo import git, home, root
 from say import die
 from sessions import resolve_me
@@ -84,8 +84,11 @@ def cmd_rounds(args) -> None:
         if path.exists():
             die(f"{path} exists already")
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(ledger_template().replace("<feature>", args.feature)
-                         .replace("<branch>", args.branch).encode("utf-8"))
+        text = ledger_template().replace("<feature>", args.feature).replace("<branch>", args.branch)
+        if args.repair:
+            reason = " ".join(args.repair.split())
+            text = re.sub(r"^Kind:.*$", lambda _: f"Kind: repair - {reason}", text, flags=re.M)
+        path.write_bytes(text.encode("utf-8"))
         print(path)
         return
 
@@ -115,9 +118,7 @@ def cmd_rounds(args) -> None:
         else:
             if not args.clean and not args.faults:
                 die("say the result: --clean, or --faults <n>")
-            if args.milestone:
-                named = [args.milestone]
-            elif not named:
+            if not named:
                 if led["units"]:
                     die("this feature is read in units: --unit <name> ("
                         + ", ".join(scopes(led)) + ")")
@@ -126,43 +127,20 @@ def cmd_rounds(args) -> None:
                 die("a green wave reads one unit: record each on its own")
             if args.faults and named == ["crossing"]:
                 die("a fault between pages reopens its units: --unit crossing,<unit>,...")
-            readers, carried = args.readers or "", args.carried or ""
-            fresh = set(re.findall(r"\bP[123]\b", readers))
-            business = fresh | set(re.findall(r"\bP[123]\b", carried))
-            if args.clean and not args.milestone and (args.not_read or "").strip().lower() != "none":
-                die("a unit with anything unread is not green: say --not-read none once every reader reports all "
-                    "of its unit read, else cut the unit in two and read the unread part. "
-                    f"Read {doc(REVIEW)}")
-            if args.clean and not args.milestone and led["kind"] == "feature":
-                crossing = named == ["crossing"]
-                if crossing and not re.search(r"backend|frontend|code", readers + " " + carried, re.I):
-                    die("the crossing also has a code reader for the seams between units: name it in --readers "
-                        "(backend or frontend). "
-                        f"Read {doc(REVIEW)}")
-                if carried and (crossing or not any(
-                        r["scope"] == named[0] and r["result"] != "RESET" for r in led["rows"])):
-                    die(f"nothing is carried over into the first wave or into the crossing. Read {doc(LEDGER)}")
-                if not fresh or len(business) < 2 or (
-                        not crossing and "security" not in (readers + " " + carried).lower()):
-                    die("a green wave names security and two business readers (P1, P2, P3) with "
-                        "their organizations; angles not read again go in --carried, and a fresh "
-                        f"business reader always reads. Read {doc(LEDGER)}")
-            if args.clean and not args.milestone and held:
-                require(held, led, named[0], carried)
-            if carried:
-                readers = f"{readers}; carried: {carried}"
+            if args.clean and held:
+                require(held, led, named[0])
             for scope in named:
                 state = scope_state(led, scope, ref)
-                number = "-" if args.milestone else str(
-                    1 + sum(1 for r in led["rows"] if r["scope"] == scope and r["result"] != "RESET"))
+                number = str(1 + sum(1 for r in led["rows"] if r["scope"] == scope and r["result"] != "RESET"))
                 tip = ""
-                if args.clean and not args.milestone and all(
+                if args.clean and all(
                         have >= ROUNDS_NEEDED[led["kind"]] for one, have in counts(led, ref) if one != scope):
                     tip = git("rev-parse", "--verify", "--quiet", ref + "^{commit}") or ""  # all is green on it
-                keep(scope, {"n": number, "scope": scope, "code": state or "-", "readers": readers,
-                             "faults": args.faults or 0, "at": iso(),
+                who = " ".join(sorted(a["type"] for a in unit_readers(held, led, scope))) if held else ""
+                keep(scope, {"n": number, "scope": scope, "code": state or "-",
+                             "readers": who or "not told by a run", "faults": args.faults or 0, "at": iso(),
                              "result": "CLEAN" if args.clean else "FAULTS", "tip": tip})
-            if not args.milestone and git("status", "--porcelain", "--untracked-files=no"):
+            if git("status", "--porcelain", "--untracked-files=no"):
                 print("orch: note - uncommitted changes are not part of the recorded code",
                       file=sys.stderr)
         led = read_ledger(path)

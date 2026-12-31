@@ -107,12 +107,9 @@ def parser() -> argparse.ArgumentParser:
     sp.add_argument("note", nargs="?", help="reset: what was found outside a wave")
     sp.add_argument("--branch", help="init: the feature branch")
     sp.add_argument("--orch")
-    sp.add_argument("--readers", help="record: who read, with the business readers' organizations")
-    sp.add_argument("--carried", help="record: angles and readers not read again, still green")
+    sp.add_argument("--repair", help="init: the reason this is a single repair, not a feature")
     sp.add_argument("--clean", action="store_true", help="record: the wave found nothing (green)")
     sp.add_argument("--faults", type=int)
-    sp.add_argument("--not-read", dest="not_read", help="record: what no reader read; a green wave needs none")
-    sp.add_argument("--milestone", help="record: an earlier wave of a milestone; it does not count")
     sp.add_argument("--unit", help="record, reset: the unit read, or crossing")
 
     sp = command("allow", allowing.cmd_allow, "record the user's word or an emergency: one refused call passes")

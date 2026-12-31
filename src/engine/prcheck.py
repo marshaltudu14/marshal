@@ -8,13 +8,14 @@ import re
 import gitfiles
 from allowing import log, take_allow, want
 from layout import norm
-from pointers import REVIEW, doc
+from pointers import ENFORCEMENT, doc
 from repo import common_dir, git, root
 from rounds import rounds_verdict
 from sessions import sid_file
-from shellwords import invoked
+from shellwords import gh_calls
 
-PR_COMMAND = r"(?<![\w.-])gh(?:\.exe)?(?:\s+(?:-R|--repo)[\s=]\S+)?\s+pr\s+(create|merge)\b"
+_VALUED = {"-b", "--body", "-F", "--body-file", "-t", "--subject", "-R", "--repo", "-A", "--author-email",
+           "--match-head-commit"}
 
 
 def pr_check(payload: dict) -> str | None:
@@ -22,40 +23,29 @@ def pr_check(payload: dict) -> str | None:
     if payload.get("tool_name") not in ("Bash", "PowerShell"):
         return None
     command = str((payload.get("tool_input") or {}).get("command") or "")
-    if "gh" not in command or " pr " not in command:
+    calls = [(args, where) for args, where in gh_calls(command, str(payload.get("cwd") or ""))
+             if args[:2] in (["pr", "create"], ["pr", "merge"])]
+    if not calls:
         return None
     own = common_dir()  # before any directory is entered: only the run's repository is held
-    for part, hit in invoked(command, PR_COMMAND):
-        args = command[part.start() + hit.end():part.end()]
-        words = re.findall(r"\"[^\"]*\"|'[^']*'|\S+", args)
-        words = [w.strip("\"'") for w in words]
-        moved = re.findall(r"(?:^|[;&|\n])\s*(?:cd|Set-Location)\s+(\"[^\"]+\"|'[^']+'|[^\s;&|]+)",
-                           command[:part.start()])
-        where = payload.get("cwd") or os.getcwd()
-        if moved:
-            target = moved[-1].strip("\"'")
-            target = re.sub(r"^/([A-Za-z])/", r"\1:/", target) if os.name == "nt" else target
-            where = os.path.join(where, target)
+    for args, where in calls:
         if os.path.isdir(where):
             if gitfiles.common(where) != own:
                 continue
             os.chdir(where)
-        branch = ""
+        words, branch = args[2:], ""
         for i, word in enumerate(words):
             if word in ("--head", "-H") and i + 1 < len(words):
                 branch = words[i + 1]
             elif word.startswith("--head="):
                 branch = word[7:]
-        if hit.group(1) == "merge":
-            takes_value = {"-b", "--body", "-F", "--body-file", "-t", "--subject",
-                           "-R", "--repo", "-A", "--author-email", "--match-head-commit"}
-            plain = [w for i, w in enumerate(words) if not w.startswith("-")
-                     and not (i and words[i - 1] in takes_value)]
+        if args[1] == "merge":
+            plain = [w for i, w in enumerate(words) if not w.startswith("-") and not (i and words[i - 1] in _VALUED)]
             if plain:
                 branch = plain[0]
                 if re.match(r"^(#?\d+|https?://.*)$", branch):
-                    return (f"The review wave is checked by branch, and this merge gives a number or an address. "
-                            f"Read {doc(REVIEW)}")
+                    return (f"The review wave is checked by branch, and this merge gives a number or an address: "
+                            f"name the branch instead. Read {doc(ENFORCEMENT)}")
         branch = branch.split(":")[-1] or git("rev-parse", "--abbrev-ref", "HEAD") or ""
         if branch and branch != "HEAD":
             why = held(rounds_verdict(branch), branch, payload)

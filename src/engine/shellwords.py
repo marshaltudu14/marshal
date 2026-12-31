@@ -33,24 +33,134 @@ def _command_words(command: str) -> str:
     return re.sub(r"(?<![^\s;&|()])#[^\n]*", lambda m: ";" + "_" * (len(m.group(0)) - 1), masked)
 
 
-_GIT = re.compile(r"(?:^|[;&|({\n])\s*(?:\w+=\S*\s+)*git(?:\.exe)?((?:\s+-[Cc]\s+(?:\"[^\"]*\"|'[^']*'|\S+))*(?:\s+--?[\w-]+(?:=\S+)?)*)\s+([a-z][\w-]*)")
+_PIECE = re.compile(
+    r"(?P<joined>[\\`]\r?\n)"
+    r"|<<-?[ \t]*(['\"]?)(?P<mark>\w+)\2"
+    r"|(?P<here>@'\r?\n.*?\r?\n'@|@\"\r?\n.*?\r?\n\"@)"
+    r"|'(?P<single>[^']*)'"
+    r"|\"(?P<double>(?:\\.|[^\"\\])*)\""
+    r"|(?P<comment>(?<![^\s;&|()])#[^\n]*)"
+    r"|(?P<redirect>\d?>>?(?:&\d?)?|<+)"
+    r"|(?P<end>[;&|\n()])"
+    r"|(?P<space>[ \t\r]+)"
+    r"|(?P<plain>[^\s'\"#;&|()<>\\`@]+|.)", re.S)
+
+
+def plain_commands(command: str) -> list[list[str]]:
+    """The words of each command of a line, as the shell would hand them on: quotes taken off, comments,
+    redirections and the text of a here-document left out, a continued line joined."""
+    out, words, word, marks, skip, at = [], [], None, [], False, 0
+
+    def put() -> None:
+        nonlocal word, skip
+        if word is None:
+            return
+        if word in ("{", "}"):
+            close()
+        elif skip:
+            skip = False
+        else:
+            words.append(word)
+        word = None
+
+    def close() -> None:
+        nonlocal words, skip
+        if words:
+            out.append(words)
+        words, skip = [], False
+
+    while at < len(command):
+        hit = _PIECE.match(command, at)
+        at = hit.end()
+        kind = hit.lastgroup
+        if kind in ("single", "double", "plain", "here"):
+            text = hit.group(kind)
+            if kind == "double":
+                text = re.sub(r'\\(["\\$`])', r"\1", text)
+            word = (word or "") + text
+            continue
+        put()
+        if kind == "mark":
+            marks.append(hit.group("mark"))
+        elif kind == "redirect":
+            skip = not re.search(r"&\d$", hit.group(0))
+        elif kind == "end":
+            close()
+            while hit.group(0) == "\n" and marks:
+                last = re.compile(rf"^[ \t]*{marks.pop(0)}[ \t]*\r?$", re.M).search(command, at)
+                at = last.end() if last else len(command)
+    put()
+    close()
+    return out
+
+
+_BEFORE = {"then", "do", "else", "elif", "if", "while", "until", "!", "{", "time", "nohup", "command", "sudo",
+           "env", "exec", "xargs", "="}
+_ASSIGNS = re.compile(r"(\$?[\w:.]+=.*|\$[\w:]+)$", re.S)
+_ONLY_NAMES = {"echo", "printf", "grep", "egrep", "rg", "ag", "findstr", "select-string", "cat", "type", "head",
+               "tail", "less", "man", "which", "write-host", "write-output"}
+_MOVES = {"cd", "set-location", "pushd", "sl"}
+
+
+def _program(word: str) -> str:
+    return word.replace("\\", "/").split("/")[-1].lower().removesuffix(".exe")
+
+
+def _path(where: str, target: str) -> str:
+    if os.name == "nt":
+        target = re.sub(r"^/([A-Za-z])/", r"\1:/", target)
+    return os.path.join(where, target)
+
+
+def _runs(command: str, cwd: str):
+    """(words from the program on, directory) of each command of a line, `cd` followed."""
+    where = cwd or os.getcwd()
+    for words in plain_commands(command):
+        at = 0
+        while at < len(words) and (words[at] in _BEFORE or _ASSIGNS.match(words[at])
+                                   or at and words[at].startswith("-")):
+            at += 1
+        words = words[at:]
+        if not words:
+            continue
+        if _program(words[0]) in _MOVES:
+            named = [w for w in words[1:] if not w.startswith("-")]
+            if named:
+                where = _path(where, named[0])
+            continue
+        yield words, where
 
 
 def git_calls(command: str, cwd: str) -> list[tuple[str, list[str], str]]:
     """(subcommand, arguments, directory) of each git call a command makes."""
-    masked, out = _command_words(command), []
-    for hit in _GIT.finditer(masked):
-        end = re.search(r"[;&|\n)}]", masked[hit.end():])
-        stop = hit.end() + end.start() if end else len(command)
-        args = [w.strip("\"'") for w in re.findall(r"\"[^\"]*\"|'[^']*'|\S+", command[hit.end():stop])]
-        args = [a for a in args if not re.match(r"^\d?>", a)]
-        where = cwd or os.getcwd()
-        moved = _CD.findall(command[:hit.start() + 1])
-        dash = re.findall(r"-C\s+(\"[^\"]*\"|'[^']*'|\S+)", command[hit.start():hit.end()])
-        for target in moved + dash:
-            where = os.path.join(where, re.sub(r"^/([A-Za-z])/", r"\1:/", target.strip("\"'"))
-                                 if os.name == "nt" else target.strip("\"'"))
-        out.append((hit.group(2), args, where))
+    out = []
+    for words, where in _runs(command, cwd):
+        if _program(words[0]) != "git":
+            continue
+        at = 1
+        while at < len(words) and words[at].startswith("-"):
+            if words[at] == "-C" and at + 1 < len(words):
+                where = _path(where, words[at + 1])
+            at += 2 if words[at] in ("-C", "-c", "--git-dir", "--work-tree", "--namespace") else 1
+        if at < len(words) and re.match(r"[a-z][\w-]*$", words[at].rstrip("}")):
+            out.append((words[at].rstrip("}"), words[at + 1:], where))
+    return out
+
+
+def gh_calls(command: str, cwd: str) -> list[tuple[list[str], str]]:
+    """(arguments from the subcommand on, directory) of each gh call, behind any wrapper; a command that only
+    reads or prints what it is given runs nothing."""
+    out = []
+    for words, where in _runs(command, cwd):
+        if _program(words[0]) in _ONLY_NAMES:
+            continue
+        for at, word in enumerate(words):
+            if _program(word) == "gh":
+                args = words[at + 1:]
+                while args and args[0].startswith("-"):
+                    args = args[2 if args[0] in ("-R", "--repo") else 1:]
+                out.append((args, where))
+                break
     return out
 
 
@@ -65,20 +175,6 @@ def changes_repository(sub: str, args: list[str]) -> bool:
     if sub == "clean":
         return any(re.match(r"^-[a-z]*f", a) for a in args)
     return False
-
-
-_NAMES_ONLY = re.compile(r"\s*(?:#|(?:echo|printf|grep|egrep|rg|ag|findstr|select-string|cat|type|head|tail|less|man|"
-                         r"which|write-host|write-output)\b)", re.I)
-
-
-def invoked(command: str, pattern: str):
-    """(start of its part, match) for each unquoted `pattern` a command may run, behind any wrapper; a part that
-    only reads or prints what it is given runs nothing."""
-    masked = _command_words(command)
-    for part in re.finditer(r"[^;&|\n(){}]+", masked):
-        if not _NAMES_ONLY.match(part.group(0)):
-            for hit in re.finditer(pattern, part.group(0)):
-                yield part, hit
 
 
 def runs(command: str, pattern: str):

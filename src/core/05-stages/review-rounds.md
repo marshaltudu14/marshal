@@ -14,17 +14,16 @@ part-of: orchestrate
 A feature is **complete** when every unit and the crossing are **green**: a wave of fresh readers found
 nothing. Until then it is "written and checked", never "complete", "done" or "ready".
 
-**Built and checked, a feature is reviewed, mended and reviewed again until green.** The next feature or new
-work waits for that, unless the user says otherwise.
+**Built and checked, a feature is reviewed, mended and reviewed again until green.** No new feature starts
+before that, unless the user says so; say at once what is queued. A question waiting for the user holds only
+what depends on it.
 
 ## One wave, repeated until it finds nothing
 
 1. A wave reads **every angle** of a unit: backend, database, security, scalability, every client's code,
    the screens as users meet them, business. Read to its end, then everything found is mended together.
-2. After the repair the unit is read again by **fresh readers**, who are not told what was found or that
-   something was mended. Read again: the code reader's angles that had a fault or whose code the repair
-   touched, and one business reader; **both** business readers when what people see or can do changed.
-   Angles that were clean and untouched stay clean. **In doubt whether it was touched, it was.**
+2. After the repair the unit is read again **whole**, by the same seats, all **fresh readers**, who are not
+   told what was found or that something was mended. Nothing is carried over from an earlier wave.
 3. Repeat until a wave finds nothing: that is green; no further clean wave follows.
 4. A later code change reopens the units it touches.
 5. The same part with faults in **three waves** is not patched again: think it through anew (brief, plan,
@@ -52,9 +51,9 @@ them with why. No fault moves there to save a wave.
 ## Units: how much one reader reads
 
 A large feature is read in **units**: one job of one person end to end (screens, server, database, rights,
-messages, help, every device), about ten screens. Every reader reports each part as read or not read; a unit
-with anything unread is not green: cut it in two and read it again. What nobody here can see goes
-under `NOT SEEN` and to the user.
+messages, help, every device), about ten screens. Every reader reports each part **its role reads** as read
+or not read; a unit with any of them unread is not green: send that reader again, or cut the unit in two.
+What nobody here can see goes under `NOT SEEN` and to the user.
 
 - Units are cut from the page list, each page in exactly one unit; shared code is named in every unit that
   uses it.
@@ -75,7 +74,7 @@ under `NOT SEEN` and to the user.
   an angle without proof was not read.**
 - **Security has a reader of its own** (`security-auditor`) where the unit touches sign-in, rights, money,
   personal data, files or people from outside. Elsewhere it is one of the code reader's angles.
-- An angle the feature does not have is written `N/A, because…`. Business and security never are.
+- An angle the feature does not have is written `N/A, because…` in the report. Business and security never are.
 
 The business readers, from three points of view:
 
@@ -106,8 +105,8 @@ findings.
 
 When all units of an area are green, one wave plays whole days **across** them: two business readers (P3 is
 always one; P1 and P2 take turns), one code reader for the seams between units (what one hands the next:
-calls, data, rights, states, order of migrations) and one `ux-reviewer` who looks at all pages of the area side
-by side for one look and one language. A simulated plan ([`simulate.md`](simulate.md)) has its cases played here. Repeated until green; a fault reopens only its units.
+calls, data, rights, states, order of migrations) and, where the project has screens, one `ux-reviewer` who
+looks at all pages of the area side by side for one look and one language. A simulated plan ([`simulate.md`](simulate.md)) has its cases played here. Repeated until green; a fault reopens only its units.
 
 ## What a clean reader owes
 
@@ -142,10 +141,12 @@ One ledger each, in the order a customer meets them, one after another unless th
 ## Recorded and enforced
 
 `orch rounds init | record | reset | show` keeps the ledger
-([`artifacts/reviews-ledger.md`](artifacts/reviews-ledger.md)). In a run, a green record counts only readers
-sent for that `AREA` whose report says `NOT READ : none`, and the guard holds pull requests, merges and pushes
-while a wave is owed ([`../00-core/rules/enforcement.md`](../00-core/rules/enforcement.md)). What it does **not see**
-(named there) only you hold, as you alone hold that a reader truly read what it reports. A change to documents only, or a merge of the base
+([`artifacts/reviews-ledger.md`](artifacts/reviews-ledger.md)). In a run there is one way to green: every seat
+above was sent with the unit's `AREA` line on the code that ships and returned `NOT READ : none`. The guard
+holds pull requests, merges and pushes while a wave is owed
+([`../00-core/rules/enforcement.md`](../00-core/rules/enforcement.md)). It catches honest mistakes, not
+deliberate ways round; you alone hold that a reader truly read, and that a security reader was sent where
+needed. A change to documents only, or a merge of the base
 branch without a conflict in the feature's files, leaves the review standing.
 
 Say what reading cannot prove: payments, delivery, load.

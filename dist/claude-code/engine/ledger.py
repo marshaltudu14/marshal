@@ -32,6 +32,13 @@ def changed_at(path: Path) -> float:
     return max(p.stat().st_mtime for p in [path, *path.parent.glob("*.md")])
 
 
+def waiver_of(text: str) -> str:
+    """The user's words on a ledger's Waiver line; "" when nothing is waived."""
+    found = re.search(r"^Waiver:[ \t]*(.*)$", text.replace("\r\n", "\n"), re.M)
+    given = found.group(1).strip() if found else ""
+    return "" if given.lower() in ("", "none") or given.startswith("<") else given
+
+
 def read_ledger(path: Path) -> dict:
     text = path.read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n")
 
@@ -42,7 +49,6 @@ def read_ledger(path: Path) -> dict:
     kind = line("Kind").split()
     kind = kind[0].lower() if kind else ""
     branch = line("Branch").strip("`")
-    waiver = line("Waiver")
     units = {}
     for name, globs in re.findall(r"^Unit:[ \t]*([^=\n]+?)[ \t]*(?:=(.*))?$", text, re.M):
         if not name.startswith("<"):
@@ -66,7 +72,7 @@ def read_ledger(path: Path) -> dict:
     if not branch or kind not in ROUNDS_NEEDED:
         broken.append("the Branch or Kind line")
     return {"path": path, "name": path.parent.parent.name, "branch": branch, "kind": kind,
-            "waiver": "" if waiver.lower() in ("", "none") or waiver.startswith("<") else waiver,
+            "waiver": waiver_of(text),
             "units": units, "rows": [row for _, row in sorted(waves, key=lambda w: w[0])], "broken": broken}
 
 

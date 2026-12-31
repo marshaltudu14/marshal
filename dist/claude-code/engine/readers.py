@@ -1,4 +1,4 @@
-"""A green record counts only readers sent for that unit, on that code, who read all of it.
+"""A green record counts only readers sent for that unit, on that code, who read all of their part of it.
 
 The check runs inside `rounds record`, so however the command is spelled it is checked. It holds a session
 bound to an open run; a person's own terminal is not held.
@@ -11,20 +11,21 @@ import os
 import re
 from pathlib import Path
 
-from agents import READERS
+import kinds
 from allowing import log, take_allow, want
 from binding import bound_run
 from edits import written
 from layout import norm
+from ledger import waiver_of
 from pointers import ENFORCEMENT, LEDGER, REVIEW, doc
 from repo import common_dir
 from say import die
-from sent import code_mark, marks
+from sent import REVIEWERS, code_mark, kept
 from sessions import sid_file
 from transcript import scan
 
 _CODE = {"backend-reviewer", "frontend-reviewer"}
-_CODE_CARRIED = re.compile(r"\b(backend|frontend|code)\b", re.I)
+_TRIES = 20  # a long session record is read in parts
 
 
 class Session:
@@ -32,16 +33,19 @@ class Session:
 
     def __init__(self, coord: Path, oid: str, sid: str):
         self.coord, self.oid = coord, oid
-        self.agents, self.marks, self.transcript, self.unread = {}, {}, "", True
+        self.agents, self.transcript, self.unread = {}, "", True
         own = re.sub(r"[^A-Za-z0-9]", "", sid)
         bound = [f.name[5:] for f in coord.glob(".sid-*") if f.read_text(encoding="utf-8").strip() == oid]
         for one in [*(b for b in bound if not own.endswith(b)), own]:
             cache = coord / "read" / f".scan-{one}.json"
             state = _cached(cache)
             path = str(state.get("path") or "")
-            fresh = scan(path, cache) if path else None
-            self.agents.update((fresh or state).get("agents", {}))
-            self.marks.update(marks(coord, one))
+            fresh = None
+            for _ in range(_TRIES if path else 0):
+                fresh = scan(path, cache)
+                if fresh:
+                    break
+            self.agents.update((fresh or _cached(cache)).get("agents", {}))
             if one == own:
                 self.transcript, self.unread = path, fresh is None
 
@@ -49,7 +53,7 @@ class Session:
         """The reviewers sent for one unit of one feature."""
         area = [feature.casefold(), scope.casefold()]
         return {ident: a for ident, a in self.agents.items()
-                if a.get("type") in READERS and [x.casefold() for x in a.get("area") or []] == area}
+                if a.get("type") in REVIEWERS and [x.casefold() for x in a.get("area") or []] == area}
 
 
 def _cached(cache: Path) -> dict:
@@ -69,44 +73,59 @@ def session() -> Session | None:
     return Session(coord, oid, sid) if sid_file(coord, sid).is_file() else None
 
 
-def _missing(held: Session, led: dict, scope: str, carried: str) -> str:
-    """Why the reading of one unit is not complete; "" when it is."""
+def _why_not(a: dict) -> str:
+    if not a.get("done"):
+        return "has not reported yet"
+    if a.get("stopped"):
+        return "was stopped or failed before reporting"
+    if a.get("line"):
+        return f"left part unread (NOT READ : {a['line']})"
+    return "gave no NOT READ line in what it returned"
+
+
+def _seats(led: dict, scope: str) -> list[tuple[set, int, str]]:
+    """(who may sit, how many, the words) of each reader a unit needs."""
+    business = 1 if led["kind"] == "repair" else 2
+    seats = [(_CODE, 1, "a code reader (backend-reviewer or frontend-reviewer)"),
+             ({"business-validator"}, business, f"{business} business reader(s) (business-validator)")]
+    if scope == "crossing" and kinds.surfaces() != [kinds.USE]:
+        seats.append(({"ux-reviewer"}, 1, "the ux-reviewer"))
+    return seats
+
+
+def unit_readers(held: Session, led: dict, scope: str) -> list[dict]:
+    """The readers of a unit that no earlier wave used."""
     spent = {ident for row in led["rows"] for ident in row["agents"]}
-    mine = [a for ident, a in held.sent_for(led["name"], scope).items() if ident not in spent]
+    return [{**a, "ident": ident} for ident, a in held.sent_for(led["name"], scope).items() if ident not in spent]
+
+
+def _missing(held: Session, led: dict, scope: str) -> str:
+    """Why the reading of one unit is not complete; "" when it is."""
+    mine = unit_readers(held, led, scope)
     now = code_mark(led, scope)
-    current = [a for a in mine if held.marks.get(a.get("call")) == now]
+    marked = [{**a, "kept": kept(held.coord, str(a.get("call") or ""))} for a in mine]
+    current = [a for a in marked if a["kept"].get("code") == now]
     complete = [a for a in current if a.get("done") and a.get("partial") is False]
-    kinds = [a["type"] for a in complete]
-    crossing = scope == "crossing"
-    missing = []
-    if not _CODE & set(kinds) and (crossing or not _CODE_CARRIED.search(carried)):
-        missing.append("a code reader (backend-reviewer or frontend-reviewer)")
-    business = 1 if led["kind"] == "repair" or re.search(r"\bP[123]\b", carried) else 2
-    if kinds.count("business-validator") < business:
-        missing.append(f"{business} business reader(s) (business-validator)")
-    if crossing and "ux-reviewer" not in kinds:
-        missing.append("the ux-reviewer")
-    partial = sorted({a["type"] for a in current
-                      if a.get("done") and a.get("partial") and not a.get("stopped")
-                      and not any(c["type"] == a["type"] and c.get("at", 0) > a.get("at", 0) for c in complete)})
-    if not missing and not partial:
-        return ""
     why = []
+    missing = [words for who, many, words in _seats(led, scope)
+               if sum(a["type"] in who for a in complete) < many]
     if missing:
         why.append(f"no complete reading is in from {', '.join(missing)}")
-    if partial:
-        why.append(f"there is no complete reading of every part: not all was read by {', '.join(partial)}")
-    if len(current) < len(mine):
-        why.append(f"{len(mine) - len(current)} reader(s) were sent before the code that would ship now")
+    # a later complete reading by the same kind of reader takes the place of one that is not
+    open_ = [f"{a['type']} {_why_not(a)}" for a in current if a not in complete and not any(
+        c["type"] == a["type"] and c["kept"]["at"] > a["kept"]["at"] for c in complete)]
+    if open_:
+        why.append("; ".join(sorted(set(open_))))
+    if why and len(current) < len(mine):
+        why.append(f"{len(mine) - len(current)} reader(s) read other code: they were sent before the code that "
+                   f"would ship now, or before this unit was in the ledger")
     return "; ".join(why)
 
 
-def require(held: Session, led: dict, scope: str, carried: str) -> None:
+def require(held: Session, led: dict, scope: str) -> None:
     """End the command unless the unit was read, or the user's word frees this record."""
-    if held.unread:
-        die(f"The record of this session could not be read to its end, so nothing is recorded green. "
-            f"Read {doc(ENFORCEMENT)}")
-    why = _missing(held, led, scope, carried)
+    why = (f"the record of this session could not be read to its end (read {doc(ENFORCEMENT)})"
+           if held.unread else _missing(held, led, scope))
     if not why:
         return
     target = f"record {led['name']} {scope}"
@@ -120,21 +139,22 @@ def require(held: Session, led: dict, scope: str, carried: str) -> None:
 
 
 def review_record(tool: str, call: dict, facts) -> str:
-    """Why this write may not put a wave or a waiver on record; "" when it may."""
+    """Why this write may not put on record what lifts or replaces a review; "" when it may."""
     if tool not in ("Edit", "Write"):
         return ""
     path = str(call.get("file_path") or "")
     name = norm(path)
-    if not facts.in_trees(path) or "/reviews/" not in name:
+    if not facts.in_trees(path) or "/reviews/" not in name or not name.endswith(".md"):
         return ""
-    if re.search(r"-wave-\d+-[^/]*\.md$", name):
+    before = facts.text(facts.home / path)
+    after = written(tool, call, before)
+    if re.search(r"-wave-\d+-[^/]*\.md$", name) or re.search(r"^kind:[ \t]*wave\b", after[:4000], re.M | re.I):
         return f"A wave is recorded only by orch rounds record, never written by hand. Read {doc(LEDGER)}"
     if name.endswith("/reviews/ledger.md"):
-        file = facts.home / path
-        after = written(tool, call, facts.text(file))
-        found = re.search(r"^Waiver:[ \t]*(.*)$", after, re.M)
-        given = found.group(1).strip() if found else ""
-        if given and given.lower() != "none" and not given.startswith("<") and \
-                f"Waiver: {given}" not in facts.text(file):
+        if waiver_of(after) and waiver_of(after) != waiver_of(before):
             return f"Only the user waives a review. Read {doc(LEDGER)}"
+        repair = re.compile(r"^Kind:[ \t]*repair\b", re.M | re.I)
+        if before and repair.search(after) and not repair.search(before):
+            return (f"A feature's ledger is not turned into a repair, which needs fewer readers. A repair is begun "
+                    f"with orch rounds init --repair \"<reason>\". Read {doc(LEDGER)}")
     return ""

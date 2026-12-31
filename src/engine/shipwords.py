@@ -82,10 +82,14 @@ def ships(payload: dict) -> str:
         what = pushed(args, where, files) if sub == "push" else ""
         if what:
             return "a push whose branch could not be told" if what.endswith(f" {_UNKNOWN}") else what
+    entered = ""  # a lasting branch the command moves to before it merges
     for sub, args, where in git_calls(command, cwd):
-        if sub == "merge" and not {"--abort", "--quit", "--help"} & set(args):
-            branch = gitfiles.branch(where)
-            if branch in files.project("Base branch") + files.project("Release branches") + ["main", "master"]:
+        lasting = files.project("Base branch") + files.project("Release branches") + ["main", "master"]
+        if sub in ("checkout", "switch"):
+            entered = next((a for a in args if a in lasting), "")
+        elif sub == "merge" and not {"--abort", "--quit", "--help"} & set(args):
+            branch = entered or gitfiles.branch(where)
+            if branch in lasting:
                 return f"a merge into {branch}"
     what = merge_act(command, cwd, ask=lambda args, where: None)
     if what:

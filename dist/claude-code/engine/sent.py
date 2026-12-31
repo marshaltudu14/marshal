@@ -4,11 +4,16 @@ from __future__ import annotations
 
 import json
 import re
+import time
 from pathlib import Path
 
-from ledger import counts, ledgers, read_ledger, scope_state, scopes
+from agents import READERS, bare
+from ledger import ledgers, read_ledger, scope_state, scopes
+from pointers import LEDGER, doc
 from repo import git
 
+# Agents that read a unit when their brief names it, beyond those whose role is to read.
+REVIEWERS = READERS | {"architect-tech-lead", "database-migration-architect"}
 _AREA = re.compile(r"^[ \t>*_`-]*AREA[ \t*_`]*:[ \t*_`]*([\w.-]+)(?:[ \t]*/[ \t]*([^\n`*]+?))?[ \t*_`.]*$",
                    re.M | re.I)
 
@@ -26,35 +31,36 @@ def code_mark(led: dict, scope: str) -> str:
     return scope_state(led, scope, ref) or "-"
 
 
-def _file(coord: Path, sid: str) -> Path:
-    return coord / "read" / f".sent-{sid}.json"
+def _file(coord: Path, call: str) -> Path:
+    """One file for each dispatch, as readers sent together are seen by hooks that run together."""
+    return coord / "read" / (".sent-" + re.sub(r"[^A-Za-z0-9_-]", "", call))
 
 
-def marks(coord: Path, sid: str) -> dict:
-    """{id of the dispatching call: the code mark at that moment} of one session."""
+def kept(coord: Path, call: str) -> dict:
+    """{"code": the mark, "at": when} of one dispatching call; empty when it was never marked."""
     try:
-        return json.loads(_file(coord, sid).read_text(encoding="utf-8"))
+        return json.loads(_file(coord, call).read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return {}
 
 
-def mark(payload: dict, coord: Path, sid: str) -> None:
-    """Keep the code an agent is sent to read; nothing for a brief that names no unit of a ledger."""
+def mark(payload: dict, coord: Path) -> str:
+    """Keep the code a reviewer is sent to read; returns what to say when its reading will not count."""
     if payload.get("tool_name") not in ("Agent", "Task"):
-        return
-    area = area_of((payload.get("tool_input") or {}).get("prompt"))
+        return ""
+    call_in = payload.get("tool_input") or {}
+    area = area_of(call_in.get("prompt"))
     call = str(payload.get("tool_use_id") or "")
-    if not area or not call:
-        return
+    if not area or not call or bare(call_in.get("subagent_type")) not in REVIEWERS:
+        return ""
     for path in ledgers():
         if path.parent.parent.name.casefold() != area[0].casefold():
             continue
         led = read_ledger(path)
-        if led["broken"]:
-            return
-        scope = next((s for s in scopes(led) if s.casefold() == area[1].casefold()), None)
+        scope = None if led["broken"] else next((s for s in scopes(led) if s.casefold() == area[1].casefold()), None)
         if scope:
-            kept = marks(coord, sid)
-            kept[call] = code_mark(led, scope)
-            _file(coord, sid).write_text(json.dumps(kept), encoding="utf-8")
-        return
+            _file(coord, call).write_text(json.dumps({"code": code_mark(led, scope), "at": time.time_ns()}),
+                                          encoding="utf-8")
+            return ""
+    return (f"AREA {area[0]}/{area[1]} names no unit of a review ledger, so this reading will not count. "
+            f"Read {doc(LEDGER)}")

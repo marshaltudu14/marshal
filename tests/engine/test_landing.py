@@ -25,8 +25,7 @@ class Landing(Case):
         if review:
             name = branch.split("/")[-1]
             repo.says("rounds", "init", name, "--branch", branch, me=run)
-            repo.orch("rounds", "record", name, "--clean", "--readers", "backend security P1 P2",
-                      "--not-read", "none")
+            repo.orch("rounds", "record", name, "--clean")
         repo.git("checkout", "-q", "develop")
 
     def said(self, repo, command):

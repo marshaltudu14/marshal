@@ -3,14 +3,12 @@
 from __future__ import annotations
 
 import json
-import os
 import re
 import subprocess
 
-from shellwords import _CD, invoked
+from shellwords import gh_calls
 
-_MERGE = r"\bgh(?:\.exe)?(?:\s+(?:-R|--repo)[\s=]\S+)?\s+pr\s+merge\b"
-_BY_API = re.compile(r"(?:-X\s*|--method[\s=])PUT\b", re.I)
+_BY_API = re.compile(r"(?:^| )(?:-X ?|--method[ =])PUT\b", re.I)
 
 
 def view(args: list[str], cwd: str) -> dict | None:
@@ -31,30 +29,26 @@ def _approved(seen: dict | None) -> bool:
                for r in seen.get("latestReviews") or [])
 
 
-def by_api(command: str) -> bool:
-    """Does the command merge a pull request by calling the host's interface?"""
-    return any(re.search(r"pulls/[^/\s]+/merge\b", command[part.start():part.end()])
-               and _BY_API.search(command[part.start():part.end()])
-               for part, _ in invoked(command, r"\bgh(?:\.exe)?\s+api\b"))
+def by_api(args: list[str]) -> bool:
+    """Do these words of a gh call merge a pull request through the host's interface?"""
+    return args[:1] == ["api"] and any(re.search(r"pulls/[^/\s]+/merge\b", a) for a in args) \
+        and bool(_BY_API.search(" ".join(args)))
+
+
+def merges(command: str, cwd: str) -> list[tuple[list[str], str]]:
+    """(words, directory) of each gh call that merges a pull request."""
+    return [(args, where) for args, where in gh_calls(command, cwd)
+            if by_api(args) or args[:2] == ["pr", "merge"] and not {"--help", "--disable-auto"} & set(args)]
 
 
 def merge_act(command: str, cwd: str, ask=None) -> str:
     """"a merge of a pull request" when the command merges one that no person approved, else ""."""
-    if by_api(command):
-        return "a merge of a pull request"
-    for hit, found in invoked(command, _MERGE):
-        part = command[hit.start():hit.end()]
-        if re.search(r"\s(?:--help|--disable-auto)\b", part):
-            continue
-        rest = [w.strip("\"'") for w in re.findall(r"\"[^\"]*\"|'[^']*'|\S+", part[found.end():])]
-        repo = re.findall(r"(?:-R|--repo)[\s=](\S+)", part)
-        args = [w for w in rest[:1] if not w.startswith("-")] + (["--repo", repo[0]] if repo else [])
-        moved = _CD.findall(command[:hit.start()])
-        where = cwd
-        if moved:
-            target = moved[-1].strip("\"'")
-            target = re.sub(r"^/([A-Za-z])/", r"\1:/", target) if os.name == "nt" else target
-            where = os.path.join(cwd or os.getcwd(), target)
-        if not _approved((ask or view)(args, where)):
+    for args, where in merges(command, cwd):
+        if by_api(args):
+            return "a merge of a pull request"
+        named = [w for w in args[2:3] if not w.startswith("-")]
+        repo = re.findall(r"(?:^| )(?:-R|--repo)[ =](\S+)", " ".join(args))
+        repo = repo or re.findall(r"(?:-R|--repo)[\s=]([^\s;&|]+)", command)
+        if not _approved((ask or view)(named + (["--repo", repo[0]] if repo else []), where)):
             return "a merge of a pull request"
     return ""
