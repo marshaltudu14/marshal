@@ -37,8 +37,11 @@ typed. It is **not tamper-proof**.
 ## What the review gate reads
 
 `gh pr create`, `gh pr merge` (name the branch: a number or address is refused), and `git merge` or
-`git push` into the base or a release branch, typed plainly, in a run only. **Not seen:** a command inside a
-script or another shell, a merge on the website.
+`git push` into the base or a release branch, typed plainly, in a run only. A push of the base also holds code
+commits on it that `origin` lacks and no reviewed branch contains; a squash, cherry-pick or rebased commit, or
+one whose branch is gone, reads the same, and the user's word frees it. **Not held:** `git pull`, `-` or `@{-1}`
+for a branch, a branch made by the same command, `gh pr merge` when the remote head is ahead of the local branch,
+any other way of moving the base, a command inside a script or another shell, a merge on the website.
 
 ## After a refusal
 

@@ -166,7 +166,8 @@ in seven steps:
 - Inside a run it holds the usual publishing, deploying and merging commands. It cannot hold what is done
   outside that session.
 - The review gate catches obvious slips; it is not tamper-proof. It reads `gh pr create`, `gh pr merge`, and
-  `git merge` or `git push` into the base or a release branch, typed plainly.
+  `git merge` or `git push` into the base or a release branch, typed plainly. It does not hold `git pull`, a
+  branch named as `-`, or a merge made elsewhere; the full list is in the enforcement rules.
 - A run sends many agents, so it uses far more of your model allowance than a single chat.
 - A plan can be committed to git for others to read. Claims between people on different computers are not
   there yet.

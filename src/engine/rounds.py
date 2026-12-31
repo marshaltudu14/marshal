@@ -30,12 +30,14 @@ def ledger_template() -> str:
     block = re.search(r"^```markdown\n(.*?)^```", text, re.S | re.M)
     return block.group(1) if block else "# REVIEWS <feature>\nBranch: <branch>\nKind: feature\nWaiver: none\n"
 
-def rounds_verdict(branch: str) -> str | None:
-    """Why this branch may not be shipped, or None when it may."""
+def rounds_verdict(branch: str, given: str | None = None) -> str | None:
+    """Why this branch may not be shipped, or None when it may. `given` is the ref that would ship, when
+    the command names another one than the branch."""
     if long_lived(branch):
         return None
-    ref = branch if git("rev-parse", "--verify", "--quiet", branch) is not None \
-        else f"origin/{branch}"
+    ref = given or branch
+    if git("rev-parse", "--verify", "--quiet", ref) is None:
+        ref = f"origin/{branch}"
     state = code_state(ref)
     if state == "" or state is None:
         return None

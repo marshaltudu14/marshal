@@ -183,7 +183,8 @@ def cmd_stopcheck(args) -> None:
             "decision": "block",
             "reason": (
                 f"{lead}{len(unticked)} task(s) open: {'; '.join(t[:60] for t in unticked[:3])}{more}.\n"
-                f"Read {doc('RESUME.md')}"),
+                f"Go on with them, or ask the user with the asking tool. After a context loss "
+                f"read {doc('RESUME.md')}"),
         }))
     except Exception:
         print(json.dumps(unchecked("stopcheck")))

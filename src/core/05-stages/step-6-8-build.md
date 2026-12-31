@@ -35,7 +35,7 @@ part-of: orchestrate
    ([`../03-surfaces/miglock-shared-stack.md`](../03-surfaces/miglock-shared-stack.md)): apply, check that the
    tables, constraints, policies, grants and indexes behave, run the narrow schema tests, seed, release.
 6. **`§6.5` Seed**, in the same window: [`step-6.5-seed.md`](step-6.5-seed.md).
-7. **`§7` Server:** contracts, services, rights, errors against the settled schema, test first (`tdd`). Screens
+7. **`§7` Server:** contracts, services, rights, errors against the settled schema, test first (`tdd`, where installed). Screens
    may start once the contract is frozen and gated, not when the server is finished.
 8. **`§8` Screens:** built to the settled design and the real contracts, every state handled, no invented visuals.
 9. **Each hand-in**, the same turn: [`step-8.5-conformance.md`](step-8.5-conformance.md). Its record says
@@ -43,8 +43,8 @@ part-of: orchestrate
 
 ## Done when (`DEV-DONE`)
 
-Every slice read and committed; the seed replays clean; the feature is reachable end to end with no stub or
-"wired up later" a user could meet; the batch check passed; conformance has no open gap.
+Every slice read; the seed replays clean; the feature is reachable end to end with no stub or "wired up later"
+a user could meet; conformance has no open gap.
 
 ## → NEXT
 

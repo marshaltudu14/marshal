@@ -37,7 +37,7 @@ def remarks(tool: str, call: dict, command: str, cwd: str, state: dict, facts: F
         many = facts.uncommitted(cwd)
         if many > limit:
             out.append(("uncommitted", str(many // limit), f"{many} files are uncommitted (limit "
-                        f"{limit}). Read {doc('00-core/rules/git-and-release.md')}"))
+                        f"{limit}). Read {doc('05-stages/batch-build-and-check.md')}"))
     if tool == "SendMessage":
         agent = state["agents"].get(str(call.get("to") or ""))
         if agent and agent["type"] in READERS - {"pr-reviewer"} and re.search(

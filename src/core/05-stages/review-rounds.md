@@ -38,7 +38,8 @@ the user is away.
    addition, that a reader proposes: you decide, tell the user in your next message with the example, and build it
    ([`../00-core/rules/business-authority.md`](../00-core/rules/business-authority.md)).
 4. **Record** with `orch rounds init | record | reset | show`
-   ([`artifacts/reviews-ledger.md`](artifacts/reviews-ledger.md)).
+   ([`artifacts/reviews-ledger.md`](artifacts/reviews-ledger.md)). Each wave ends with one line to the user:
+   wave number, readers sent, faults, what is left; from the third wave on, also where the faults differ.
 5. **Stop, a fault:** mend everything found together ([`step-6-8-build.md`](step-6-8-build.md)), then the unit is
    read again by **fresh readers**, who are not told what was found or that something was mended. Read again: the
    code reader's angles that had a fault or whose code the repair touched, and one business reader; **both**

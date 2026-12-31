@@ -21,8 +21,8 @@ part-of: orchestrate
    decide with a brief and tell.
 2. State in a line or two what was already settled and from what evidence, so the user corrects instead of
    answering again.
-3. Interview with the `grill-me` skill until every branch that needs the user is resolved. Keep the
-   back-and-forth compact (`caveman`); plans, briefs and reports stay in full prose. Each answer is judged like
+3. Interview with the `grill-me` skill (where installed) until every branch that needs the user is resolved. Keep the
+   back-and-forth compact (`caveman`, where installed); plans, briefs and reports stay in full prose. Each answer is judged like
    any message.
 4. Then, in one batched round with the asking tool: the mode if not given
    ([`../04-modes/README.md`](../04-modes/README.md)); the open questions that are the user's. The run is

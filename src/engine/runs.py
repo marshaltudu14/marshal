@@ -146,7 +146,7 @@ def holds(home: Path, oid: str) -> bool:
         recent = time.time() - board.stat().st_mtime < HELD_DAYS * 86400
     except OSError:
         return False
-    return recent or bool(run_features(home, oid))
+    return recent or bool(run_features(home, oid, unclaimed=False))
 
 
 def close(home: Path, oid: str) -> None:

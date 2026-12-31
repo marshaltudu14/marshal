@@ -104,7 +104,7 @@ def portfolio(board: str) -> list[str]:
     return [c.strip() for c in cells]
 
 
-def run_features(home: Path, oid: str) -> list[Path]:
+def run_features(home: Path, oid: str, unclaimed: bool = True) -> list[Path]:
     "The open features a run answers for: on its board's Portfolio, or naming it as 'run:'. One that no run claims is held by every run."
     rows = {}
     for path in (private(home) / "runs").glob("*/board.md"):
@@ -118,7 +118,7 @@ def run_features(home: Path, oid: str) -> list[Path]:
         claims = {run for run, cells in rows.items() if any(names_feature(c, feature.name) for c in cells)}
         if named:
             claims.add(named)
-        if oid in claims or not claims:
+        if oid in claims or (unclaimed and not claims):
             mine.append(feature)
     return mine
 
