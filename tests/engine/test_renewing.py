@@ -173,16 +173,16 @@ class Agents(Case):
     def denied(self, repo, command, tool="Bash", sid="anyone", **more):
         return '"deny"' in repo.hook(tool, sid, {"command": command}, **more)
 
-    def test_every_session_is_refused(self):
+    def test_every_session_of_a_run_is_refused(self):
         repo = Repo(self.base, "p")
         run = repo.init("a")
         repo.says("bind", "lead", run, me=run)
         for command in self.RUNS:
-            self.ok(self.denied(repo, command), "outside a run", command)
+            self.ok(not self.denied(repo, command), "a session outside a run is left alone", command)
             self.ok(self.denied(repo, command, sid="lead"), "in the run", command)
-        self.ok(self.denied(repo, f"git {ALIAS}", tool="PowerShell"), "from PowerShell")
-        self.ok(self.denied(repo, f"git {ALIAS}", agent_id="helper"), "a helper")
-        out = repo.hook("Bash", "anyone", {"command": f"git {ALIAS}"})
+        self.ok(self.denied(repo, f"git {ALIAS}", tool="PowerShell", sid="lead"), "from PowerShell")
+        self.ok(self.denied(repo, f"git {ALIAS}", agent_id="helper", sid="lead"), "a helper")
+        out = repo.hook("Bash", "lead", {"command": f"git {ALIAS}"})
         self.has("and says who does it", out, "the user")
         self.finish()
 

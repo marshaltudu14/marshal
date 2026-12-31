@@ -53,7 +53,7 @@ class Unchecked(Case):
             self.ok(said.get("permissionDecision") == "deny", f"{command} is refused", out)
             why = said.get("permissionDecisionReason", "")
             self.has(f"{command} says why", why, "could not be checked")
-            self.has(f"{command} says how to retry", why, "again")
+            self.has(f"{command} says where the way on stands", why, "enforcement.md")
         self.finish()
 
     def test_a_check_out_of_time_says_so_and_keeps_the_allowance(self):
@@ -112,6 +112,28 @@ class Unchecked(Case):
         with mock.patch.object(subprocess, "run", slow):
             out = repo.hook("Bash", "sid", {"command": "git push"})
         self.has("the push of main", out, "a push to the release branch main")
+        self.finish()
+
+    def test_a_renewal_that_could_not_be_checked_is_refused(self):
+        repo = self.repo("rn")
+        command = "script -c 'git marshal-renew' log"
+        said = json.loads(self.stuck(repo, command)).get("hookSpecificOutput", {})
+        self.ok(said.get("permissionDecision") == "deny", "a check out of time", said)
+        with mock.patch("guard.bound_run", side_effect=RuntimeError("boom")):
+            self.has("a check that breaks", repo.hook("Bash", "sid", {"command": command}), '"deny"')
+        self.finish()
+
+    def test_a_refused_step_keeps_the_word_when_the_gates_broke(self):
+        repo = self.repo("kw")
+        repo.git("switch", "-qc", "topic")
+        repo.write("app.py", "b\n")
+        repo.commit("work")
+        oid = next(repo.coord.glob("sessions/*.json")).stem
+        row = {"kind": "release", "reason": "yes, release it now", "by": oid, "at": int(time.time()), "for": ""}
+        (repo.coord / "allow.jsonl").write_text(json.dumps(row) + "\n", encoding="utf-8")
+        with mock.patch.object(judge, "touched", side_effect=RuntimeError("boom")):
+            self.has("refused for its review", repo.hook("Bash", "sid", {"command": "gh pr create"}), '"deny"')
+        self.has("the word stays", (repo.coord / "allow.jsonl").read_text(encoding="utf-8"), "release it")
         self.finish()
 
 

@@ -7,10 +7,11 @@ import sys
 from pathlib import Path
 
 from codestate import code_state
-from layout import open_milestones, show, work
+from layout import open_milestones, work
 from ledger import (ROUNDS_NEEDED, add_wave, changed_at, counts, ledgers, read_ledger, scope_state,
                     scopes, unowned_files)
 from package import core
+from pointers import LEDGER, REVIEW, doc
 from project import long_lived
 from repo import git, home, root
 from say import die
@@ -18,15 +19,8 @@ from sessions import resolve_me
 from store import iso
 
 
-def rounds_home() -> str:
-    path = core() / "05-stages" / "review-rounds.md"
-    top = home()
-    return show(path, top) if top else path.as_posix()
-
-
 def no_ledger_help(branch: str) -> str:
-    return (f"To begin: ORCH_ID=<id> orch rounds init <feature> --branch {branch}, then run "
-            "the review wave and record it. Read " + rounds_home())
+    return f"Read {doc(LEDGER)} (orch rounds init <feature> --branch {branch}) and {doc(REVIEW)}"
 
 
 def ledger_template() -> str:
@@ -40,8 +34,9 @@ def rounds_verdict(branch: str) -> str | None:
     """Why this branch may not be shipped, or None when it may."""
     if long_lived(branch):
         return None
-    ref = branch if git("rev-parse", "--verify", "--quiet", branch) is not None \
-        else f"origin/{branch}"
+    ref = branch
+    if git("rev-parse", "--verify", "--quiet", ref) is None:
+        ref = f"origin/{branch}"
     state = code_state(ref)
     if state == "" or state is None:
         return None
@@ -51,23 +46,21 @@ def rounds_verdict(branch: str) -> str | None:
                 + no_ledger_help(branch))
     led = read_ledger(max(mine, key=changed_at))
     if led["broken"]:
-        return (f"The review ledger of {branch} cannot be read ({led['broken'][0][:60]}). "
-                f"Mend {led['path']} after the template in 05-stages/artifacts/reviews-ledger.md.")
+        return (f"The review ledger of {branch} cannot be read ({led['broken'][0][:60]}): {led['path']}. "
+                f"Read {doc(LEDGER)}")
     if led["waiver"]:
         return None
     need = ROUNDS_NEEDED[led["kind"]]
     orphans = unowned_files(led, ref)
     if orphans:
         return (f"These changed files of {branch} belong to no unit, so nobody reads them: "
-                f"{', '.join(orphans[:5])}. Give each a unit in {led['path']}. Read {rounds_home()}")
+                f"{', '.join(orphans[:5])}. Read {led['path']} and {doc(REVIEW)}")
     owed = [(s, have) for s, have in counts(led, ref) if have < need]
     if not owed:
         return None
     what = "needs a green review wave" + (
         "" if not led["units"] else " (" + ", ".join(s for s, _ in owed) + ")")
-    return (f"Branch {branch} {what} on the code that would ship. After a repair or a code "
-            f"change, read again what it touched, until a wave finds nothing. "
-            f"Read {led['path']} and {rounds_home()}")
+    return f"Branch {branch} {what} on the code that would ship. Read {led['path']} and {doc(REVIEW)}"
 
 
 def ledger_named(name: str) -> Path:

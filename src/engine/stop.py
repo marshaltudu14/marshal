@@ -12,13 +12,16 @@ from pathlib import Path
 import facts as runfacts
 from binding import bound_run
 from channel import cmd_gc
+import hooklimit
 from hooklimit import unchecked
 from inflight import work_in_flight
 from layout import open_milestones
 from lifecycle import _reap_session
 from names import TITLE
-from repo import detect_base, root, work_state
+from pointers import doc
+from repo import detect_base, home, root, work_state
 from rounds import rounds_owed
+from runs import holds
 from sessions import liveness, sessions
 
 # Blocks in a row before standing down; below the coding tool's own cap of consecutive blocks.
@@ -52,7 +55,7 @@ def _scan_milestones(features: list[Path], idle: set = frozenset()) -> tuple[lis
     return open_ms, unticked, ticked
 
 
-def _housekeeping(r: Path) -> None:
+def _housekeeping(r: Path, own: str) -> None:
     """Once a day: read messages and sessions whose work has landed leave the coordination folder."""
     mark = r / "read" / ".housekept"
     if mark.exists() and time.time() - mark.stat().st_mtime < 86400:
@@ -62,7 +65,8 @@ def _housekeeping(r: Path) -> None:
         cmd_gc(argparse.Namespace(base=None))
         base = detect_base(None)
         for s in sessions(r):
-            if liveness(r, s["orch"]) == "stale" and work_state(s.get("branch"), base) in ("merged", "gone"):
+            if s["orch"] != own and liveness(r, s["orch"]) == "stale" and not holds(home(), s["orch"]) \
+                    and work_state(s.get("branch"), base) in ("merged", "gone"):
                 _reap_session(r, s["orch"])
     known = {s["orch"] for s in sessions(r)}
     for f in [p for mark in (".sid-*", ".me-*", ".left-*") for p in r.glob(mark)]:
@@ -82,6 +86,7 @@ def cmd_stopcheck(args) -> None:
     except Exception:
         return
     try:
+        hooklimit.quiet_outside(payload)
         if payload.get("agent_id"):
             return
         oid = bound_run(payload)
@@ -119,7 +124,7 @@ def cmd_stopcheck(args) -> None:
         if facts is None:
             return
 
-        _housekeeping(r)
+        _housekeeping(r, oid)
         board = facts.board()
         if re.search(r"^NOW:\s*(HOLD|PAUSED)\b", board, re.M | re.I):
             return
@@ -166,7 +171,7 @@ def cmd_stopcheck(args) -> None:
                               f"{TITLE}: {len(unticked)} task(s) still open, but the "
                               f"continue-hook ceiling ({limit} stops with no task "
                               f"ticked) was reached, so it is standing down rather than looping. "
-                              f"Something is stuck: read the active milestone file. The hook "
+                              f"Ask it to go on, or to show what is open. Read {doc('RESUME.md')}. The hook "
                               f"re-arms by itself as soon as a task is ticked."}))
             return
 
@@ -178,7 +183,10 @@ def cmd_stopcheck(args) -> None:
             "decision": "block",
             "reason": (
                 f"{lead}{len(unticked)} task(s) open: {'; '.join(t[:60] for t in unticked[:3])}{more}.\n"
-                "Go on with them (RESUME.md if unsure), or ask the user with the asking tool."),
+                f"Go on with them, or ask the user with the asking tool. After a context loss "
+                f"read {doc('RESUME.md')}"),
         }))
-    except Exception:
-        print(json.dumps(unchecked("stopcheck")))
+    except Exception as error:
+        said = hooklimit.answer("stopcheck", hooklimit.broke(error))
+        if said:
+            print(json.dumps(said))

@@ -1,4 +1,5 @@
-"""No agent renews the checks that hold it: a call that runs the renewal is refused, in a run or not."""
+"""No agent of a run renews the checks that hold it: in a session of a run, a call that runs the renewal is
+refused."""
 
 from __future__ import annotations
 

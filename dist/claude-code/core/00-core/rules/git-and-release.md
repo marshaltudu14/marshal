@@ -28,8 +28,9 @@ the other trees at a quiet moment only.
 
 ## Migrations and databases
 
-- Agents write migration files only; no agent applies, pushes or deploys one anywhere. A push, deployment or
-  deployed migration without the user's word, and an agent changing the repository: held by the hook.
+- Agents write migration files only; no agent applies, pushes or deploys one anywhere. A push to a release branch,
+  of a tag or of every branch, a deployment or a deployed migration without the user's word, and an agent changing
+  the repository: held by the hook. Any other push is yours to hold.
 - One database writer at a time (`MIGLOCK`,
   [`../../03-surfaces/miglock-shared-stack.md`](../../03-surfaces/miglock-shared-stack.md)). The shared local
   database is never reset or wiped. You apply migrations to the **local** stack as the schema needs.

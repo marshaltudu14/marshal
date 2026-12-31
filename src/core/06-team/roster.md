@@ -28,13 +28,12 @@ A packaged agent may arrive with the package's name in front of its own; use the
 | Cleanup | `dead-code-cleaner` (deletes), `refactor-optimizer` (quality, live code only) |
 | Whole pull request | `pr-reviewer` |
 
-A design-finish reviewer from a plugin has no *Mode* section: in quick mode say in block 0 to
-report material faults only, with design-system fidelity at full depth.
-
 An agent is a person; a skill is know-how that person picks up, named in its brief
 ([`../01-protocol/sop-12-skills.md`](../01-protocol/sop-12-skills.md)).
 
 ## Readers of a review wave
+
+Their brief: [`../05-stages/review-rounds.md`](../05-stages/review-rounds.md).
 
 Per unit one code reader (`backend-reviewer`, or `frontend-reviewer` for a unit that is mostly screens) and
 two `business-validator`s; `security-auditor` apart on a sensitive unit; one `ux-reviewer` per area in the

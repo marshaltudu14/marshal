@@ -15,28 +15,53 @@ part-of: {{command}}
 leave it: record their words with `orch allow leave "<what the user said>"`. To take it up again:
 `orch init <run-id>`, then write the Board.
 
+**What it is for.** It catches the obvious slips of the lead and its agents, in the ordinary ways a command is
+typed. It is **not tamper-proof**.
+
 ## Refused
 
 | Kind | Refused | Until |
 |---|---|---|
 | `release` | a push to `main`, `master` or a release branch, of a tag or of every branch; publishing or deploying by the usual commands and the project's; a migration of a deployed database; a merge of a pull request no person approved | the user's word is recorded |
 | `own-files` | a change of the run's pinned copy or of a session's binding | never |
-| renewing | an agent renewing a run's copy, in any session | never; the user types `git {{package}}-renew` |
-| `wave` | a pull request opened or merged without a green review wave | the wave is recorded green |
+| renewing | an agent of a run renewing a run's copy | never; the user types `git {{package}}-renew` |
+| `wave` | `gh pr create` or `gh pr merge` without a green review wave; a green record of a feature that names no security or too few business readers ([`review-rounds.md`](../../05-stages/review-rounds.md)) | the wave is recorded green, or the user's word |
 | `unread` | after a compaction: sending an agent, committing or writing outside the run files (`{{folder}}/work/`, `private/`). At any time: sending an agent, a pull request or closing a milestone before the file on the `NOW:` line was read | the named files are read |
 | `close` | ticking a batch check, QA walk, scale pass or review gate without its record; closing a milestone while a page it touched has no look; closing a finding with no `lesson:` line | the record is written |
 | `lesson` | a command or a write that a project's hook lesson names | the user's word |
 | `helper-git` | an agent changing this repository (commit, stash, switch, reset, push and the like) | never; you do it |
 | `script-edit` | an inline script, `sed -i` or a redirect that rewrites fewer than ten existing files of the repository, by you or an agent | never; read, then edit or write |
-| `agents` | an agent above the number, or the writers, the project facts allow | one hands in or is stopped |
 | `brief` | a builder that carries no brief, names no decision and mends nothing; a brief without example or `BECAUSE` | the prompt says which |
+
+## What the review gate reads
+
+**The rule: nothing reaches the base or a release branch unreviewed.** The hook reads only `gh pr create` and
+`gh pr merge` (name the branch: a number or address is refused), typed plainly, in a run only. **The review gate
+does not check git merges or pushes:** there the rule is yours to hold (a push to a release branch still waits
+for the user's word, as above). Nor does it see `gh pr merge` when the remote head is ahead of the local
+branch, a command inside a script or another shell, or a merge on the website.
+
+## After a refusal
+
+A refusal names what was refused and the file that covers it; what to do stands there, not in the hook.
+
+- `release`, `wave`, `lesson`, or a `close` you hold is wrong: ask the user, record their words with
+  `orch allow <kind> "<what they said>"`, repeat the call.
+- `close`: write the owed record first (milestone file, Board, `pages.md`), then tick. A feature the user
+  drops gets `dropped: <their words, date>` in the head of `feature.md`, in the edit that closes it. A
+  record of a feature that owes work is changed with Edit or Write, never a shell command.
+- `script-edit`: read, then edit or write. A script is for one same change across ten files or more.
+- `helper-git`: the agent leaves the files as they are and reports what is to be committed or undone.
+- `own-files`: leave the file as it is. The checks end when the user asks to leave the run or it is closed.
+- A call that could not be checked: run it again. Refused again, ask the user to run it in their own
+  terminal. A check that did not finish: look at what the step did, and run `orch state`.
 
 ## Said once, never refused
 
 | Remark | When |
 |---|---|
 | a report is not in the plan | a builder or reader handed in and nothing was written to the run files before the next dispatch |
-| the brief lacks a block | `MODE`, the tree or the return format is missing |
+| the brief lacks a block | `MODE`, the tree or the return format is missing; for a reader, `MODE`, the tree or `AREA` |
 | a reader is not fresh | a reader that handed in is asked to read again |
 | the step's file | a commit or a tick before the file on the `NOW:` line was read |
 | files piling up | uncommitted files above the project facts' number |
@@ -71,7 +96,9 @@ current, cleanup of dead code, the order of merges.
 - A paused, parked or queued feature (its row on the Board says so) and a run whose `NOW:` begins with
   `HOLD` or `PAUSED` are not unfinished work.
 - A call that could not be checked, the check being too slow or broken, goes through and says so; one that would
-  publish, deploy, release, push to a release branch or merge a pull request is refused instead: run it again.
+  publish, deploy, release, push to a release branch, merge a pull request or renew a run's copy is refused
+  instead: run it again.
+- A release refused while a review is not finished names the feature: say it when you ask for the word.
 
 ## Where the tool cannot refuse
 

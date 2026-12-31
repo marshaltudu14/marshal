@@ -16,6 +16,8 @@ HOOK_TIMEOUT = 10
 MODELS = {"default": "sonnet", "strong": "opus"}
 LICENSE = "Apache-2.0"
 TERMS = ("LICENSE", "NOTICE")
+# A part kept once in the core and put into the agents that need it.
+INCLUDE = re.compile(r"<!-- include (\S+) -->\n")
 
 
 def generate(src, names, tool, out_root):
@@ -67,7 +69,14 @@ def generate(src, names, tool, out_root):
     else:
         missing.append("src/core/router.md: not there, so there is no command and skill")
 
+    reading = _shared(src, "reading.md")
+    building = _shared(src, "building.md")
     for path, fields, body in agents(src):
+        if reading and (fields.get("role") == "reader" or "When you read" in body):
+            body = body.rstrip("\n") + "\n\n" + reading
+        if building and fields.get("role") == "builder":
+            body = body.rstrip("\n") + "\n\n" + building
+        body = _included(src, body).replace("<!-- core -->", ROOT + "/core")
         model = MODELS.get(fields["tier"])
         if not model:
             raise BuildError("%s: unknown tier %s" % (path, fields["tier"]))
@@ -75,6 +84,20 @@ def generate(src, names, tool, out_root):
         write_text(out / "agents" / (fields["name"] + ".md"),
                    _front(head, "model: %s\n" % model) + fill(body, names, path))
     return missing
+
+
+def _shared(src, name):
+    path = src / "agents" / "shared" / name
+    return read_text(path) if path.is_file() else ""
+
+
+def _included(src, body):
+    """Each include line becomes that file's text, without its head, title, read line and way back."""
+    def part(match):
+        text = front_matter(src / match.group(1))[1]
+        text = re.sub(r"\A# .*\n+(> \*\*Read when:\*\*.*\n+)?", "", text)
+        return text.split("\n**Back to:**")[0].rstrip("\n") + "\n"
+    return INCLUDE.sub(part, body)
 
 
 def _hooks(tool):

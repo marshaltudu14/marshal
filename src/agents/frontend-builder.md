@@ -48,6 +48,9 @@ Read the contract and current library documentation; never work from memory.
   stricter.
 - **Words** say what to do or know, never where data came from, how it was decided, internal status words or
   implementation terms.
+- Build only from the shared parts of the project's page-pattern rules, copied from the reference page named
+  there; a missing part is changed in the shared part or asked for, never drawn again in the page. The look you
+  replace, and every part that did the same job, is deleted.
 - One component per purpose-named file; do not grow a screen file section by section.
 - **Delete what you replace** in the same slice, with its tests, styles, assets and exports; never comment out,
   rename or flag off. Prove nothing reaches it first (routes, files loaded by convention, dynamic references).

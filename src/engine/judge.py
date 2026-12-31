@@ -10,6 +10,7 @@ from hooklimit import unchecked
 from names import TITLE
 from lesson_rule import lesson_rule
 from ownfiles import touched
+from pointers import ENFORCEMENT, doc
 from release import release_act, release_target
 from releasing import release_rule
 from remarks import remarks
@@ -36,13 +37,16 @@ def judge(payload: dict, state: dict, facts: Facts, said: dict) -> tuple[str, st
     if command:
         what = release_act(command, cwd, facts)
         if what:
-            return "release", (f"This is {what}, which needs the user's word. Ask, then record it: "
-                               f"orch allow release \"<what the user said>\"."), []
+            owed = [d.name for d in facts.features() if facts.wave_owed(d.name)]
+            review = (f" The review of {', '.join(owed)} is not finished: say so when you ask."
+                      if owed else "")
+            return "release", (f"This is {what}, which needs the user's word.{review} "
+                               f"Read {doc(ENFORCEMENT)}"), []
         named = script_edits(command, cwd, facts)
         if 0 < len(named) < MANY_FILES:
             shown = ", ".join(os.path.basename(p) for p in named[:4])
-            return "script-edit", (f"This changes {shown} by script. Use Read, then Edit or Write. A script is "
-                                   f"for one same change across {MANY_FILES} files or more."), []
+            return "script-edit", (f"This changes {shown} by script, and a script is for one same change across "
+                                   f"{MANY_FILES} files or more. Read {doc(ENFORCEMENT)}"), []
     full, sized = size_rule(tool, call, facts)
     if full:
         return "size", full, []
@@ -57,8 +61,7 @@ def judge(payload: dict, state: dict, facts: Facts, said: dict) -> tuple[str, st
         for sub, args, where in git_calls(command, cwd):
             if changes_repository(sub, args) and facts.in_repository(where):
                 return "helper-git", (f"Agents never change repository state, and this is git {sub}. "
-                                      f"Leave the files as they are and report what is to be committed "
-                                      f"or undone."), []
+                                      f"Read {doc(ENFORCEMENT)}"), []
         return "", "", _once(sized, said)
 
     why = unread(tool, call, command, cwd, state, facts)
@@ -68,7 +71,7 @@ def judge(payload: dict, state: dict, facts: Facts, said: dict) -> tuple[str, st
     step, weight = step_owed(tool, call, command, cwd, state, facts, any(closing(tool, call, cwd, facts)))
     if weight == "costly":
         return "unread", (f"This act belongs to the step on the NOW line and its file was not read since "
-                          f"the step began. Read {step}, then repeat the call."), []
+                          f"the step began. Read {step}"), []
     if close_why:
         return "close", close_why, []
     found = sized + remarks(tool, call, command, cwd, state, facts)

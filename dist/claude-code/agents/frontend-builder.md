@@ -45,6 +45,9 @@ Read the contract and current library documentation; never work from memory.
   stricter.
 - **Words** say what to do or know, never where data came from, how it was decided, internal status words or
   implementation terms.
+- Build only from the shared parts of the project's page-pattern rules, copied from the reference page named
+  there; a missing part is changed in the shared part or asked for, never drawn again in the page. The look you
+  replace, and every part that did the same job, is deleted.
 - One component per purpose-named file; do not grow a screen file section by section.
 - **Delete what you replace** in the same slice, with its tests, styles, assets and exports; never comment out,
   rename or flag off. Prove nothing reaches it first (routes, files loaded by convention, dynamic references).
@@ -104,3 +107,21 @@ RISKS      : <problems outside the slice, not mended>   (or N/A)
 ACCEPTANCE : <A<n>: MET - evidence | NOT MET - why | N/A - reason>   (when the brief numbers them)
 VERDICT    : DONE | PARTIAL | BLOCKED - <one sentence>
 ```
+
+## Standing rules for every build
+
+- The project's documents describe what the product is today; where they differ from the brief, the brief wins
+  and you report it.
+- Never run the whole test suite or a repository-wide test, type check or lint. Never fix an unrelated failure you
+  meet: report it.
+- A targeted run over about half a minute is a defect to report, not to wait out. Database tests use the prepared,
+  already migrated test database; no test drops a schema or replays the migration history; no volume suite in a
+  targeted run.
+- Leave no database and no process behind; one heavy process at a time.
+- The product documents are read-only to you.
+- Data changes are backward compatible and forward-only.
+- Keep the project's layering. Fetch current documentation for a library before using it.
+- Read the live database only read-only, in the way the project facts name.
+- Your `ACCEPTANCE` has one line for each `A` of the brief and for each quoted ruling or row.
+- Never invent a business rule and never build what you were not asked: stop and report the question. A blocked slice costs one round trip; an
+  invented rule ships and then looks decided.

@@ -1,8 +1,11 @@
 """The written paths the steps must carry: a new repository, any kind of product, and when it works at all."""
 
+import re
 import unittest
 
 from harness import CORE, ROOT, Case
+
+import allowing
 
 
 def words(path):
@@ -49,6 +52,28 @@ class Texts(Case):
     def test_merging_is_said_to_need_a_person(self):
         self.says("07-ship/ship-via-pr.md", "person's approval")
         self.says("00-core/rules/git-and-release.md", "person's approval")
+        self.finish()
+
+    def test_the_refusal_table_names_only_refusals_there_are(self):
+        table = (CORE / "00-core/rules/enforcement.md").read_text(encoding="utf-8").split("## Refused")[1]
+        named = set(re.findall(r"^\| `([\w-]+)` \|", table.split("\n## ")[0], re.M))
+        self.ok(named and named <= set(allowing.KINDS) | {"own-files"}, "no row for a hold nobody has",
+                str(named - set(allowing.KINDS)))
+        self.finish()
+
+    def test_every_word_reap_prints_is_in_its_table(self):
+        source = (ROOT / "src" / "engine" / "lifecycle.py").read_text(encoding="utf-8")
+        states = set(re.findall(r'\{oid:<22\} ([A-Z]+) ', source))
+        page = (CORE / "02-coordination/cleanup-and-reaping.md").read_text(encoding="utf-8")
+        missing = [state for state in states if f"`{state}`" not in page]
+        self.ok(states and not missing, "a state nobody can look up", missing)
+        self.finish()
+
+    def test_a_reader_gets_the_full_path_of_the_kind_rules(self):
+        for path in sorted((ROOT / "src" / "agents").glob("*.md")):
+            text = path.read_text(encoding="utf-8")
+            if "role: reader" in text and "kind.json" in text:
+                self.has(path.name, words(path), "<!-- core -->/../kinds/<id>/kind.json")
         self.finish()
 
 

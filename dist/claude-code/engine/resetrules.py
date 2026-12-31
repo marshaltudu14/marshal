@@ -6,7 +6,8 @@ from pathlib import Path
 from agents import is_dispatch
 from facts import Facts
 from layout import is_record, norm, show
-from shellwords import git_calls, mask
+from pointers import doc
+from shellwords import GH_PR, git_calls, mask
 from transcript import was_read
 
 def _target(path: Path, facts: Facts) -> str:
@@ -42,14 +43,14 @@ def unread(tool: str, call: dict, command: str, cwd: str, state: dict, facts: Fa
     if not missing:
         return ""
     return (f"The context was compacted and these were not read since: {', '.join(missing)}. "
-            f"Read them, then repeat the call.")
+            f"Read them; what to do after a reset is in {doc('RESUME.md')}")
 def step_owed(tool: str, call: dict, command: str, cwd: str, state: dict, facts: Facts,
               closes: bool) -> tuple[str, str]:
     """(the step's file, "costly" or "plain") when an act of the step comes before its file."""
     step = facts.step_file()
     if not step:
         return "", ""
-    pr = re.search(r"\bgh(?:\.exe)?\s+pr\s+(create|merge)\b", mask(command))
+    pr = re.search(GH_PR + r"(create|new|merge)\b", mask(command))
     if is_dispatch(tool, call) or pr or closes:
         weight = "costly"
     elif any(s == "commit" for s, _, _ in git_calls(command, cwd)) or (

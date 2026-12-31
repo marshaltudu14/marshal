@@ -9,6 +9,10 @@ part-of: orchestrate
 
 > **Read when:** right after `§0`. Run it also when you believe you are alone.
 
+**Need:** `§0` done.
+
+## Do
+
 With [`../02-coordination/orch-cli.md`](../02-coordination/orch-cli.md).
 
 **A new repository** takes these paths here and in every later step:
@@ -20,8 +24,8 @@ With [`../02-coordination/orch-cli.md`](../02-coordination/orch-cli.md).
   request (`PR: N/A`). Never add a remote or publish the repository without the user's word.
 
 1. `orch init <slug>`, `orch heartbeat start` (beside another live session: `ORCH_ID=<the id init printed>
-   orch heartbeat start`). Writing your Board binds this session to the run, and the hook
-   holds its steps from then on ([`../00-core/rules/enforcement.md`](../00-core/rules/enforcement.md)).
+   orch heartbeat start`). Writing your Board binds this session to the run, and the hook holds its steps from
+   then on ([`../00-core/rules/enforcement.md`](../00-core/rules/enforcement.md)).
 2. List the live peers ([`../02-coordination/channel.md`](../02-coordination/channel.md)).
 3. `git fetch origin`; note the base tip as an observation that goes stale.
 4. `orch status`, `orch drain`; answer what is owed a reply before you plan.
@@ -36,7 +40,9 @@ With [`../02-coordination/orch-cli.md`](../02-coordination/orch-cli.md).
 A surface a peer declared is one you plan around or queue behind. Fetch and drain again at every later
 integration decision.
 
-**Done when** the Board shows that picture and no message is owed.
+## Done when
+
+The Board shows that picture and no message is owed.
 
 ## → NEXT
 

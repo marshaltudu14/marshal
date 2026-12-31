@@ -108,6 +108,18 @@ Nothing to fill in. It reads your project and asks only what it cannot find.
 | A bug | `/marshal customers can book the same slot twice` | It takes the report through the same steps, scoped to the fault, and has the fix reviewed. |
 | Work under way, and you were away | `/marshal` | It says where the work stands and offers to carry on. |
 
+## Updating
+
+In a terminal, then restart your session:
+
+```
+claude plugin marketplace update marshal
+claude plugin update marshal@marshal
+```
+
+An open run keeps the checks it started with until you renew it (below). If the lead says its run lost its checks (a run an earlier version closed while still in use), tell it:
+"start this run again", and it restores them.
+
 ## Renewing a run's checks
 
 A run keeps the version it started with. To give the open runs of a project the installed version, type this
@@ -119,7 +131,7 @@ git marshal-renew
 
 It is the same in PowerShell, cmd, Git Bash and sh, and it names each run it renewed. After updating the
 plugin, start a session first. The command is there once a run has been started, or resumed, with a version
-that has it. Only you can run it: agents are refused, and so is anything that is not a terminal.
+that has it. Only you can run it: an agent of a run is refused, and so is anything that is not a terminal.
 
 ## How it works
 
@@ -149,9 +161,11 @@ in seven steps:
 
 - Honest reports: done, not done, not checked.
 - Everything in files, so the work survives a long or interrupted session.
-- Nothing switches a review or a gate off inside a run.
+- Inside a run, only your own words lift a refusal: of publishing, deploying and releasing, and of
+  `gh pr create` or `gh pr merge` while a review is owed. New work waits until the feature in hand is reviewed
+  until nothing is found, unless you say to start it now; you may also waive a review.
 - It works only when you call it. Outside a run no hook says anything or refuses, also in a repository where
-  others use it; the one exception is an agent renewing a run's checks. To stop, say you leave the run.
+  others use it. To stop, say you leave the run.
 
 [All the rules, and what enforces each](docs/map.md).
 
@@ -159,6 +173,9 @@ in seven steps:
 
 - Inside a run it holds the usual publishing, deploying and merging commands. It cannot hold what is done
   outside that session.
+- The rule is that nothing reaches the base unreviewed. The review gate catches obvious slips only: it reads
+  `gh pr create` and `gh pr merge` (GitHub's `gh` only), typed plainly. The review gate does not check git merges or pushes; a push to
+  `main` still waits for your word.
 - A run sends many agents, so it uses far more of your model allowance than a single chat.
 - A plan can be committed to git for others to read. Claims between people on different computers are not
   there yet.

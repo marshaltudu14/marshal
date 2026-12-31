@@ -39,7 +39,7 @@ class Refusal(Case):
         out = self.sh(repo, "pnpm drizzle-kit   push")
         self.has("refused", out, '"deny"')
         self.has("with the rule", out, "Write a migration instead.")
-        self.has("and the way out", out, "orch allow lesson")
+        self.has("and where the way out stands", out, "sop-11-lessons.md")
         self.has("an agent is held too", self.sh(repo, "cd src && drizzle-kit push", agent_id="a1"), '"deny"')
         self.has("from PowerShell", self.call(repo, "PowerShell", {"command": "drizzle-kit push"}), '"deny"')
         for command in ("pnpm db:migrate", "grep -rn drizzle-kit push docs", "cat drizzle-kit push",

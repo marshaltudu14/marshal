@@ -61,8 +61,7 @@ second seeding path, never volume hidden in test fixtures.
 Run only the small tests of files **you** wrote or changed, by name, that need no database and no server: once
 when the code is complete and once after mending, one command at a time with one worker. Write database and
 integration tests too (on the project's local stack, never mocks alone) and hand over the exact commands. No suite,
-type check, lint or build. A test drops no schema and replays no migration history; a targeted run over about 30
-seconds is a defect to report; no volume suites.
+type check, lint or build.
 
 ## Limits
 

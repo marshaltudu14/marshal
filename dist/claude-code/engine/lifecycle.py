@@ -205,7 +205,7 @@ def cmd_reap(args) -> None:
             print(f"{'':<24}Ask it to adopt the protocol; never reap on this alone.")
             continue
 
-        if lv == "live" and ws in ("unmerged", "unknown"):
+        if lv == "live" and (ws in ("unmerged", "unknown") or home() and runs.holds(home(), oid)):
             print(f"{oid:<22} LIVE     branch={br:<26} work={ws:<9} -> leave alone")
         elif lv == "live":
             print(f"{oid:<22} LEAKED   branch={br:<26} work={ws:<9} "
@@ -218,6 +218,9 @@ def cmd_reap(args) -> None:
                     "body": "Your work has landed but your session state is still "
                             "registered. Run 'orch sweep'.",
                 })
+        elif ws in ("merged", "gone") and home() and runs.holds(home(), oid):
+            print(f"{oid:<22} HELD     branch={br:<26} work={ws:<9} -> its run still has open work or a "
+                  f"recent Board; its owner sweeps it")
         elif ws in ("merged", "gone"):
             print(f"{oid:<22} DEAD     branch={br:<26} work={ws:<9} "
                   f"-> reap (work landed, nothing lost)")

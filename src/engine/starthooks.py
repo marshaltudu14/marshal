@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 
 import facts as runfacts
+import hooklimit
 import indexes
 from binding import bound_run
 from layout import show
@@ -61,6 +62,7 @@ def cmd_session_start(args) -> None:
     """SessionStart at startup and resume. It speaks only to a session in a run, and never stops one."""
     try:
         payload = _payload()
+        hooklimit.quiet_outside(payload)
         oid = bound_run(payload)
         if not oid:
             common = common_dir()
@@ -92,6 +94,7 @@ def cmd_after_reset(args) -> None:
     """SessionStart after a compaction: what to read, and how large it is."""
     try:
         payload = _payload()
+        hooklimit.quiet_outside(payload)
         oid = bound_run(payload)
         if not oid:
             return

@@ -34,8 +34,6 @@ documentation of the test tools.
   services, never the thing under test; one reason to fail per test; names that read as statements.
 - Prove rights with the refusing case, as the role the application really uses.
 - Purpose-named test files, split by behavior; reuse fixtures; delete tests of removed behavior and say which.
-- A database test uses the already migrated test database: nothing drops schemas or replays the migration
-  history; no volume suite in a targeted run; a targeted run over about 30 seconds is a defect to report.
 - Small edits with the read and edit tools; a script only for the same change across many files.
 
 ## Tests you run
@@ -87,3 +85,21 @@ RISKS      : <defects found in the code, not mended>   (or N/A)
 ACCEPTANCE : <A<n>: MET - evidence | NOT MET - why | N/A - reason>   (when the brief numbers them)
 VERDICT    : DONE | PARTIAL | BLOCKED - <one sentence>
 ```
+
+## Standing rules for every build
+
+- The project's documents describe what the product is today; where they differ from the brief, the brief wins
+  and you report it.
+- Never run the whole test suite or a repository-wide test, type check or lint. Never fix an unrelated failure you
+  meet: report it.
+- A targeted run over about half a minute is a defect to report, not to wait out. Database tests use the prepared,
+  already migrated test database; no test drops a schema or replays the migration history; no volume suite in a
+  targeted run.
+- Leave no database and no process behind; one heavy process at a time.
+- The product documents are read-only to you.
+- Data changes are backward compatible and forward-only.
+- Keep the project's layering. Fetch current documentation for a library before using it.
+- Read the live database only read-only, in the way the project facts name.
+- Your `ACCEPTANCE` has one line for each `A` of the brief and for each quoted ruling or row.
+- Never invent a business rule and never build what you were not asked: stop and report the question. A blocked slice costs one round trip; an
+  invented rule ships and then looks decided.

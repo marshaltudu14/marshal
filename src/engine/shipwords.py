@@ -11,6 +11,7 @@ from merging import merge_act
 from project import values_in
 from publishing import deployment
 from release import pushed
+from renew_rule import runs_renewal
 from sessions import session_path, sid_file
 from shellwords import git_calls
 
@@ -59,14 +60,24 @@ def _run_files(payload: dict) -> _Files | None:
     return _Files(top, common, oid)
 
 
+def in_run(payload: dict) -> bool:
+    """Is this session bound to an open run? True when it cannot be told."""
+    try:
+        return bool(_run_files(payload))
+    except OSError:
+        return True
+
+
 def ships(payload: dict) -> str:
-    """What the command would publish, deploy, release or merge; "" when nothing, and outside a run."""
+    """What the command would publish, deploy, release, merge or renew; "" when nothing, and outside a run."""
     if payload.get("tool_name") not in ("Bash", "PowerShell"):
         return ""
     command = str((payload.get("tool_input") or {}).get("command") or "")
     files = _run_files(payload) if command else None
     if not files:
         return ""
+    if runs_renewal(command):
+        return "a renewal of the run's checks"
     cwd = str(payload.get("cwd") or "")
     for sub, args, where in git_calls(command, cwd):
         what = pushed(args, where, files) if sub == "push" else ""

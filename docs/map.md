@@ -15,11 +15,11 @@ run nothing is refused. An exception counts only in the user's own words.
 |---|---|---|---|
 | 1 | The business use case comes first; a brief before anything is built | `00-core/rules/business-authority.md`, `01-protocol/sop-10-business-brief.md` | `brief`: a builder sent with no brief or decision |
 | 2 | The lead leads and does not build in place of the team | `router.md`, `00-core/rules/delegation-and-verification.md` | Nothing stops the lead writing code. `helper-git`: agents do not change the repository |
-| 3 | The right specialist, a complete brief, a fresh agent | `06-team/roster.md`, `06-team/delegation-craft.md`, `01-protocol/sop-4-delegation-template.md` | `brief`, `agents`; a reused reader is only remarked |
+| 3 | The right specialist, a complete brief, a fresh agent | `06-team/roster.md`, `src/agents/shared/building.md`, `01-protocol/sop-4-delegation-template.md` | `brief`, `agents`; a reused reader is only remarked |
 | 4 | Small things decided and told; business questions asked; disagreement said | `05-stages/step-2-clarify.md`, `00-core/rules/business-authority.md`, `00-core/rules/autonomy-and-stopping.md` | Nothing |
 | 5 | Tests with the code; the result looked at in use, by every role | `05-stages/batch-build-and-check.md`, `05-stages/step-9-validate.md`, `05-stages/step-11-targeted-tests.md` | `close`: a walk ticked without its record. Tests themselves: nothing |
-| 6 | Builders do not judge; separate readers in waves; security where it matters | `05-stages/review-rounds.md`, `05-stages/artifacts/reviews-ledger.md` | `wave`: no pull request without a green wave, which names security and two business readers |
-| 7 | Honest reports: done, not done, not checked | `01-protocol/sop-5-return-formats.md`, `01-protocol/returns/`, `07-ship/final-report.md` | Nothing |
+| 6 | Builders do not judge; separate readers in waves; security where it matters | `05-stages/review-rounds.md`, `05-stages/artifacts/reviews-ledger.md` | `wave`: no `gh pr create` or `gh pr merge` without a green wave, which names security and two business readers; git merges and pushes are not checked |
+| 7 | Honest reports: done, not done, not checked | `src/agents/`, `01-protocol/sop-6-gate-record.md`, `07-ship/final-report.md` | Nothing |
 | 8 | Everything in files | `05-stages/board/board.md`, `05-stages/artifacts/00-overview.md`, `RESUME.md` | `unread`: after a reset, nothing goes on until the files are read |
 | 9 | Enforced where the tool allows | `00-core/rules/enforcement.md`, `src/engine/` | All refusals of this table |
 | 10 | No release without the owner's word | `00-core/rules/git-and-release.md` | `release`, also for a merge no person approved |
@@ -46,15 +46,15 @@ names become tokens in all of them.
 | `00-core/rules/enforcement.md` | |
 | `00-core/rules/git-and-release.md` | |
 | `00-core/rules/process-and-phases.md` | |
-| `01-protocol/returns/business-planner.md` | |
-| `01-protocol/returns/implementation.md` | |
-| `01-protocol/returns/opportunity-planner.md` | |
-| `01-protocol/returns/planning-design.md` | |
-| `01-protocol/returns/review-audit.md` | |
+| `01-protocol/returns/business-planner.md` | joined into `src/agents/business-planner.md` |
+| `01-protocol/returns/implementation.md` | joined into `src/agents/` (each builder's return) and `01-protocol/sop-6-gate-record.md` |
+| `01-protocol/returns/opportunity-planner.md` | joined into `src/agents/business-planner.md` and `05-stages/step-2.5-opportunity.md` |
+| `01-protocol/returns/planning-design.md` | joined into `src/agents/` (each planner's return) and `01-protocol/sop-6-gate-record.md` |
+| `01-protocol/returns/review-audit.md` | joined into `src/agents/` (each reader's return) and `01-protocol/sop-6-gate-record.md` |
 | `01-protocol/sop-1-vocabulary.md` | |
 | `01-protocol/sop-3-status-block.md` | |
 | `01-protocol/sop-4-delegation-template.md` | |
-| `01-protocol/sop-5-return-formats.md` | |
+| `01-protocol/sop-5-return-formats.md` | joined into `01-protocol/sop-4-delegation-template.md` |
 | `01-protocol/sop-6-gate-record.md` | |
 | `01-protocol/sop-7-context-compaction.md` | |
 | `01-protocol/sop-8-standing-audit.md` | |
@@ -110,7 +110,7 @@ names become tokens in all of them.
 | `05-stages/step-14.5-reground.md` | |
 | `05-stages/step-14.7-feature-ship.md` | |
 | `06-team/agent-channel.md` | |
-| `06-team/delegation-craft.md` | |
+| `06-team/delegation-craft.md` | joined into `src/agents/shared/building.md`, `06-team/wave-dispatch.md` and `01-protocol/sop-6-gate-record.md` |
 | `06-team/roster.md` | |
 | `06-team/wave-dispatch.md` | |
 | `07-ship/closeout.md` | |
@@ -134,8 +134,8 @@ The router, `commands/orchestrate.md`, becomes `router.md`.
 
 ## Every agent of today
 
-All 18 move to `src/agents/` under the same name, with the same text,
-plus `role` and one paragraph on skills and lessons.
+All 18 move to `src/agents/` under the same name, with `role` and one paragraph on skills and lessons. What
+several share stands once, in `src/agents/shared/` or `05-stages/review/`, and the build puts it in.
 
 | Agent | Stage |
 |---|---|

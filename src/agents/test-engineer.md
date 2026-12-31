@@ -37,8 +37,6 @@ documentation of the test tools.
   services, never the thing under test; one reason to fail per test; names that read as statements.
 - Prove rights with the refusing case, as the role the application really uses.
 - Purpose-named test files, split by behavior; reuse fixtures; delete tests of removed behavior and say which.
-- A database test uses the already migrated test database: nothing drops schemas or replays the migration
-  history; no volume suite in a targeted run; a targeted run over about 30 seconds is a defect to report.
 - Small edits with the read and edit tools; a script only for the same change across many files.
 
 ## Tests you run

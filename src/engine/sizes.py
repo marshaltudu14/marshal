@@ -8,8 +8,11 @@ from facts import Facts
 from layout import norm, show
 from names import FOLDER
 from package import limits
+from pointers import doc
 
 REFUSED_AT = 1.5  # times the limit
+
+ARTIFACTS = "05-stages/artifacts/00-overview.md"
 
 _PATTERNS = (("board", r"private/runs/[^/]+/board\.md"), ("agentReport", r"private/runs/[^/]+/agents/.+\.md"),
              ("projectFacts", r"project\.md"), ("brief", r"work/briefs/[^/]+\.md"),
@@ -51,7 +54,6 @@ def size_rule(tool: str, call: dict, facts: Facts) -> tuple[str, list]:
     name = show(Path(path), facts.home)
     if size > limit * REFUSED_AT and size > was:
         return (f"This would make {name} {size} bytes; its limit is {limit} and nothing over "
-                f"{int(limit * REFUSED_AT)} is written. Delete what is stale or split it, then repeat "
-                f"the call."), []
+                f"{int(limit * REFUSED_AT)} is written. Read {doc(ARTIFACTS)}"), []
     return "", [(f"size:{name}", str(size // max(limit // 4, 1)),
-                 f"{name} is {size} bytes, over its limit of {limit}: delete what is stale.")]
+                 f"{name} is {size} bytes, over its limit of {limit}. Read {doc(ARTIFACTS)}")]

@@ -55,8 +55,9 @@ the tool cannot refuse, say so.
 
 - A guarded lesson goes into no prompt: the check speaks when hit.
 - `orch lesson for <paths>` prints the text and hook rules that match; quote them in block 4 of the brief,
-  beside the rulings. For a reader add `--reading <feature>`, which leaves out its own.
-- **A reader never gets a lesson `from` the feature it reads**, or it learns what was found and mended.
+  beside the rulings. A reviewer's brief quotes none: the reader looks them up itself, and
+  `--reading <feature>` leaves out that feature's own.
+- **A reader never reads a lesson `from` the feature it reads**, or it learns what was found and mended.
 - Lessons are in no start or after-reset reading list.
 
 ## Kept small

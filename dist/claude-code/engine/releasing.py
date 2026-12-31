@@ -14,6 +14,7 @@ from edits import written
 from facts import Facts
 from layout import all_features, done_text, head, is_done, norm, open_milestones, private, show
 from ledger import ROUNDS_NEEDED, clean_count, read_ledger, scope_state, scopes
+from pointers import ENFORCEMENT, doc
 from repo import git
 from shelltargets import changed
 
@@ -119,10 +120,8 @@ def _feature(folder: Path, before: str, after: str, facts: Facts) -> tuple[str, 
         return "", []
     if moves:
         return (f"{folder.name} still owes: {_listed(missing)}. Its 'run:' line stays until that is "
-                f"done."), []
-    return (f"{folder.name} cannot close, it still owes: {_listed(missing)}. Finish these, or, if the user "
-            f"drops the feature, add the line 'dropped: <the user's own words, date>' to the head of "
-            f"feature.md in the same edit."), []
+                f"done. Read {doc(ENFORCEMENT)}"), []
+    return f"{folder.name} cannot close, it still owes: {_listed(missing)}. Read {doc(ENFORCEMENT)}", []
 
 
 def _finding_earned(path: Path) -> bool:
@@ -153,8 +152,7 @@ def _edited(tool: str, call: dict, facts: Facts) -> tuple[str, list]:
     if "milestones" in inside:
         missing = unearned(after, facts.board())
         if missing:
-            return (f"{path.name} cannot close: {_listed(missing)}. Do and tick these, or ask the user and "
-                    f"record it: orch allow close \"<what the user said>\"."), []
+            return f"{path.name} cannot close: {_listed(missing)}. Read {doc(ENFORCEMENT)}", []
         return "", []
     if where.group(1) == "private/findings" or head(path, "kind").lower() == "finding" \
             or (not before and re.search(r"^kind:[ \t]*finding\b", after[:4000], re.M | re.I)):
@@ -187,8 +185,7 @@ def _run_commands(command: str, cwd: str, facts: Facts) -> str:
         missing = owed(owner[path], facts, enough=True)
         if missing:
             return (f"This command changes or removes {show(path, facts.home)} while {owner[path].name} "
-                    f"still owes: {_listed(missing)}. Finish these first; a record is changed with Edit "
-                    f"or Write.")
+                    f"still owes: {_listed(missing)}. Read {doc(ENFORCEMENT)}")
     return ""
 
 

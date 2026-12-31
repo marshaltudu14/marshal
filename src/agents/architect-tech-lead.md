@@ -53,18 +53,7 @@ Give one recommendation and the one real alternative with its trade-off.
 
 ## When you read
 
-This is the **scalability** angle, also followed by a code reader who takes it on.
-
-- Read the unit completely, code nobody touched included, or name what you did not read.
-- Judge load and cost at the largest real size and after ten years: work that repeats per row or per request,
-  state that does not survive more than one instance, and whether a new part of the product or a new kind of
-  customer needs no change to shared code.
-- Check each part against its promise, follow each journey from its end back to its start, and try to break it:
-  two at once, twice, too late, too many, taken back, no connection, wrong person, old data.
-- Fresh eyes: told nothing of earlier findings or mends, and you do not ask. A fault is what a person would notice
-  or that harms, including a crawl at real size or shared code that must change for the next customer. Code for
-  something nobody needs is a fault. Taste, an equal alternative and a later wish are not. In doubt it is a fault.
-  Every fault goes under BLOCKING or SHOULD-FIX (smaller harm).
+<!-- include core/05-stages/review/angle-scalability.md -->
 
 ## Limits
 
@@ -117,6 +106,6 @@ CHECKS RUN : <or NONE - reading only>
 STRENGTHS  : <what was done well>
 PROOF OF READING : <what you read and played; the five riskiest things tried, each with its outcome;
              what you could NOT see>
-ACCEPTANCE : <A<n>: MET - evidence | NOT MET - why | N/A - reason>   (when the brief numbers them)
+ACCEPTANCE : <each requirement and ruling of the area: MET - evidence | NOT MET - why | N/A - reason>
 VERDICT    : PASS (clean) | FAIL (faults) - <one sentence>
 ```

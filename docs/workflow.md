@@ -196,20 +196,24 @@ flowchart TD
     verify --> faults{"Faults?"}
     faults -->|"yes"| third{"Same part,<br/>third wave?"}
     third -->|"no"| mend["Mend all together<br/>backend-implementer, frontend-builder"]
-    third -->|"yes"| rethink["Think it anew: brief, plan,<br/>rebuild, tell you"]
+    third -->|"yes, you are there"| rethink["Think it anew: brief, plan,<br/>rebuild, tell you"]
+    third -->|"yes, unattended"| stopped["Stop mending it,<br/>record it, tell you"]
     mend -->|"new readers, not told<br/>what was found"| units
     rethink --> units
     faults -->|"no"| green["Units green"]
     green --> many{"More than one unit?"}
     many -->|"yes"| days["Crossing: whole days<br/>two business-validator"]
     many -->|"yes"| oneui["Crossing: one look and language<br/>ux-reviewer"]
+    many -->|"yes"| seams["Crossing: the seams between units<br/>one code reader"]
+    seams -->|"fault"| units
+    seams -->|"clean"| done
     days -->|"fault: reopen<br/>only those units"| units
     oneui -->|"fault"| units
     days -->|"clean"| done["Feature green"]
     oneui -->|"clean"| done
     many -->|"no"| done
     done -.->|"later code change"| units
-    done --> pr{{"HOOK: no pull request or merge<br/>without a green wave"}}
+    done --> pr{{"HOOK: no gh pr create or merge without a green wave<br/>git merges and pushes are not checked"}}
     units -.->|"only in your words"| waive["ASK: waive the review"]
 
     classDef ask fill:#ffe08a,stroke:#8a6d00,color:#000
@@ -217,7 +221,7 @@ flowchart TD
     classDef agent fill:#b9d7ff,stroke:#1f4e8c,color:#000
     class waive ask
     class pr hook
-    class code,bv1,bv2,secure,mend,days,oneui agent
+    class code,bv1,bv2,secure,mend,days,oneui,seams agent
 ```
 
 ## 5. Ship and close

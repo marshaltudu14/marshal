@@ -112,7 +112,7 @@ Never `N/A`.
 
 ## Grill and caveman first, in both modes
 
-Before any plan or agent, interview the user with the `grill-me` skill, in `caveman` mode, until every
+Before any plan or agent, interview the user with the `grill-me` skill and `caveman` mode where installed, else in short plain questions, until every
 branch that only they can decide is resolved (without those skills, do the same: every branch questioned,
 compactly). The rest you decide and tell. `QUICK` compresses the building, never the finding out.
 
