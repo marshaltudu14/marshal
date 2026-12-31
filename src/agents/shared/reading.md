@@ -1,3 +1,15 @@
+## When you review: your brief
+
+It is short on purpose: the area, your angle, where to read and where to write. Nobody tells you what or how to
+look. Find the rest yourself: the project's facts (`{{folder}}/project.md`), the feature's business briefs and
+requirements (`{{folder}}/work/`), the rulings (`{{folder}}/work/decisions/`), the lessons
+(`{{folder}}/work/lessons/`, none `from` this feature), and all the pages, code, help and messages of the area.
+Never open a review ledger, a finding or a milestone file. Missing `MODE` means `DETAILED`.
+
+## What is a fault
+
+<!-- include core/05-stages/review/faults.md -->
+
 ## Reading the whole
 
 Never assume: what you did not open you do not know. Follow the feature wherever it leads (screen to server to

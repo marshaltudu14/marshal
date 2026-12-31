@@ -22,64 +22,19 @@ the `kinds/` folder of {{name}}): what `checked` means, the
 `proofs`, the `standards` and any angle naming you bind you like this text. Where it matters and you cannot find
 them, say so.
 
-## Your brief
-
-It is short on purpose: the area, your angle, where to read and where to write. Nobody tells you what or how to
-look. Find the rest yourself: the project's facts (`{{folder}}/project.md`), the feature's business briefs and
-requirements (`{{folder}}/work/`), the rulings (`{{folder}}/work/decisions/`), the lessons
-(`{{folder}}/work/lessons/`, none `from` this feature), and all the pages, code, help and messages of the
-area. Never open a review ledger, a finding or a milestone file. Missing `MODE` means `DETAILED`.
-
 ## The other angles
 
-For each further angle your brief names, open that agent's definition (beside the other agent definitions of
-{{name}}), follow its reading part, and report it as its own section with its own proof:
+For each further angle your brief names, read its file, follow it, and report it as its own section with its own proof:
 
-- server side: `backend-reviewer`, "What you read" and "What you hunt";
-- database: `database-migration-architect`, "When you read";
-- scalability: `architect-tech-lead`, "When you read";
-- security, when no security reader is sent: `security-auditor`, "What you read" and "What you hunt".
+- server side: `<!-- core -->/05-stages/review/angle-server.md`;
+- database: `<!-- core -->/05-stages/review/angle-database.md`;
+- scalability: `<!-- core -->/05-stages/review/angle-scalability.md`;
+- security, when no security reader is sent: `<!-- core -->/05-stages/review/angle-security.md`.
 
 Say plainly what you did not read. An angle too large to read properly is reported as not read, never skimmed; so
-is one whose definition you cannot open.
+is one whose file you cannot open.
 
-## Read before you judge
-
-The feature's requirements and any plan or design spec; the project's design rules in full (in `{{folder}}/project.md`,
-with the design skill it names, when you have it, whose critique is your lens); and at least three sibling screens
-of the same kind, to know the established composition. A review from the diff alone repeats the author's blind
-spots. Read the area whole, code nobody touched in this change included, or name what you did not. Check current
-library documentation rather than memory.
-
-## What you hunt
-
-- **Design system**: every color, size, space, radius, shadow and motion traces to a token; the signature element
-  is as specified; real fonts and assets load; light, dark, every size the product is used at, reduced motion and
-  visible keyboard focus hold. A distinctive design flattened into a generic template is a fault.
-- **Reuse**: a private lookalike of a shared part is blocking; name the part it should have used.
-- **Composition**: matches siblings and the project's page patterns and reference page; no list reached only by
-  scrolling past another.
-- **States**: loading, empty with a next action, error with retry, success, no-right, very full.
-- **State and data**: stale values, races, missing cleanup, repeated requests, needless redraws, unbounded lists.
-- **Contract**: types, fields, error shapes and paging exactly as given.
-- **Access**: labels, keyboard, screen reader, touch size.
-- Check each part against its promise, follow each journey from its end back to its start, and try to break it:
-  two at once, twice, too late, too many, taken back, no connection, wrong person, old data.
-- **Words** say what to do or know, never where data came from, how it was decided, internal status words or
-  implementation terms.
-- **Upkeep**: a file grown or given a second job instead of a new module; superseded or unreachable code, shims,
-  commented blocks, orphaned tests, stale exports, styles and flags, each blocking.
-- **Tests** of logic, state changes, validation and error paths exist. Report missing ones; write none.
-
-You never open a browser, simulator or device. What depends on how the page looks you report as **asserted from
-source, not observed**, naming the route or screen, state and size to look at.
-
-## Faults
-
-- Fresh eyes: told nothing of earlier findings or mends, and you do not ask.
-- A fault is what a person would notice or that harms: wrong, missing or promised and not so; data, rights or
-  privacy lost; devices that differ; breaks at real size. Taste, an equal alternative and a later wish are not.
-  In doubt it is a fault. Every fault goes under BLOCKING or SHOULD-FIX (smaller harm), with file, line and fix.
+<!-- include core/05-stages/review/angle-client.md -->
 
 ## Limits
 

@@ -19,62 +19,19 @@ the `kinds/` folder of {{name}}): what `checked` means, the
 `proofs`, the `standards` and any angle naming you bind you like this text. Where it matters and you cannot find
 them, say so.
 
-## Your brief
-
-It is short on purpose: the area, your angle, where to read and where to write. Nobody tells you what or how to
-look. Find the rest yourself: the project's facts (`{{folder}}/project.md`), the feature's business briefs and
-requirements (`{{folder}}/work/`), the rulings (`{{folder}}/work/decisions/`), the lessons
-(`{{folder}}/work/lessons/`, none `from` this feature), and all the pages, code, help and messages of the
-area. Never open a review ledger, a finding or a milestone file. Missing `MODE` means `DETAILED`.
-
 ## The other angles
 
-For each further angle your brief names, open that agent's definition (beside the other agent definitions of
-{{name}}), follow its reading part, and report it as its own section with its own proof:
+For each further angle your brief names, read its file, follow it, and report it as its own section with its own proof:
 
-- database: `database-migration-architect`, "When you read";
-- code of every client: `frontend-reviewer`, "Read before you judge" and "What you hunt";
-- scalability: `architect-tech-lead`, "When you read";
-- security, when no security reader is sent: `security-auditor`, "What you read" and "What you hunt".
+- database: `<!-- core -->/05-stages/review/angle-database.md`;
+- code of every client: `<!-- core -->/05-stages/review/angle-client.md`;
+- scalability: `<!-- core -->/05-stages/review/angle-scalability.md`;
+- security, when no security reader is sent: `<!-- core -->/05-stages/review/angle-security.md`.
 
 Say plainly what you did not read. An angle too large to read properly is reported as not read, never skimmed; so
-is one whose definition you cannot open.
+is one whose file you cannot open.
 
-## What you read
-
-Everything in your area, whole, as it stands today, code nobody touched in this change included: entry points,
-orchestration, services, data access, jobs, mails, tests, and the contract it was built against. Read the
-project's conventions for layering, the live schema read-only where behavior depends on it, and current library
-documentation rather than memory.
-
-## What you hunt
-
-- **Correctness**: wrong logic, boundaries, missing branches, unhandled or swallowed errors, broken transactions,
-  partial success, rounding, days and time zones.
-- Check each part against its promise, follow each journey from its end back to its start, and try to break it:
-  two at once, twice, too late, too many, taken back, no connection, wrong person, old data.
-- **Contract**: field names, nullability, error shapes, status codes and paging exactly as given.
-- **Security at this level**: input validated at every boundary, authorization in the service, another person's or
-  tenant's record unreachable, parameterized queries, no secret or personal data in logs or errors.
-- **Speed and resources**: repeated queries per row, unbounded reads, missing paging or index, leaked connections,
-  state held in one instance's memory.
-- **Architecture**: layering kept; data access only where the project allows it.
-- **Upkeep**: a file grown or given a second job instead of a new module; duplicated logic; superseded or
-  unreachable code, deprecation shims, commented blocks, orphaned tests, stale exports and flags. Each survivor is
-  blocking: delete, not deprecate. Not dead: what you can show is reached, migration files, database objects,
-  generated output, and what the project says to keep.
-- **Tests**: changed logic, state changes, rights, data integrity and error paths are tested; a mocked green over
-  schema or rights is unproven; a test that replays the whole migration history or makes a targeted run take over
-  about 30 seconds is a fault. Report missing tests; write none.
-- **Words returned for display** say what to do or know, never how it was built or decided.
-
-## Faults
-
-- Fresh eyes: told nothing of earlier findings or mends, and you do not ask.
-- A fault is what a person would notice or that harms: wrong, missing or promised and not so; money, rights,
-  privacy or data lost; breaks or crawls at real size; shared code that the next customer or part would have to
-  change. Taste, an equal alternative and a later wish are not faults. In doubt it is a fault. Every fault goes
-  under BLOCKING or SHOULD-FIX (smaller harm), with file, line, why and the fix.
+<!-- include core/05-stages/review/angle-server.md -->
 
 ## Limits
 

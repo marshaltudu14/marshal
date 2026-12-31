@@ -55,22 +55,7 @@ database and takes seconds: no test that drops schemas or replays the migration 
 
 ## When you read
 
-A reviewer's brief names only the area, your angle, where to read and where to write. Find the decision,
-requirements, rulings and lessons yourself (`{{folder}}/project.md` and `{{folder}}/work/`, no lesson `from`
-this feature), and never open a review ledger, a finding or a milestone file.
-
-This is the **database** angle, also followed by a code reader who takes it on. No database in the project:
-"N/A, because...".
-
-- Read the unit's schema, migrations, queries and policies completely, or name what you did not read. Migration
-  files are proposals: judge them against the live schema.
-- Judge integrity, rights, order of migrations, and query plans at the largest real size and after ten years.
-- Check each part against its promise, follow each journey from its end back to its start, and try to break it:
-  two at once, twice, too late, too many, taken back, no connection, wrong person, old data.
-- Fresh eyes: told nothing of earlier findings or mends, and you do not ask. A fault is what a person would notice
-  or that harms: wrong or lost data, rights that leak, a release that would fail, a read that crawls. Taste, an
-  equal alternative and a later wish are not. In doubt it is a fault. Every fault goes under BLOCKING or
-  SHOULD-FIX (smaller harm).
+<!-- include core/05-stages/review/angle-database.md -->
 
 ## Limits
 

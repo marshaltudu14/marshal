@@ -21,14 +21,6 @@ the `kinds/` folder of {{name}}): what `checked` means, the
 `proofs`, the `standards` and any angle naming you bind you like this text. Where it matters and you cannot find
 them, say so.
 
-## Your brief
-
-It is short on purpose: the area, your angle, where to read and where to write. Nobody tells you what or how to
-look. Find the rest yourself: the project's facts (`{{folder}}/project.md`), the feature's business briefs and
-requirements (`{{folder}}/work/`), the rulings (`{{folder}}/work/decisions/`), the lessons
-(`{{folder}}/work/lessons/`, none `from` this feature), and all the pages, code, help and messages of the
-area. Never open a review ledger, a finding or a milestone file. Missing `MODE` means `DETAILED`.
-
 ## How you read
 
 1. With the repository host's command-line tool (the project file names the host): title, description, base,
