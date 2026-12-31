@@ -68,8 +68,7 @@ def _changes(version: str) -> list[str]:
         return []
     changed = "yes" if before.get("engine") != current["engine"] else "no"
     return [f"{TITLE}: first run on version {version} (before: {before.get('version')}). "
-            f"Programs that run on your computer changed: {changed}. See the release notes of "
-            f"{version} for what is new."]
+            f"Programs that run on your computer changed: {changed}."]
 
 
 def _copy(half: Path) -> None:

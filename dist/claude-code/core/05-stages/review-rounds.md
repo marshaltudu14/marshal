@@ -39,7 +39,8 @@ the user is away.
    ([`../00-core/rules/business-authority.md`](../00-core/rules/business-authority.md)).
 4. **Record** with `orch rounds init | record | reset | show`
    ([`artifacts/reviews-ledger.md`](artifacts/reviews-ledger.md)). Each wave ends with one line to the user:
-   wave number, readers sent, faults, what is left; from the third wave on, also where the faults differ.
+   wave number, readers sent, faults, what is left; from the third wave on, also where the faults differ, and
+   that the user may waive the review with the open faults listed (the work goes on meanwhile).
 5. **Stop, a fault:** mend everything found together ([`step-6-8-build.md`](step-6-8-build.md)), then the unit is
    read again by **fresh readers**, who are not told what was found or that something was mended. Read again: the
    code reader's angles that had a fault or whose code the repair touched, and one business reader; **both**
@@ -61,10 +62,10 @@ touches, business and security included; in an emergency it may follow the shipp
 was never reviewed: one ledger each, in the order a customer meets them, one after another unless the user says
 otherwise.
 
-**Enforced:** the guard refuses `gh pr create` and `gh pr merge`, and `git merge` or `git push` into the base or a
-release branch, while a green wave is owed; the stop hook names a built feature that owes one. Fresh readers only
-you hold. A change to documents only, or a merge of the base branch without a conflict in the feature's files,
-leaves the review standing. Say at the end what reading cannot prove: payments, delivery, load.
+**The rule: nothing reaches the base or a release branch unreviewed.** **Enforced:** the guard refuses
+`gh pr create` and `gh pr merge` while a green wave is owed; the stop hook names a built feature that owes one.
+**Git merges and pushes are not checked:** there you hold the rule. Fresh readers only you hold. A change to
+documents only, or a merge of the base branch without a conflict in the feature's files, leaves the review standing. Say at the end what reading cannot prove: payments, delivery, load.
 
 ## Done when
 
@@ -72,4 +73,5 @@ The ledger shows every unit and the crossing green.
 
 ## → NEXT
 
-[`step-14.7-feature-ship.md`](step-14.7-feature-ship.md).
+**A repair or emergency on the router's short route:** [`../07-ship/ship-via-pr.md`](../07-ship/ship-via-pr.md).
+Otherwise [`step-14.7-feature-ship.md`](step-14.7-feature-ship.md).

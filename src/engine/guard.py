@@ -11,7 +11,6 @@ from brief import brief_check
 from claims import overlap_remark
 import hooklimit
 from judge import check
-from landing import landing_check
 from names import TITLE
 from prcheck import pr_check
 import renew_rule
@@ -70,7 +69,7 @@ def cmd_guard(args) -> None:
         reminder = show = None
         if not refusal:
             refusal, reminder, show = brief_check(payload)
-        refusal = refusal or pr_check(payload) or landing_check(payload)
+        refusal = refusal or pr_check(payload)
         if broke:
             unchecked = hooklimit.refusal(broke)
             hooklimit.settle(unchecked)

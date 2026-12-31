@@ -186,5 +186,7 @@ def cmd_stopcheck(args) -> None:
                 f"Go on with them, or ask the user with the asking tool. After a context loss "
                 f"read {doc('RESUME.md')}"),
         }))
-    except Exception:
-        print(json.dumps(unchecked("stopcheck")))
+    except Exception as error:
+        said = hooklimit.answer("stopcheck", hooklimit.broke(error))
+        if said:
+            print(json.dumps(said))

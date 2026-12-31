@@ -26,8 +26,8 @@ the fetch and push; `pr-reviewer` reads the branch against the local base, and y
    document is already on the branch. A rebase that brought schema or data access changes re-earns the walk and
    scale records.
 5. Required pipeline checks must pass on the current head; red is blocking; never merge to make one run.
-6. **`pr-reviewer`**, with [the reviewer's brief](../05-stages/review/brief.md): the pull request's number,
-   branches, repository path, where to write; it gets the milestone ranges and returns a verdict per milestone. It
+6. **`pr-reviewer`**, with [the reviewer's brief](../05-stages/review/brief.md): its `AREA: <feature>` line and the mode, the pull request's
+   number, branches, repository path, where to write; it gets the milestone ranges and returns a verdict per milestone. It
    reads what no unit reader could: seams between units, order of migrations, checks, description. It never
    merges.
 7. **`§14` You decide.** Spot-check its findings. `RED` or your own doubt: mend in small slices, push, review

@@ -48,4 +48,5 @@ The `BATCH` line reads `PASS` and the slices are ticked.
 
 ## → NEXT
 
+**A repair or emergency on the router's short route:** [`review-rounds.md`](review-rounds.md). Otherwise
 [`step-9.5-db-scale.md`](step-9.5-db-scale.md).

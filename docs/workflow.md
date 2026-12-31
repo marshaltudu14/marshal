@@ -212,7 +212,7 @@ flowchart TD
     oneui -->|"clean"| done
     many -->|"no"| done
     done -.->|"later code change"| units
-    done --> pr{{"HOOK: no pull request, merge or push<br/>without a green wave"}}
+    done --> pr{{"HOOK: no gh pr create or merge without a green wave<br/>git merges and pushes are not checked"}}
     units -.->|"only in your words"| waive["ASK: waive the review"]
 
     classDef ask fill:#ffe08a,stroke:#8a6d00,color:#000

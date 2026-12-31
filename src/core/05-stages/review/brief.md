@@ -38,13 +38,15 @@ averaged: decide by the better-proven working day and write a brief.
 It holds only:
 
 - the **area**, as its own line `AREA: <feature>/<unit>` (the feature alone without units; unit `crossing`);
+- where the feature has units, **the unit's pages** from the page list: always, as the scope (the crossing:
+  the area's pages);
 - the reader's **angle** or angles: backend, database, frontend, security, UI/UX, business;
 - for a business reader, **who they are**: the seat and the organization;
 - the practical basics: **mode**, **where** (the tree, and the pictures or running product), **read only**,
   **where to write**.
 
-It may state the unit's pages as scope, never how to look: no checklist, hint, file list or earlier findings. How
-to review is in the reader's definition; the rest the reader finds in the project.
+It never says how to look: no checklist, hint, file list or earlier findings. How to review is in the reader's
+definition; the rest the reader finds in the project.
 
 ## The crossing
 

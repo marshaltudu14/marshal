@@ -1,7 +1,9 @@
 ## When you review: your brief
 
-It is short on purpose: the area, your angle, where to read and where to write. Nobody tells you what or how to
-look. Find the rest yourself: the project's facts (`{{folder}}/project.md`), the feature's business briefs and
+It is short on purpose: the area, the unit's pages where the feature has units, your angle, where to read and
+where to write. Nobody tells you what or how to look. Find the rest yourself. The `{{folder}}/` paths here are in
+the home checkout (the parent of `git rev-parse --git-common-dir`), also when you read a worktree: the project's
+facts (`{{folder}}/project.md`), the feature's business briefs and
 requirements (`{{folder}}/work/`), the rulings (`{{folder}}/work/decisions/`), the lessons
 (`{{folder}}/work/lessons/`, none `from` this feature), and all the pages, code, help and messages of the area.
 Never open a review ledger, a finding or a milestone file. Missing `MODE` means `DETAILED`.

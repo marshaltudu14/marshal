@@ -1,6 +1,9 @@
 """A hook that cannot finish lets the step through and says it was not checked."""
 
+import contextlib
+import io
 import json
+import os
 import subprocess
 import sys
 import unittest
@@ -9,6 +12,7 @@ from unittest import mock
 from harness import ENGINE, FOLDER, Case, Repo
 
 import judge
+import stop
 
 # The hook's input is never closed, so the check cannot finish.
 STUCK = ("import sys; sys.path.insert(0, sys.argv[1]); import hooklimit, main; "
@@ -45,6 +49,20 @@ class Limit(Case):
         self.has("the step is said to be unchecked", out, "not checked")
         self.hasnt("and is not refused", out, "deny")
         self.ok(repo.hook("Bash", "sid", {"command": "echo hi"}) == "", "a sound check says nothing")
+        self.finish()
+
+    def test_a_broken_stop_check_says_nothing_outside_a_run(self):
+        repo = Repo(self.base, "bs")
+        said, before = io.StringIO(), os.getcwd()
+        os.chdir(repo.path)
+        try:
+            with mock.patch.object(stop, "bound_run", side_effect=RuntimeError("boom")), \
+                    mock.patch.object(sys, "stdin", io.StringIO('{"session_id": "nobody"}')), \
+                    contextlib.redirect_stdout(said):
+                stop.cmd_stopcheck(None)
+        finally:
+            os.chdir(before)
+        self.ok(said.getvalue() == "", "nothing is said", said.getvalue())
         self.finish()
 
 

@@ -25,7 +25,7 @@ typed. It is **not tamper-proof**.
 | `release` | a push to `main`, `master` or a release branch, of a tag or of every branch; publishing or deploying by the usual commands and the project's; a migration of a deployed database; a merge of a pull request no person approved | the user's word is recorded |
 | `own-files` | a change of the run's pinned copy or of a session's binding | never |
 | renewing | an agent of a run renewing a run's copy | never; the user types `git marshal-renew` |
-| `wave` | a pull request opened or merged, a merge or push into the base or a release branch, without a green review wave; a green record of a feature that names no security or too few business readers ([`review-rounds.md`](../../05-stages/review-rounds.md)) | the wave is recorded green, or the user's word |
+| `wave` | `gh pr create` or `gh pr merge` without a green review wave; a green record of a feature that names no security or too few business readers ([`review-rounds.md`](../../05-stages/review-rounds.md)) | the wave is recorded green, or the user's word |
 | `unread` | after a compaction: sending an agent, committing or writing outside the run files (`.marshal/work/`, `private/`). At any time: sending an agent, a pull request or closing a milestone before the file on the `NOW:` line was read | the named files are read |
 | `close` | ticking a batch check, QA walk, scale pass or review gate without its record; closing a milestone while a page it touched has no look; closing a finding with no `lesson:` line | the record is written |
 | `lesson` | a command or a write that a project's hook lesson names | the user's word |
@@ -36,12 +36,11 @@ typed. It is **not tamper-proof**.
 
 ## What the review gate reads
 
-`gh pr create`, `gh pr merge` (name the branch: a number or address is refused), and `git merge` or
-`git push` into the base or a release branch, typed plainly, in a run only. A push of the base also holds code
-commits on it that `origin` lacks and no reviewed branch contains; a squash, cherry-pick or rebased commit, or
-one whose branch is gone, reads the same, and the user's word frees it. **Not held:** `git pull`, `-` or `@{-1}`
-for a branch, a branch made by the same command, `gh pr merge` when the remote head is ahead of the local branch,
-any other way of moving the base, a command inside a script or another shell, a merge on the website.
+**The rule: nothing reaches the base or a release branch unreviewed.** The hook reads only `gh pr create` and
+`gh pr merge` (name the branch: a number or address is refused), typed plainly, in a run only. **Git merges and
+pushes are not checked** for the review wave: there the rule is yours to hold (a push to a release branch still
+waits for the user's word, as above). Nor does it see `gh pr merge` when the remote head is ahead of the local
+branch, a command inside a script or another shell, or a merge on the website.
 
 ## After a refusal
 
@@ -63,7 +62,7 @@ A refusal names what was refused and the file that covers it; what to do stands 
 | Remark | When |
 |---|---|
 | a report is not in the plan | a builder or reader handed in and nothing was written to the run files before the next dispatch |
-| the brief lacks a block | `MODE`, the tree or the return format is missing |
+| the brief lacks a block | `MODE`, the tree or the return format is missing; for a reader, `MODE`, the tree or `AREA` |
 | a reader is not fresh | a reader that handed in is asked to read again |
 | the step's file | a commit or a tick before the file on the `NOW:` line was read |
 | files piling up | uncommitted files above the project facts' number |

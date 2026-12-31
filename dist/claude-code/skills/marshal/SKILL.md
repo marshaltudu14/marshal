@@ -42,6 +42,7 @@ Paths are relative to the package's `core/`; a run reads its pinned copy,
 | is back after a break, compaction, restart or handoff | carry on by yourself: [RESUME](${CLAUDE_PLUGIN_ROOT}/core/RESUME.md) |
 | says `setup` after it | run [`setup/step.md`](${CLAUDE_PLUGIN_ROOT}/core/setup/step.md), also again |
 | says to leave the run | `orch allow leave "<their words>"` |
+| says "start this run again" (its checks were lost) | `orch init <run-id>`, then write the Board |
 
 With no project facts, find them yourself (step `§0`); no product document: offer setup once. A repair or emergency
 that changes no agreed behavior goes: `§0`, `§5`, build, batch check, one review wave, `§12.5`; its business

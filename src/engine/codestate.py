@@ -29,8 +29,8 @@ def matching(globs: list[str]):
     return lambda path: one.match(path) is not None
 
 
-def is_doc(path: str) -> bool:
-    extra = values("Document paths") + [FOLDER + "/"]
+def is_doc(path: str, extra: list[str]) -> bool:
+    """`extra` are the project's document paths, read once for a whole diff."""
     return (path.lower().endswith(DOC_SUFFIXES) and not CODE_TXT.search(path)) \
         or any(path.startswith(e.rstrip("*")) for e in extra)
 
@@ -81,7 +81,7 @@ def code_changes(cwd: str, ref: str) -> list[tuple[str, str, bytearray]] | None:
     for line in out.stdout.split(b"\n"):
         if line.startswith(b"diff --git "):
             path = line.decode("utf-8", "replace").rsplit(" b/", 1)[-1]
-            counting, in_hunk = not is_doc(path), False
+            counting, in_hunk = not is_doc(path, extra), False
             if counting:
                 part = bytearray(line)
                 files.append((path, os.path.normcase(path), part))
