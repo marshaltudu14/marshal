@@ -40,8 +40,9 @@ the fetch and push; `pr-reviewer` reads the branch against the local base, and y
    ([`../00-core/rules/git-and-release.md`](../00-core/rules/git-and-release.md)); check beforehand that yours
    sort above the base's newest and that none redefines what a landed one changed.
 
-Held by the hook: the green wave; a merge without a person's approval or the user's word; a release or deployment
-without that word. The rest: nobody but you.
+Held by the hook: the green wave, on `gh pr create` and `gh pr merge` only; a merge of a pull request without a
+person's approval or the user's word; a release or deployment without that word. The rest, a `git merge` of a
+feature too: nobody but you.
 
 ## Done when
 

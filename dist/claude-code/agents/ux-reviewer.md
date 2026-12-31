@@ -16,8 +16,8 @@ in that surface's own habits, never as a copy of another; abilities, rights and 
 screen that is another surface's page in a smaller frame is a fault, and so is one that lacks something another
 surface can do without a stated reason.
 
-**Kinds of project**: the project facts name them (`kinds:`). For each, hold the lines of its `kind.json` (in
-the `kinds/` folder of MARSHAL): what `checked` means, the
+**Kinds of project**: the project facts name them (`kinds:`). For each, hold the lines of its
+`${CLAUDE_PLUGIN_ROOT}/core/../kinds/<id>/kind.json`: what `checked` means, the
 `proofs`, the `standards` and any angle naming you bind you like this text. Where it matters and you cannot find
 them, say so.
 
@@ -132,6 +132,7 @@ not for you. Your parts are what your role reads of that unit, all of it and no 
 | business reader | each page and its pictures on every surface, each journey, help, messages and prices; code is not one of your parts |
 | experience reviewer | every page of the area side by side, on every surface; code is not one of your parts |
 | scalability or database reader | each query, job and piece of shared code |
+| pull request reviewer | the whole change of the pull request, and the callers, contracts and code it depends on |
 
 What your role does not read is not unread: leave it out. When you review, close what you return, whatever its
 form, with these lines, also when the full report is in a file:

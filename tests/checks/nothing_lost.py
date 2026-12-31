@@ -41,7 +41,10 @@ def run(root):
     for row in moved:
         name = row[0].strip("`")
         if len(row) > 1 and row[1].startswith("joined into"):
-            for carrier in CARRIER.findall(row[1]):
+            carriers = CARRIER.findall(row[1])
+            if not carriers:
+                found.append("%s: joined into, and the row names no file" % name)
+            for carrier in carriers:
                 if not _carrier(root, core, carrier).exists():
                     found.append("%s: joined into %s, which is not there" % (name, carrier))
         elif not (core / name).is_file():

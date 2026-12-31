@@ -105,7 +105,7 @@ Nothing to fill in. It reads your project and asks only what it cannot find.
 |---|---|---|
 | An empty folder | `/marshal build a booking app for a small salon` | It offers setup, asks what it cannot settle, writes the brief and numbered requirements, then builds and reviews in milestones. |
 | An app, and a feature to add | `/marshal add online booking` | It reads the project first, plans around what is there and builds on a branch of its own. |
-| A bug | `/marshal customers can book the same slot twice` | A fix that changes no agreed behavior skips the brief and the interview: it is built, checked and reviewed. |
+| A bug | `/marshal customers can book the same slot twice` | It takes the report through the same steps, scoped to the fault, and has the fix reviewed. |
 | Work under way, and you were away | `/marshal` | It says where the work stands and offers to carry on. |
 
 ## Updating
@@ -173,7 +173,8 @@ in seven steps:
 - Inside a run it holds the usual publishing, deploying and merging commands. It cannot hold what is done
   outside that session.
 - The rule is that nothing reaches the base unreviewed. The review gate catches obvious slips only: it reads
-  `gh pr create` and `gh pr merge`, typed plainly. Git merges and pushes are not checked.
+  `gh pr create` and `gh pr merge`, typed plainly. The review gate does not check git merges or pushes; a push to
+  `main` still waits for your word.
 - A run sends many agents, so it uses far more of your model allowance than a single chat.
 - A plan can be committed to git for others to read. Claims between people on different computers are not
   there yet.

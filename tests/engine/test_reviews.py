@@ -13,6 +13,20 @@ ALL = "backend database frontend security scalability P1-shop P2-school P3-facto
 
 
 class Reviews(Case):
+    def test_the_other_ways_gh_is_typed_are_read(self):
+        repo = Repo(self.base, "sp", {"app.py": "a\n"})
+        repo.git("checkout", "-q", "-b", "feat/x")
+        repo.write("app.py", "b\n")
+        repo.commit("work")
+        run = repo.init("sp")
+        repo.says("bind", "s", run, me=run)
+        for command in ("gh pr new --fill", "gh -R o/r pr create", "gh pr -R o/r create",
+                        "gh -R o/r pr merge feat/x", "gh pr --repo=o/r merge feat/x"):
+            self.has(command, repo.hook("Bash", "s", {"command": command}), '"deny"')
+        for command in ("gh -R o/r pr merge 3", "gh pr -R o/r merge 3"):
+            self.ok(merging.merge_act(command, "", ask=lambda args, cwd: None), command + " needs a person")
+        self.finish()
+
     def test_waves_ledger_units_and_stop(self):
         repo = Repo(self.base, "rv", {"app.py": "a\nb\nc\nd\ne\nf\ng\nh\n", "docs/d.md": "d\n"})
         orch, says, git = repo.orch, repo.says, repo.git

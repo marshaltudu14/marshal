@@ -8,7 +8,7 @@ from facts import Facts
 from layout import norm
 from merging import merge_act
 from publishing import deployment
-from shellwords import _CD, git_calls, mask
+from shellwords import _CD, GH_PR, git_calls, mask
 
 def pushed(args: list[str], where: str, facts: Facts) -> str:
     """What a push releases: a release branch, everything, or a tag."""
@@ -82,7 +82,7 @@ def release_target(command: str, cwd: str, facts: Facts) -> str:
     there = _repository(os.path.join(base, moved[-1].strip("\"'")) if moved else base)
     if merge_act(command, cwd, unasked):
         parts += [f"{' '.join(part.split())} in {there}" for part in re.split(r"[;&|\n]+", command)
-                  if re.search(r"\bpr\s+merge\b|pulls/[^/\s]+/merge\b", part)]
+                  if re.search(GH_PR + r"merge\b|pulls/[^/\s]+/merge\b", part)]
     words = deployment(command, facts.project("Release commands"))
     if words:
         parts.append(f"{words[:80]} in {there}")

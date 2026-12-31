@@ -7,9 +7,9 @@ import os
 import re
 import subprocess
 
-from shellwords import _CD, mask, runs
+from shellwords import _CD, GH_PR, mask, runs
 
-_MERGE = r"\bgh(?:\.exe)?(?:\s+(?:-R|--repo)[\s=]\S+)?\s+pr\s+merge\b"
+_MERGE = GH_PR + r"merge\b"
 _BY_API = re.compile(r"(?:-X\s*|--method[\s=])PUT\b", re.I)
 
 

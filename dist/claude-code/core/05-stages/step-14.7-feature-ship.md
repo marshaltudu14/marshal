@@ -27,7 +27,7 @@ part-of: orchestrate
    ([`../07-ship/final-acceptance-gate.md`](../07-ship/final-acceptance-gate.md)), and the product and project
    documents updated on the branch.
 
-The green wave is held by the hook; the other preconditions, nobody but you.
+The green wave is held by the hook on `gh pr create` and `gh pr merge` only; the rest, nobody but you.
 
 ## Done when
 

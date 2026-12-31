@@ -205,7 +205,7 @@ def cmd_reap(args) -> None:
             print(f"{'':<24}Ask it to adopt the protocol; never reap on this alone.")
             continue
 
-        if lv == "live" and ws in ("unmerged", "unknown"):
+        if lv == "live" and (ws in ("unmerged", "unknown") or home() and runs.holds(home(), oid)):
             print(f"{oid:<22} LIVE     branch={br:<26} work={ws:<9} -> leave alone")
         elif lv == "live":
             print(f"{oid:<22} LEAKED   branch={br:<26} work={ws:<9} "

@@ -31,15 +31,14 @@ typed. It is **not tamper-proof**.
 | `lesson` | a command or a write that a project's hook lesson names | the user's word |
 | `helper-git` | an agent changing this repository (commit, stash, switch, reset, push and the like) | never; you do it |
 | `script-edit` | an inline script, `sed -i` or a redirect that rewrites fewer than ten existing files of the repository, by you or an agent | never; read, then edit or write |
-| `agents` | an agent above the number, or the writers, the project facts allow | one hands in or is stopped |
 | `brief` | a builder that carries no brief, names no decision and mends nothing; a brief without example or `BECAUSE` | the prompt says which |
 
 ## What the review gate reads
 
 **The rule: nothing reaches the base or a release branch unreviewed.** The hook reads only `gh pr create` and
-`gh pr merge` (name the branch: a number or address is refused), typed plainly, in a run only. **Git merges and
-pushes are not checked** for the review wave: there the rule is yours to hold (a push to a release branch still
-waits for the user's word, as above). Nor does it see `gh pr merge` when the remote head is ahead of the local
+`gh pr merge` (name the branch: a number or address is refused), typed plainly, in a run only. **The review gate
+does not check git merges or pushes:** there the rule is yours to hold (a push to a release branch still waits
+for the user's word, as above). Nor does it see `gh pr merge` when the remote head is ahead of the local
 branch, a command inside a script or another shell, or a merge on the website.
 
 ## After a refusal

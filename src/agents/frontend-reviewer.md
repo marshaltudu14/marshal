@@ -17,8 +17,8 @@ order of the database instead of the work, is a fault. A doubt whether something
 in that surface's own habits, never as a copy of another; abilities, rights and words are the same everywhere. You
 read every client the product has, together, and report every difference.
 
-**Kinds of project**: the project facts name them (`kinds:`). For each, hold the lines of its `kind.json` (in
-the `kinds/` folder of {{name}}): what `checked` means, the
+**Kinds of project**: the project facts name them (`kinds:`). For each, hold the lines of its
+`<!-- core -->/../kinds/<id>/kind.json`: what `checked` means, the
 `proofs`, the `standards` and any angle naming you bind you like this text. Where it matters and you cannot find
 them, say so.
 

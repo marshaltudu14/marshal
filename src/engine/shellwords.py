@@ -5,7 +5,9 @@ import re
 
 from layout import norm
 
-_SHELL_READ = re.compile(r"(?:^|[;&|\n(])\s*(?:cat|sed|head|tail|less|type|Get-Content|gc)\s+([^;&|\n>]*)", re.I)
+_REPO = r"(?:\s+(?:-R|--repo)[\s=]\S+)*"
+GH_PR = r"\bgh(?:\.exe)?" + _REPO + r"\s+pr" + _REPO + r"\s+"  # the verb follows; -R stands before or after `pr`
+_SHELL_READ =re.compile(r"(?:^|[;&|\n(])\s*(?:cat|sed|head|tail|less|type|Get-Content|gc)\s+([^;&|\n>]*)", re.I)
 _CD = re.compile(r"(?:^|[;&|\n])\s*(?:cd|Set-Location)\s+(\"[^\"]+\"|'[^']+'|[^\s;&|]+)")
 
 

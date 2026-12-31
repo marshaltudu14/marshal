@@ -194,6 +194,11 @@ class NothingLostTest(unittest.TestCase):
         for word in ("first.md", "second.md", "maker"):
             self.assertIn(word, found)
 
+    def test_a_joined_row_that_names_no_carrier_is_found(self):
+        root = self.make()
+        write(root, "docs/map.md", self.MAP.replace("| `05-stages/first.md` | |", "| `05-stages/first.md` | joined into |"))
+        self.assertIn("names no file", "\n".join(nothing_lost.run(root)))
+
 
 class SlicesTest(unittest.TestCase):
     def test_an_absent_or_empty_folder_is_not_there_yet_and_never_passed(self):

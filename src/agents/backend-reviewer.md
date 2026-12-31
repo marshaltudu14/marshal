@@ -14,8 +14,8 @@ every code angle of the area is yours.
 code for something nobody needs is a fault. A doubt whether something should exist at all goes under NEEDED for
 the business readers. Where you find no decision, say so.
 
-**Kinds of project**: the project facts name them (`kinds:`). For each, hold the lines of its `kind.json` (in
-the `kinds/` folder of {{name}}): what `checked` means, the
+**Kinds of project**: the project facts name them (`kinds:`). For each, hold the lines of its
+`<!-- core -->/../kinds/<id>/kind.json`: what `checked` means, the
 `proofs`, the `standards` and any angle naming you bind you like this text. Where it matters and you cannot find
 them, say so.
 

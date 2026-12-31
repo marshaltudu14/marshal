@@ -28,9 +28,8 @@ Paths are relative to the package's `core/`; a run reads its pinned copy,
 | says to leave the run | `orch allow leave "<their words>"` |
 | says "start this run again" (its checks were lost) | `orch init <run-id>`, then write the Board |
 
-With no project facts, find them yourself (step `§0`); no product document: offer setup once. A repair or emergency
-that changes no agreed behavior goes: `§0`, `§5`, build, batch check, one review wave, `§12.5`; its business
-case, interview and requirements are written `N/A`.
+With no project facts, find them yourself (step `§0`); no product document: offer setup once. A one-line fix goes
+the way of the steps too.
 
 ## How to read
 

@@ -12,9 +12,9 @@ from pointers import ENFORCEMENT, doc
 from repo import git, root
 from rounds import rounds_verdict
 from sessions import sid_file
+from shellwords import GH_PR
 
-PR_COMMAND = re.compile(
-    r"(?:^|[;&|({\n])\s*(?:\w+=\S*\s+)*gh(?:\.exe)?\s+pr\s+(create|merge)\b")
+PR_COMMAND = re.compile(r"(?:^|[;&|({\n])\s*(?:\w+=\S*\s+)*" + GH_PR + r"(create|new|merge)\b")
 
 
 def pr_check(payload: dict) -> str | None:

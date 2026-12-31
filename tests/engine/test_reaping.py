@@ -26,6 +26,18 @@ class Reaping(Case):
         self.ok(not (repo.coord / "sessions" / f"{run}.json").exists(), "a finished old run is reaped")
         self.finish()
 
+    def test_a_live_run_between_merges_is_not_told_to_sweep(self):
+        repo = Repo(self.base, "lv")
+        run = repo.init("a")
+        repo.says("bind", "s", run, me=run)
+        repo.write(f"{FOLDER}/private/runs/{run}/board.md", "NOW: x\n")
+        repo.says("register", "--branch", "main", me=run)
+        repo.says("heartbeat", "beat", me=run)
+        out = repo.says("reap", "main", "--apply")
+        self.has("left alone", out, "LIVE")
+        self.hasnt("not called leaked", out, "LEAKED")
+        self.finish()
+
 
 if __name__ == "__main__":
     unittest.main()

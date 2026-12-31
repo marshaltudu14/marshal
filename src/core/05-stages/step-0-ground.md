@@ -55,6 +55,4 @@ You can say the five answers of point 4 with their paths.
 
 ## → NEXT
 
-**A repair or emergency on the router's short route:**
-[`step-5-execution-surface.md`](step-5-execution-surface.md). Otherwise
 [`step-0.5-coordinate.md`](step-0.5-coordinate.md), before any branch is cut.

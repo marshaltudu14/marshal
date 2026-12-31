@@ -45,6 +45,10 @@ It holds only:
 - the practical basics: **mode**, **where** (the tree, and the pictures or running product), **read only**,
   **where to write**.
 
+Two senders add what their reader cannot find: a simulation ([`../simulate.md`](../simulate.md)) gives the
+rules, cases and events, under `AREA: <feature>/plan`; a pull request reader also gets the number, branches and
+milestone ranges ([`../../07-ship/ship-via-pr.md`](../../07-ship/ship-via-pr.md)).
+
 It never says how to look: no checklist, hint, file list or earlier findings. How to review is in the reader's
 definition; the rest the reader finds in the project.
 

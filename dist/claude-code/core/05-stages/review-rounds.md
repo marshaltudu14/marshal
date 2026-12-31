@@ -64,7 +64,7 @@ otherwise.
 
 **The rule: nothing reaches the base or a release branch unreviewed.** **Enforced:** the guard refuses
 `gh pr create` and `gh pr merge` while a green wave is owed; the stop hook names a built feature that owes one.
-**Git merges and pushes are not checked:** there you hold the rule. Fresh readers only you hold. A change to
+**The review gate does not check git merges or pushes:** there you hold the rule. Fresh readers only you hold. A change to
 documents only, or a merge of the base branch without a conflict in the feature's files, leaves the review standing. Say at the end what reading cannot prove: payments, delivery, load.
 
 ## Done when
@@ -73,5 +73,4 @@ The ledger shows every unit and the crossing green.
 
 ## → NEXT
 
-**A repair or emergency on the router's short route:** [`../07-ship/ship-via-pr.md`](../07-ship/ship-via-pr.md).
-Otherwise [`step-14.7-feature-ship.md`](step-14.7-feature-ship.md).
+[`step-14.7-feature-ship.md`](step-14.7-feature-ship.md).
