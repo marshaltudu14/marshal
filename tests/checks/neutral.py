@@ -37,7 +37,7 @@ def run(root):
     for path, _ in files(root, "src/kinds", pattern="kind.json"):
         kinds += _kind_patterns(json.loads(read(path)))
     found = []
-    for folders, patterns in ((("src/core", "src/agents"), tools + kinds), (("src/library",), tools)):
+    for folders, patterns in ((("src/core", "src/agents", "src/domains/software"), tools + kinds), (("src/library",), tools)):
         for path, name in files(root, *folders):
             for number, line in enumerate(read(path).split("\n"), 1):
                 bare = FILE_NAME.sub(" ", line)

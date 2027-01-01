@@ -9,6 +9,7 @@ argument-hint: "[quick|detailed|auto] <feature, change or bug, however rough>"
 - The steps are in `${CLAUDE_PLUGIN_ROOT}/core/`; paths below are relative to it, or to the run's own copy.
 - The kinds of project are in `${CLAUDE_PLUGIN_ROOT}/kinds/`.
 - `orch <command>` in the steps runs as `sh "${CLAUDE_PLUGIN_ROOT}/engine/launch" <command>`.
+- A role marked strong is sent with the model `opus`.
 - read: The Read tool, or a shell command that prints the file.
 - edit: The Write and Edit tools.
 - run: The Bash tool, or PowerShell on Windows.

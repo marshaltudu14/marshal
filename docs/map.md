@@ -46,9 +46,9 @@ names become tokens in all of them.
 | `00-core/rules/enforcement.md` | |
 | `00-core/rules/git-and-release.md` | |
 | `00-core/rules/process-and-phases.md` | |
-| `01-protocol/returns/business-planner.md` | joined into `src/agents/business-planner.md` |
+| `01-protocol/returns/business-planner.md` | joined into `src/domains/software/roles/business-planner.md` |
 | `01-protocol/returns/implementation.md` | joined into `src/agents/` (each builder's return) and `01-protocol/sop-6-gate-record.md` |
-| `01-protocol/returns/opportunity-planner.md` | joined into `src/agents/business-planner.md` and `05-stages/step-2.5-opportunity.md` |
+| `01-protocol/returns/opportunity-planner.md` | joined into `src/domains/software/roles/business-planner.md` and `05-stages/step-2.5-opportunity.md` |
 | `01-protocol/returns/planning-design.md` | joined into `src/agents/` (each planner's return) and `01-protocol/sop-6-gate-record.md` |
 | `01-protocol/returns/review-audit.md` | joined into `src/agents/` (each reader's return) and `01-protocol/sop-6-gate-record.md` |
 | `01-protocol/sop-1-vocabulary.md` | |

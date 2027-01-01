@@ -21,7 +21,8 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(ENGINE))
 
 import main as engine  # noqa: E402
-from names import COMMAND, FOLDER  # noqa: E402
+import domains  # noqa: E402
+from names import COMMAND, FOLDER, PACKAGE  # noqa: E402
 
 checks = 0
 
@@ -40,6 +41,20 @@ def posix(path) -> str:
 def _remove(function, path, _):
     os.chmod(path, stat.S_IWRITE)
     function(path)
+
+
+def sort_of(name: str) -> str:
+    found = domains.find(name)
+    return {v: k for k, v in domains.RUNNERS.items()}[domains.head(found, "role")] if found else ""
+
+
+def sent(name: str, prompt: str, **more) -> dict:
+    """A dispatch as a lead makes it: a role goes with its runner, any other agent by its own name."""
+    found = domains.find(name)
+    if not found:
+        return {"subagent_type": name, "prompt": prompt, **more}
+    return {"subagent_type": f"{PACKAGE}:{sort_of(name)}",
+            "prompt": f"ROLE: {found.parent.parent.name}/{name}\n{prompt}", **more}
 
 
 class Repo:
@@ -151,7 +166,7 @@ class Transcript:
         self.use("Bash", {"command": command})
 
     def agent(self, ident, kind):
-        self.use("Agent", {"subagent_type": kind, "prompt": "x"}, "Async agent launched successfully.",
+        self.use("Agent", sent(kind, "x"), "Async agent launched successfully.",
                  {"agentId": ident, "isAsync": True})
 
     def done(self, ident):

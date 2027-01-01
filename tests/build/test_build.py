@@ -52,7 +52,7 @@ class BuildTest(unittest.TestCase):
 
     def test_agents_carry_name_description_and_model(self):
         root = make_package(self)
-        write(root, "src/kinds/toy/agents/painter.md", agent("painter", "painter", "review"))
+        write(root, "src/domains/toy/roles/painter.md", agent("painter", "painter", "review"))
         build.build(root)
 
         maker = read(root, DIST + "agents/maker.md")
@@ -63,12 +63,13 @@ class BuildTest(unittest.TestCase):
         self.assertNotIn("stage", maker)
         self.assertIn("You do maker work.", maker)
         self.assertIn("model: opus", read(root, DIST + "agents/judge.md"))
-        self.assertTrue((root / DIST / "agents/painter.md").is_file())
+        self.assertTrue((root / DIST / "domains/toy/roles/painter.md").is_file())
+        self.assertFalse((root / DIST / "agents/painter.md").exists())
         self.assertFalse((root / DIST / "agents/README.md").exists())
 
     def test_two_agents_of_one_name_fail(self):
         root = make_package(self)
-        write(root, "src/kinds/toy/agents/maker.md", agent("maker", "maker", "develop"))
+        write(root, "src/domains/toy/roles/maker.md", agent("maker", "maker", "develop"))
         with self.assertRaisesRegex(BuildError, "maker"):
             build.build(root)
 

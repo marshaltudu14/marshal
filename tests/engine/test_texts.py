@@ -28,7 +28,7 @@ class Texts(Case):
         for name in ("05-stages/step-0-ground.md", "05-stages/step-9-validate.md",
                      "05-stages/artifacts/00-overview.md"):
             self.says(name, "`use`")
-        walker = words(ROOT / "src" / "agents" / "qa-technical-validator.md")
+        walker = words(ROOT / "src" / "domains" / "software" / "roles" / "qa-technical-validator.md")
         self.has("the walker too", walker, "`use`")
         self.hasnt("never nothing to look at", walker, "N/A - no screen")
         self.finish()

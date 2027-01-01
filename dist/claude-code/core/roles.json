@@ -1,5 +1,15 @@
 {
   "builders": [
+    "data-collector",
+    "data-engineer",
+    "evaluation-engineer",
+    "experiment-runner",
+    "feature-engineer",
+    "inference-optimizer",
+    "mlops-engineer",
+    "monitoring-engineer",
+    "research-writer",
+    "training-engineer",
     "backend-implementer",
     "dead-code-cleaner",
     "frontend-builder",
@@ -7,6 +17,10 @@
     "test-engineer"
   ],
   "readers": [
+    "data-quality-auditor",
+    "methods-reviewer",
+    "ml-code-reviewer",
+    "safety-fairness-reviewer",
     "backend-reviewer",
     "business-validator",
     "frontend-reviewer",

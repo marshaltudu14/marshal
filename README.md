@@ -155,6 +155,14 @@ in seven steps:
 | **Require** | business planner, journey designer | A rough request becomes a business case, numbered requirements, user journeys and milestones |
 | **Split** | architect, database architect, screen architect, design director, server developer, screen developer, refactoring developer, cleanup developer | Contracts, stored data, screens and look, then the work itself, in parallel where it is safe |
 | **Audit** | test engineer, server reviewer, screen reviewer, experience reviewer, security reviewer, business reviewer, pull request reviewer, quality tester | Readers who did not build it, until nothing is found |
+
+The domain "Machine learning and AI" has these roles:
+
+| Step | Roles |
+|---|---|
+| Require | data explorer, labeling lead, problem framer, research scout |
+| Split | agent and retrieval specialist, data collector, data engineer, evaluation engineer, experiment designer, experiment runner, feature engineer, generative media specialist, inference optimizer, language model specialist, deployment engineer, model architect, monitoring engineer, recommendation specialist, reinforcement learning specialist, research writer, speech and audio specialist, tabular specialist, time series specialist, training engineer, vision specialist |
+| Audit | data auditor, methods reviewer, ML code reviewer, reproduction checker, safety reviewer |
 <!-- end of team table -->
 
 ## What it keeps

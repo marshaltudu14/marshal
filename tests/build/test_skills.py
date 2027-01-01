@@ -51,12 +51,12 @@ class ShippedTest(unittest.TestCase):
 
 
 class RolesTest(unittest.TestCase):
-    def test_the_package_lists_builders_and_readers_also_those_a_kind_brings(self):
+    def test_the_package_lists_builders_and_readers_also_those_a_domain_brings(self):
         root = make_package(self)
         write(root, "src/agents/maker.md", with_role("maker", "builder"))
         write(root, "src/agents/judge.md", with_role("judge", "reader", "review"))
         write(root, "src/agents/thinker.md", with_role("thinker", "other", "plan"))
-        write(root, "src/kinds/toy/agents/painter.md", with_role("painter", "builder"))
+        write(root, "src/domains/toy/roles/painter.md", with_role("painter", "builder"))
         build.build(root)
 
         self.assertEqual({"builders": ["maker", "painter"], "readers": ["judge"]},
@@ -71,7 +71,7 @@ class RolesTest(unittest.TestCase):
 
     def test_the_check_wants_a_role_on_every_agent(self):
         root = tree(self)
-        write(root, "src/kinds/toy/agents/painter.md", with_role("painter", "", "review"))
+        write(root, "src/domains/toy/roles/painter.md", with_role("painter", "", "review"))
         write(root, "src/agents/maker.md", with_role("maker", "builder"))
         write(root, "src/agents/judge.md", with_role("judge", "reader", "review"))
         found = "\n".join(manifests.run(root))

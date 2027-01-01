@@ -1,7 +1,7 @@
 # Contract: a project kind
 
 A kind is one folder, `src/kinds/<id>/`, holding `kind.json`
-([schema](../../schema/kind.schema.json)) and, only if it needs its own, `agents/`. Adding it changes
+([schema](../../schema/kind.schema.json)) and nothing else; people a field needs are roles of a [domain](domain.md). Adding it changes
 nothing else: everything finds kinds by listing the folder.
 
 | Field | Meaning |

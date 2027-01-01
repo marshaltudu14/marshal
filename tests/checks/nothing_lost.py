@@ -58,8 +58,9 @@ def run(root):
 
     agents = [row[0].strip("`") for row in rows(text, "Every agent of today")]
     for name in agents:
-        if not (root / "src" / "agents" / (name + ".md")).is_file():
-            found.append("src/agents/%s.md: the agent %s is in the map and not there" % (name, name))
+        homes = (root / "src" / "domains" / "software" / "roles", root / "src" / "agents")
+        if not any((home / (name + ".md")).is_file() for home in homes):
+            found.append("src/domains/software/roles/%s.md: the agent %s is in the map and not there" % (name, name))
 
     if not (listed and rules and agents):
         found.append("docs/map.md: a table of rules, files or agents was not found")

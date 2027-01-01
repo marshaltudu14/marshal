@@ -38,6 +38,53 @@ def shape(value, schema, where, root_schema, found):
             shape(child, schema["items"], "%s[%d]" % (where, index), root_schema, found)
 
 
+MOST_DESCRIPTION = 200
+
+
+def _domains(root, shape, front_matter, agents):
+    """Each domain.json matches its schema and sends only roles that exist; each role has a sort, a short
+    line that names a neighbour, and a name nobody else has."""
+    registered = {p.stem for p in agents}
+    every = sorted((root / "src" / "domains").glob("*/roles/*.md"))
+    stems = [p.stem for p in every]
+    names = registered | set(stems)
+    found = []
+    schema = json.loads(read(root / "schema" / "domain.schema.json"))
+    for path in sorted((root / "src" / "domains").glob("*/domain.json")):
+        where = path.relative_to(root).as_posix()
+        try:
+            value = json.loads(read(path))
+        except ValueError as error:
+            found.append("%s: %s" % (where, error))
+            continue
+        shape(value, schema, where, schema, found)
+        if value.get("id") != path.parent.name:
+            found.append("%s: the id is not the folder's name" % where)
+        for field in ("readers", "team"):
+            found += ["%s: %s names no role %s" % (where, field, row.get("agent"))
+                      for row in value.get(field, []) if row.get("agent") not in stems]
+    for role in every:
+        where = role.relative_to(root).as_posix()
+        fields = front_matter(role)[0]
+        description = fields.get("description", "")
+        if fields.get("name") != role.stem or stems.count(role.stem) > 1 or role.stem in registered:
+            found.append("%s: the name is not the file's, or is taken" % where)
+        if fields.get("role") not in ("builder", "reader", "other"):
+            found.append("%s: no role (builder, reader, other)" % where)
+        found += ["%s: no %s" % (where, key) for key in ("tier", "title", "stage") if not fields.get(key)]
+        if not 0 < len(description) <= 250:
+            found.append("%s: the description is empty or over 250 characters" % where)
+        if path_domain(role) != "software" and (len(description) > MOST_DESCRIPTION
+                                                or len(list(role.parent.glob("*.md"))) > 1
+                                                and not any(n in description for n in names - {role.stem})):
+            found.append("%s: the description is over %d characters or names no neighbour" % (where, MOST_DESCRIPTION))
+    return found
+
+
+def path_domain(role):
+    return role.parent.parent.name
+
+
 def run(root):
     root = Path(root)
     found = []
@@ -63,6 +110,7 @@ def run(root):
         if front_matter(path)[0].get("role") not in ROLES:
             found.append("%s: no role (%s)"
                          % (path.relative_to(root).as_posix(), ", ".join(ROLES)))
+    found += _domains(root, shape, front_matter, agent_files(root / "src"))
     try:
         load_names(root / "name.json")
     except BuildError as error:

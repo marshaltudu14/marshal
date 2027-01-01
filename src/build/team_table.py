@@ -1,8 +1,9 @@
 """The README's team table, made from each agent's title and stage."""
 
 import re
+from pathlib import Path
 
-from common import BuildError, agents
+from common import RUNNERS, BuildError, agents, front_matter, load_json
 
 START = "<!-- team table: generated from src/agents, do not edit -->\n"
 END = "<!-- end of team table -->"
@@ -23,11 +24,36 @@ def _shown(readme, label):
     return [title.strip() for title in row.group(1).split(",")] if row else []
 
 
+MAIN = "software"
+
+
+def _roles(domain):
+    return [(path, front_matter(path)[0]) for path in sorted((domain / "roles").glob("*.md"))]
+
+
+def _others(src):
+    """A small table per further domain, so the main one stays readable."""
+    out = []
+    for manifest in sorted((Path(src) / "domains").glob("*/domain.json")):
+        if manifest.parent.name == MAIN:
+            continue
+        rows = []
+        for label, stages, _ in STEPS:
+            titles = [fields["title"] for _, fields in _roles(manifest.parent) if fields.get("stage") in stages]
+            if titles:
+                rows.append("| %s | %s |" % (label, ", ".join(titles)))
+        if rows:
+            out += ["", "The domain \"%s\" has these roles:" % load_json(manifest)["title"], "",
+                    "| Step | Roles |", "|---|---|"] + rows
+    return "".join(line + "\n" for line in out)
+
+
 def render(src, readme=""):
     """The table. Within a step the titles keep the order the readme shows now, so that a
     maintainer can put them in the order a reader expects; a new one goes last."""
     team = {stage: [] for _, stages, _ in STEPS for stage in stages}
-    for path, fields, _ in agents(src):
+    registered = [(path, fields) for path, fields, _ in agents(src) if fields["name"] not in RUNNERS]
+    for path, fields in registered + _roles(Path(src) / "domains" / MAIN):
         if fields["stage"] not in team:
             raise BuildError("%s: unknown stage %s" % (path, fields["stage"]))
         team[fields["stage"]].append(fields["title"])
@@ -37,7 +63,7 @@ def render(src, readme=""):
         titles = sorted((t for stage in stages for t in team[stage]),
                         key=lambda t: shown.index(t) if t in shown else len(shown))
         rows.append("| **%s** | %s | %s |" % (label, ", ".join(titles), happens))
-    return "\n".join(rows) + "\n"
+    return "\n".join(rows) + "\n" + _others(src)
 
 
 def replace(readme, table):

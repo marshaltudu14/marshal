@@ -92,6 +92,7 @@ def run(root):
     from common import agent_files, front_matter
 
     agents = {path.stem for path in agent_files(root / "src")}
+    agents |= {path.stem for path in (root / "src" / "domains").glob("*/roles/*.md")}
     kinds = sorted(p.parent for p in (root / "src" / "kinds").glob("*/kind.json"))
     found = []
     for folder in folders:

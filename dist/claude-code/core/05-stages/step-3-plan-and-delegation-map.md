@@ -36,6 +36,10 @@ part-of: orchestrate
 6. **Stop:** a spec hides a business question:
    [`../00-core/rules/business-authority.md`](../00-core/rules/business-authority.md).
 
+Send also what a roster of the project's kinds lists for this step ([roster](../06-team/roster.md)).
+
+Each name is a role, sent with its runner; send also what a further domain's roster lists for this step ([roster](../06-team/roster.md)).
+
 ## Done when
 
 `COVERAGE: <n>/<n> PRD ids owned · UNOWNED: none`; every milestone has its `QA` column (`OWN`,

@@ -4,7 +4,7 @@ import json
 import os
 import unittest
 
-from harness import CORE, FOLDER, Case, Repo, Transcript, posix
+from harness import CORE, FOLDER, Case, Repo, Transcript, posix, sent
 
 FACTS = ("Base branch: main\nRelease branches: release\nRelease commands: ship-it\\.sh\n"
          "Heavy commands: build-all\nUncommitted files: 3\n")
@@ -35,8 +35,8 @@ class Gates(Case):
             return call(tool, {"command": command}, **more)
 
         def ag(kind="backend-implementer", prompt=None, description="d"):
-            return call("Agent", {"subagent_type": kind, "description": description,
-                                  "prompt": prompt or f"MODE: DETAILED. {here}/src fix the red test. Return files."})
+            return call("Agent", sent(kind, prompt or f"MODE: DETAILED. {here}/src fix the red test. Return files.",
+                                      description=description))
 
         def ed(name, old, new, **more):
             return call("Edit", {"file_path": f"{here}/{name}", "old_string": old, "new_string": new}, **more)

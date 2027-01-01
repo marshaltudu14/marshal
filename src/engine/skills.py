@@ -7,6 +7,7 @@ from pathlib import Path
 
 import kinds
 from agents import bare
+import domains
 from indexes import fitted
 from layout import project_file, show
 from names import FOLDER
@@ -89,6 +90,9 @@ def listed(top: Path, agent: str = "") -> tuple[list[str], list[str]]:
     """(one line per skill, what is wrong) for this project and, when named, this agent."""
     taken, wrong = found(top)
     declared, named = _of_kinds()
+    role = domains.find(bare(agent)) if agent else None
+    if role:  # a domain's role reads its domain's skills, whatever kinds the project declares
+        named = set(named) | set(domains.manifest(role.parent.parent.name).get("skills", []))
     lines = []
     for ident, (path, ours) in sorted(taken.items()):
         fields, meta = front(_read(path))

@@ -41,6 +41,10 @@ part-of: orchestrate
 9. **Each hand-in**, the same turn: [`step-8.5-conformance.md`](step-8.5-conformance.md). Its record says
    `READ, checks at batch <n>`; it may be committed as written, never called done.
 
+Send also what a roster of the project's kinds lists for this step ([roster](../06-team/roster.md)).
+
+Each name is a role, sent with its runner; send also what a further domain's roster lists for this step ([roster](../06-team/roster.md)).
+
 ## Done when (`DEV-DONE`)
 
 Every slice read; the seed replays clean; the feature is reachable end to end with no stub or "wired up later"

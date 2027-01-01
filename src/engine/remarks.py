@@ -5,6 +5,7 @@ import re
 
 from agentrules import DEFAULT_UNCOMMITTED
 from agents import BUILDERS, READERS, bare, is_dispatch
+from domains import role_of
 from facts import Facts
 from layout import private, work
 from names import FOLDER
@@ -23,7 +24,7 @@ def remarks(tool: str, call: dict, command: str, cwd: str, state: dict, facts: F
             out.append(("report", state["report"], f"A report came in and nothing was written to the "
                         f"plan since. Read {doc('01-protocol/sop-6-gate-record.md')}"))
         prompt = str(call.get("prompt") or "")
-        kind = bare(call.get("subagent_type"))
+        kind = role_of(call) or bare(call.get("subagent_type"))
         if kind in BUILDERS | READERS:
             needed = (("MODE", r"\bMODE\s*:"), ("the tree", r"[A-Za-z]:[\\/]|(?<!\w)/\w+/"),
                       ("RETURN FORMAT", r"(?i)\breturn\b"))

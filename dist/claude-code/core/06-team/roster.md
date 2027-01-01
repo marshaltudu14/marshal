@@ -10,7 +10,12 @@ part-of: orchestrate
 
 > **Read when:** you need an agent, or a question or directive landed.
 
-A packaged agent may arrive with the package's name in front of its own; use the name the tool shows.
+Every name below is a **role** of a domain, not an agent. Send it with its runner, `builder`, `reader` or
+`planner` (the package's name may stand in front), the brief's first line `ROLE: <domain>/<name>`; below, the
+domain is `software`. `orch roster <domain>` lists each role's runner, tier and step. A role marked strong goes
+with the tool's stronger model where it lets you. The hook refuses a runner without a known role, or a role on the
+wrong runner. A brief names the skills the role is to read (`orch skills --agent <name>`). Where the requirement or the project calls for a further domain, send also what its roster lists for
+each step, those whose condition holds, in order.
 
 | Work | Agent |
 |---|---|
@@ -30,6 +35,13 @@ A packaged agent may arrive with the package's name in front of its own; use the
 
 An agent is a person; a skill is know-how that person picks up, named in its brief
 ([`../01-protocol/sop-12-skills.md`](../01-protocol/sop-12-skills.md)).
+
+## Roles a kind brings
+
+Where the folder of a kind of the project (`kinds/<id>/`) has a `roster.md`, read it: it names that domain's
+roles, and at which step to send each. Send a role with the runner the roster gives, `domain-writer` or
+`domain-reader`, the brief's first line `ROLE: <kind>/<role>`. At each step it lists, send those whose condition
+holds, in the listed order. The hook refuses a runner without a role, or a role on the wrong runner.
 
 ## Readers of a review wave
 

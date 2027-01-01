@@ -39,6 +39,10 @@ with the table; growth with no retention; a left-over database. Each is a slice,
 the rung where it failed. **Stop:** a schema change is needed: `database-migration-architect`, then schema, seed
 and walk again. A design trade-off: [`../00-core/rules/business-authority.md`](../00-core/rules/business-authority.md).
 
+Send also what a roster of the project's kinds lists for this step ([roster](../06-team/roster.md)).
+
+Each name is a role, sent with its runner; send also what a further domain's roster lists for this step ([roster](../06-team/roster.md)).
+
 ## Done when
 
 The Board holds, replaced on rerun: `SCALE M<NN>: ladder <rungs>, stopped <why> · <path> <times> · dropped
