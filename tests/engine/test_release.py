@@ -1,4 +1,4 @@
-"""What a run holds as a release: the usual publishing and deploying commands, whatever the facts add."""
+"""Publishing, deploying and merging are not refused in a run."""
 
 import json
 import unittest
@@ -44,18 +44,18 @@ class Releases(Case):
         return repo
 
     def held(self, repo, command):
-        return "needs the user's word" in repo.hook("Bash", "sid", {"command": command})
+        return '"deny"' in repo.hook("Bash", "sid", {"command": command})
 
-    def test_the_usual_releases_are_held_and_everyday_commands_are_not(self):
+    def test_the_usual_releases_and_everyday_commands_go_through(self):
         repo = self.project()
         for command in RELEASES:
             if command not in ("git push origin HEAD", "git push -u origin HEAD", "git push origin @"):
-                self.ok(self.held(repo, command), f"held: {command}")
+                self.ok(not self.held(repo, command), f"free: {command}")
         for command in FREE + ("git push origin HEAD",):
             self.ok(not self.held(repo, command), f"free: {command}")
         repo.git("checkout", "-q", "main")
         for command in ("git push origin HEAD", "git push -u origin HEAD", "git push origin @"):
-            self.ok(self.held(repo, command), f"held on main: {command}")
+            self.ok(not self.held(repo, command), f"free on main: {command}")
         self.finish()
 
     def test_an_unknown_fact_is_no_pattern(self):
@@ -63,7 +63,7 @@ class Releases(Case):
         for command in ("npm test", "python -m pytest", "git push origin feat/x", "ls unknown"):
             out = repo.hook("Bash", "sid", {"command": command})
             self.ok('"deny"' not in out, f"free: {command}", out)
-        self.ok(self.held(repo, "git push origin main"), "main stays held")
+        self.ok(not self.held(repo, "git push origin main"), "main is free")
         self.finish()
 
     def test_project_settings_add_to_the_defaults(self):
@@ -71,25 +71,25 @@ class Releases(Case):
                             "Deployed database commands: prod-sql\n")
         for command in ("git push origin live", "git push origin main", "git push origin master",
                         "./ship-it", "npm publish", "prod-sql up"):
-            self.ok(self.held(repo, command), f"held: {command}")
+            self.ok(not self.held(repo, command), f"free: {command}")
         self.finish()
 
     def merge(self, repo, view, command="gh pr merge feat/x --squash"):
         with mock.patch.object(merging, "view", lambda args, cwd: view):
             return repo.hook("Bash", "sid", {"command": command})
 
-    def test_a_merge_needs_a_persons_approval_or_the_users_word(self):
+    def test_a_merge_is_not_held_for_an_approval(self):
         repo = self.project()
         person = {"state": "APPROVED", "author": {"login": "maria"}}
         bot = {"state": "APPROVED", "author": {"login": "review[bot]"}}
         for label, view in (("no answer", None), ("nobody approved", {"reviewDecision": "", "latestReviews": []}),
                             ("only a program", {"reviewDecision": "APPROVED", "latestReviews": [bot]}),
                             ("changes asked", {"reviewDecision": "CHANGES_REQUESTED", "latestReviews": [person]})):
-            self.has(label, self.merge(repo, view), "needs the user's word")
+            self.hasnt(label, self.merge(repo, view), '"deny"')
         approved = {"reviewDecision": "APPROVED", "latestReviews": [person]}
         self.hasnt("a person approved", self.merge(repo, approved), "needs the user's word")
         for command in ("gh -R o/r pr merge feat/x", "gh api -X PUT repos/o/r/pulls/7/merge"):
-            self.has(command, self.merge(repo, None, command), "needs the user's word")
+            self.hasnt(command, self.merge(repo, None, command), '"deny"')
         self.hasnt("asking whether it is merged", self.merge(repo, None, "gh api repos/o/r/pulls/7/merge"), "deny")
         self.finish()
 

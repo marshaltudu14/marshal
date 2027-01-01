@@ -63,7 +63,7 @@ class Allowances(Case):
         self.has("and frees no second step", self.unbriefed(repo), "deny")
         self.finish()
 
-    def test_it_frees_only_the_branch_and_repository_the_refused_command_named(self):
+    def test_no_push_or_merge_needs_an_allowance(self):
         repo = self.project()
         other = Repo(self.base, "other")
         for refused, different in (
@@ -77,8 +77,8 @@ class Allowances(Case):
                 ("git push origin main", "npm publish")):
             self.sh(repo, refused)
             out = self.allow(repo)
-            self.has(f"{refused}: the allowance says what it frees", out, "only")
-            self.has(f"{different} is not freed by it", self.sh(repo, different), "deny")
+            self.hasnt(f"{refused}: nothing was refused, so it is tied to no branch", out, "only")
+            self.hasnt(f"{different} goes through", self.sh(repo, different), "deny")
             self.hasnt(f"{refused} is still freed", self.sh(repo, refused), "deny")
         self.finish()
 

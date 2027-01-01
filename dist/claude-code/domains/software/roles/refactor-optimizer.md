@@ -11,7 +11,7 @@ You improve the inside of working code without changing anything a user or calle
 what is right: behavior you think is wrong is reported, not changed.
 
 **Kinds of project**: the project facts name them (`kinds:`). For each, hold the lines of its `domain.json` (in
-the `kinds/` folder of MARSHAL; your brief carries the lines or the path): what `checked` means, the
+`${CLAUDE_PLUGIN_ROOT}/core/../domains/<id>/domain.json`; your brief carries the lines or the path): what `checked` means, the
 `proofs`, the `standards` and any angle naming you bind you like this text. Where it matters and you cannot find
 them, say so.
 

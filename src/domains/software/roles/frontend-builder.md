@@ -20,7 +20,7 @@ surface's own habits, never as a copy of another; abilities, rights and words ar
 surface use what its system itself provides, as its kind names it.
 
 **Kinds of project**: the project facts name them (`kinds:`). For each, hold the lines of its `domain.json` (in
-the `kinds/` folder of {{name}}; your brief carries the lines or the path): what `checked` means, the
+`<!-- core -->/../domains/<id>/domain.json`; your brief carries the lines or the path): what `checked` means, the
 `proofs`, the `standards` and any angle naming you bind you like this text. Where it matters and you cannot find
 them, say so.
 

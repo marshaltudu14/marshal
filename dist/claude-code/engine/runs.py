@@ -8,7 +8,7 @@ from pathlib import Path
 
 import kinds
 from layout import run_dir, run_features
-from names import FOLDER, TITLE
+from names import FOLDER, RENEW, TITLE
 from package import manifest, root
 from project import values
 from repo import root as coord
@@ -116,6 +116,16 @@ def repin(run: Path) -> str:
     return before
 
 
+def kept_note(run: Path, kept: str, version: str) -> str:
+    """Said while a run keeps another version than the installed one."""
+    said = (f"{TITLE}: this run keeps version {kept}; the installed one is {version}. Agent definitions "
+            f"follow the installed version after a restart.")
+    if (run / "pinned").is_dir() and not (run / "pinned" / "domains").is_dir():
+        return said + (f" This run's steps send agents that the installed version no longer has: before going "
+                       f"on, type `git {RENEW}` in your own terminal, then restart the session.")
+    return said + f" To give the run the installed version, type `git {RENEW}` in your own terminal."
+
+
 def start(home: Path, oid: str) -> list[str]:
     """Make the run's folder and copy; the words to say about its version."""
     run = run_dir(home, oid)
@@ -129,8 +139,7 @@ def start(home: Path, oid: str) -> list[str]:
     if not kept or fresh:  # a run whose copy was removed gets the installed one
         write_json(run / "run.json", {"version": version, "tool": tool})
     elif kept.get("version") != version:
-        said.append(f"{TITLE}: this run keeps version {kept.get('version')}; the installed one is "
-                    f"{version}. Agent definitions follow the installed version after a restart.")
+        said.append(kept_note(run, kept.get("version"), version))
     return said
 
 

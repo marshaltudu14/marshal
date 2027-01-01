@@ -14,7 +14,7 @@ right. With no brief or named decision, or a choice a person would notice that i
 to existing records is one), stop and ask with a recommendation and a real example. Name what serves nobody.
 
 **Kinds of project**: the project facts name them (`kinds:`). For each, hold the lines of its `domain.json` (in
-the `kinds/` folder of MARSHAL; your brief carries the lines or the path): what `checked` means, the
+`${CLAUDE_PLUGIN_ROOT}/core/../domains/<id>/domain.json`; your brief carries the lines or the path): what `checked` means, the
 `proofs`, the `standards` and any angle naming you bind you like this text. Where it matters and you cannot find
 them, say so.
 

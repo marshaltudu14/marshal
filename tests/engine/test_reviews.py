@@ -35,7 +35,7 @@ class Reviews(Case):
             self.ok(asked and asked[0][:1] == [named], command, asked)
         self.finish()
 
-    def test_a_release_refusal_names_the_review_that_is_owed(self):
+    def test_a_push_is_free_while_a_review_is_owed(self):
         repo = Repo(self.base, "ow")
         run = repo.init("ow")
         repo.says("bind", "s", run, me=run)
@@ -46,8 +46,8 @@ class Reviews(Case):
         repo.says("rounds", "init", "pay", "--branch", "feat/x", me=run)
         repo.git("checkout", "-q", "main")
         out = repo.hook("Bash", "s", {"command": "git push origin main"})
-        self.has("held for the user's word", out, "needs the user's word")
-        self.has("and says what is owed", out, "review of pay is not finished")
+        self.hasnt("not refused", out, '"deny"')
+        self.hasnt("and nothing is asked of the user", out, "needs the user's word")
         self.finish()
 
     def test_waves_ledger_units_and_stop(self):

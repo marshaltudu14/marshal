@@ -75,6 +75,13 @@ def alike(a: str, b: str) -> float:
     return difflib.SequenceMatcher(None, key(a), key(b), autojunk=False).ratio()
 
 
+# Publishing, deploying and merging are not refused (owner's decision): these moments must go through.
+NOT_HELD = {"gate release | " + moment for moment in (
+    "push to the release branch", "push from PowerShell", "release command of the project",
+    "migration of a deployed database", "this request's own command", "the word is used up",
+    "merge into the release branch")} | {"default release branches (main, master) | push to main"}
+
+
 def judged(was: dict, now: dict) -> str:
     """"weaker", "stronger", "other words" or "" (held the same)."""
     if was["decision"]:
@@ -102,6 +109,8 @@ def compare(old: dict, new: dict):
                 lost.append((request, name, "not played by the new one"))
                 continue
             verdict = judged(was, now)
+            if name in NOT_HELD:
+                verdict = "weaker" if now["decision"] else ""
             rows.setdefault(request, []).append((name, kind(was), kind(now), verdict))
             if verdict == "weaker":
                 lost.append((request, name, "weaker"))

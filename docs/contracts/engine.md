@@ -15,7 +15,7 @@ words are the user's own in the session's record.
 
 ## A run keeps its version
 
-- At the start the engine copies `core/`, `kinds/` and `engine/` into `.marshal/private/runs/<run-id>/pinned/`,
+- At the start the engine copies `core/`, `domains/`, `library/` and `engine/` into `.marshal/private/runs/<run-id>/pinned/`,
   beside `run.json` (`{"version": "...", "tool": "..."}`). Steps are read and checks run from there. Closing
   the run removes it.
 - Hooks call the installed **launcher** (`launch <engine command>`, the tool's JSON on standard input). It

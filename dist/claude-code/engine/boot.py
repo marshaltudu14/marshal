@@ -15,6 +15,8 @@ sys.dont_write_bytecode = True
 
 HOOKS = ("guard", "stopcheck", "after-reset")
 INSTALLED_ONLY = ("init", "install", "session-start", "renew-pins")
+# The runners read roles with these; a copy made before there were domains cannot answer them.
+OF_DOMAINS = ("role", "roster", "domains")
 
 
 def _read(path: Path) -> str:
@@ -59,6 +61,8 @@ def _pinned(argv: list[str], installed: Path) -> Path | None:
     for oid in _ids(argv, common / "orchestration"):
         if oid and re.fullmatch(r"[\w.-]+", oid):
             engine = common.parent / _folder(installed) / "private" / "runs" / oid / "pinned" / "engine"
+            if argv[0] in OF_DOMAINS and not (engine.parent / "domains").is_dir():
+                return None
             return engine if (engine / "main.py").is_file() else None
     return None
 

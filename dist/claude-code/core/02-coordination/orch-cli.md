@@ -11,7 +11,8 @@ part-of: marshal
 
 `orch`, the package's engine, does every cross-session operation; use it instead of writing those files by
 hand. If it is missing, say so and stop: a half-adopted protocol is worse than none. `<package>` is the
-folder that holds `core/`, `kinds/` and `engine/`.
+folder that holds `core/`, `domains/`,
+`library/` and `engine/`.
 
 ```
 orch() { sh "<package>/engine/launch" "$@"; }   # once per session

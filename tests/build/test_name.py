@@ -28,6 +28,17 @@ class Name(unittest.TestCase):
         self.assertEqual([], [name for path, name in files(REPO, ".")
                               if not name.startswith(".marshal/") and mixed.search(owner.sub("", read(path)) if path.name == "NOTICE" else read(path))])
 
+    def test_the_built_package_points_at_no_folder_it_lacks(self):
+        gone = re.compile(r"(?<![\w-])kinds/")
+        self.assertEqual([], [name for path, name in files(REPO, "dist") if gone.search(read(path))])
+
+    def test_a_hand_install_is_told_to_copy_every_part(self):
+        parts = re.search(r"^PARTS = \((.*)\)$", read(REPO / "src" / "engine" / "runs.py"), re.M).group(1)
+        parts = re.findall(r'"(\w+)"', parts)
+        for page in ("INSTALL.md", "02-coordination/orch-cli.md"):
+            text = read(REPO / "src" / "core" / page)
+            self.assertEqual([], [p for p in parts if f"`{p}/`" not in text], page)
+
     def test_the_package_is_shown_and_its_team_placed_in_its_own_words(self):
         self.assertEqual(NAMES["package"].upper(), NAMES["displayName"])
         readme = read(REPO / "README.md")

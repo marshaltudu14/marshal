@@ -14,6 +14,7 @@ from oldcopy import wired
 from package import core, manifest, root
 from reading import report
 from renewing import offer
+import runs
 from repo import common_dir, home, root as coord
 from store import read_json
 
@@ -83,8 +84,8 @@ def cmd_session_start(args) -> None:
         kept = read_json(facts.run / "run.json", {})
         version = manifest()[0]
         if kept and kept.get("version") != version:
-            shown.append(f"{TITLE}: this run keeps version {kept.get('version')}; the installed one "
-                         f"is {version}. Agent definitions follow the installed version.")
+            shown.append(runs.kept_note(facts.run, kept.get("version"), version))
+            context.append(shown[-1])
         _say(context + shown, shown)
     except (Exception, SystemExit):
         return
