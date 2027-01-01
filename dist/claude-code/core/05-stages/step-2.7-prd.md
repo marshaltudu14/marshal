@@ -26,8 +26,6 @@ part-of: orchestrate
 4. **Stop:** a requirement cannot be made checkable:
    [`../00-core/rules/business-authority.md`](../00-core/rules/business-authority.md) first.
 
-Send also what a roster of the project's kinds lists for this step ([roster](../06-team/roster.md)).
-
 Each name is a role, sent with its runner; send also what a further domain's roster lists for this step ([roster](../06-team/roster.md)).
 
 ## Done when

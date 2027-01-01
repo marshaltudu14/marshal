@@ -22,7 +22,6 @@ typed. It is **not tamper-proof**.
 
 | Kind | Refused | Until |
 |---|---|---|
-| `release` | a push to `main`, `master` or a release branch, of a tag or of every branch; publishing or deploying by the usual commands and the project's; a migration of a deployed database; a merge of a pull request no person approved | the user's word is recorded |
 | `own-files` | a change of the run's pinned copy or of a session's binding | never |
 | renewing | an agent of a run renewing a run's copy | never; the user types `git {{package}}-renew` |
 | `wave` | `gh pr create` or `gh pr merge` without a green review wave; a green record of a feature that names no security or too few business readers ([`review-rounds.md`](../../05-stages/review-rounds.md)) | the wave is recorded green, or the user's word |
@@ -38,15 +37,15 @@ typed. It is **not tamper-proof**.
 
 **The rule: nothing reaches the base or a release branch unreviewed.** The hook reads only `gh pr create` and
 `gh pr merge` (name the branch: a number or address is refused), typed plainly, in a run only. **The review gate
-does not check git merges or pushes:** there the rule is yours to hold (a push to a release branch still waits
-for the user's word, as above). Nor does it see `gh pr merge` when the remote head is ahead of the local
+does not check git merges or pushes:** there the rule is yours to hold. No push, publish, deploy or merge waits
+for the user's word by the hook: you ask first. Nor does it see `gh pr merge` when the remote head is ahead of the local
 branch, a command inside a script or another shell, or a merge on the website.
 
 ## After a refusal
 
 A refusal names what was refused and the file that covers it; what to do stands there, not in the hook.
 
-- `release`, `wave`, `lesson`, or a `close` you hold is wrong: ask the user, record their words with
+- `wave`, `lesson`, or a `close` you hold is wrong: ask the user, record their words with
   `orch allow <kind> "<what they said>"`, repeat the call.
 - `close`: write the owed record first (milestone file, Board, `pages.md`), then tick. A feature the user
   drops gets `dropped: <their words, date>` in the head of `feature.md`, in the edit that closes it. A
@@ -89,8 +88,7 @@ current, cleanup of dead code, the order of merges.
   compaction), the ledger, the run files, running processes. A sentence claiming it counts for nothing.
 - An exception is the user's word: `orch allow <kind> "<what the user said>"` lets one call of that kind
   through and stands in `gates.log`. It counts only when those are their own words in this session, typed or
-  answered; in an emergency too, ask. It stays open 10 minutes, a new one of the same kind replaces it, after a
-  refused release or merge it frees only that step's repository and branch, and it is dropped when that step is
+  answered; in an emergency too, ask. It stays open 10 minutes, a new one of the same kind replaces it, and it is dropped when that step is
   refused for another reason or a step passes unchecked. A step refused as unchecked keeps it.
 - `orch state` shows the run in ten lines, and any open exception. `gates.log` in the coordination folder keeps refusals, remarks
   and exceptions; after a week, a rule that fires for nothing is removed.
@@ -99,7 +97,6 @@ current, cleanup of dead code, the order of merges.
 - A call that could not be checked, the check being too slow or broken, goes through and says so; one that would
   publish, deploy, release, push to a release branch, merge a pull request or renew a run's copy is refused
   instead: run it again.
-- A release refused while a review is not finished names the feature: say it when you ask for the word.
 
 ## Where the tool cannot refuse
 

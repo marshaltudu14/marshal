@@ -29,8 +29,6 @@ part-of: orchestrate
 
 The green wave is held by the hook on `gh pr create` and `gh pr merge` only; the rest, nobody but you.
 
-Send also what a roster of the project's kinds lists for this step ([roster](../06-team/roster.md)).
-
 Each name is a role, sent with its runner; send also what a further domain's roster lists for this step ([roster](../06-team/roster.md)).
 
 ## Done when

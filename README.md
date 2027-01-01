@@ -143,7 +143,7 @@ in seven steps:
 - **Ask**: puts to you the business questions it cannot settle itself.
 - **Require**: writes a brief and numbered requirements before anything is built.
 - **Split**: cuts the work into milestones and tasks and hands them to specialist agents.
-- **Hold**: inside a run, hooks refuse steps not yet due and hold releases until you say so.
+- **Hold**: inside a run, hooks refuse steps not yet due.
 - **Audit**: agents that did not build it review it until they find nothing.
 - **Learn**: a fault that can happen again becomes a check or a short lesson.
 
