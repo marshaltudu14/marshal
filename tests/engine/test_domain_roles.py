@@ -53,6 +53,32 @@ class Roles(unittest.TestCase):
         self.assertIn("| backend-implementer | builder |", domains.roster("software"))
         self.assertEqual("", domains.roster("no-such"))
 
+    def test_a_features_domains_add_their_screens_to_the_projects(self):
+        import kinds
+        was = kinds.declared, kinds.says_none, kinds.root
+        self.addCleanup(lambda: (setattr(kinds, "declared", was[0]), setattr(kinds, "says_none", was[1]),
+                                 setattr(kinds, "root", was[2])))
+        kinds.root, kinds.says_none = lambda: harness.ROOT / "src", lambda: False
+        kinds.declared = lambda: ["web-app"]
+        self.assertEqual(["web"], kinds.surfaces())
+        self.assertEqual(["web", "phone"], kinds.surfaces(("mobile-app", "software")))
+        kinds.declared = lambda: []
+        self.assertEqual(["web", "phone"], kinds.surfaces(("software",)))
+        self.assertIn("rerun", kinds.surfaces(("machine-learning",)))
+
+    def test_a_features_domains_add_their_screens_to_the_projects(self):
+        import kinds
+        was = kinds.declared, kinds.says_none, kinds.root
+        self.addCleanup(lambda: (setattr(kinds, "declared", was[0]), setattr(kinds, "says_none", was[1]),
+                                 setattr(kinds, "root", was[2])))
+        kinds.root, kinds.says_none = lambda: harness.ROOT / "src", lambda: False
+        kinds.declared = lambda: ["web-app"]
+        self.assertEqual(["web"], kinds.surfaces())
+        self.assertEqual(["web", "phone"], kinds.surfaces(("mobile-app", "software")))
+        kinds.declared = lambda: []
+        self.assertEqual(["web", "phone"], kinds.surfaces(("software",)))
+        self.assertIn("rerun", kinds.surfaces(("machine-learning",)))
+
     def test_a_role_is_offered_its_domains_skills_also_under_other_kinds(self):
         import skills
         was, skills._of_kinds = skills._of_kinds, lambda: (["web-app"], set())

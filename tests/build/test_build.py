@@ -29,7 +29,7 @@ class BuildTest(unittest.TestCase):
         self.assertEqual("./dist/claude-code", market["plugins"][0]["source"])
         self.assertIn("Use `demo`.\n", read(root, DIST + "core/05-stages/first.md"))
         self.assertNotIn("\r", read(root, DIST + "core/05-stages/first.md"))
-        self.assertTrue((root / DIST / "kinds/toy/kind.json").is_file())
+        self.assertTrue((root / DIST / "domains/toy/domain.json").is_file())
         self.assertIn("echo demo", read(root, DIST + "engine/launch"))
         self.assertFalse((root / DIST / "engine/__pycache__").exists())
 

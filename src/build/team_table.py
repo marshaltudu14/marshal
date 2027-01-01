@@ -43,7 +43,7 @@ def _others(src):
             if titles:
                 rows.append("| %s | %s |" % (label, ", ".join(titles)))
         if rows:
-            out += ["", "The domain \"%s\" has these roles:" % load_json(manifest)["title"], "",
+            out += ["", "The domain \"%s\" has these roles:" % load_json(manifest).get("title", manifest.parent.name), "",
                     "| Step | Roles |", "|---|---|"] + rows
     return "".join(line + "\n" for line in out)
 

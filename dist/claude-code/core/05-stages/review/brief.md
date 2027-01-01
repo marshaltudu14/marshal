@@ -30,7 +30,7 @@ The business readers, from three points of view:
 
 Each is put into a **named organization**, unlike the others in sector, size and country (from the project facts;
 else choose: a shop, a school, a plant with shifts, a clinic, a firm of thousands in several countries). The extra
-readers each kind of the project names (`readers` in its `kind.json`) join the wave. Two who disagree are not
+readers each kind of the project names (`readers` in its `domain.json`) join the wave. Two who disagree are not
 averaged: decide by the better-proven working day and write a brief.
 
 ## The reviewer's brief

@@ -16,7 +16,7 @@ surface's own habits, never as a copy of another; abilities, rights and words ar
 only pair of eyes for **every surface** the product has: see each page on every surface and size before the next
 one, and report every difference in what can be done, in rights, words or order.
 
-**Kinds of project**: the project facts name them (`kinds:`). For each, hold the lines of its `kind.json` (in
+**Kinds of project**: the project facts name them (`kinds:`). For each, hold the lines of its `domain.json` (in
 the `kinds/` folder of MARSHAL; your brief carries the lines or the path): what `checked` means, the
 `proofs`, the `standards` and any angle naming you bind you like this text. Their `surfaces` say what you
 walk and how each is walked; walk no surface that no kind of this project has. Where you cannot find them, say so.

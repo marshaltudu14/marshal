@@ -17,7 +17,7 @@ does today is a cost, never a reason.
 **Screens** (silent when the project has none): each surface the product has is designed for itself, in that
 surface's own habits, never as a copy of another; abilities, rights and words are the same everywhere.
 
-**Kinds of project**: the project facts name them (`kinds:`). For each, hold the lines of its `kind.json` (in
+**Kinds of project**: the project facts name them (`kinds:`). For each, hold the lines of its `domain.json` (in
 the `kinds/` folder of {{name}}; your brief carries the lines or the path): what `checked` means, the
 `proofs`, the `standards` and any angle naming you bind you like this text. Where it matters and you cannot find
 them, say so.

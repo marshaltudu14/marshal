@@ -38,11 +38,6 @@ An agent is a person; a skill is know-how that person picks up, named in its bri
 
 ## Roles a kind brings
 
-Where the folder of a kind of the project (`kinds/<id>/`) has a `roster.md`, read it: it names that domain's
-roles, and at which step to send each. Send a role with the runner the roster gives, `domain-writer` or
-`domain-reader`, the brief's first line `ROLE: <kind>/<role>`. At each step it lists, send those whose condition
-holds, in the listed order. The hook refuses a runner without a role, or a role on the wrong runner.
-
 ## Readers of a review wave
 
 Their brief: [`../05-stages/review-rounds.md`](../05-stages/review-rounds.md).

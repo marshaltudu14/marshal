@@ -16,7 +16,7 @@ from checks import (NotThere, generated, manifests, neutral, new_folder, nothing
                     private, slices, team_table_matches, text)
 
 KIND = {
-    "$schema": "x", "id": "toy", "title": "Toy thing", "summary": "s",
+    "$schema": "x", "id": "toy", "title": "Toy thing", "team": [], "applies": "s",
     "signs": [{"file": "*.toy"}], "checked": [], "readers": [], "proofs": [],
     "surfaces": [], "fallsAway": [], "questions": [], "standards": [],
 }
@@ -25,7 +25,7 @@ KIND = {
 def tree(case):
     root = make_package(case)
     shutil.copytree(REPO / "schema", root / "schema")
-    write(root, "src/kinds/toy/kind.json", json.dumps(KIND))
+    write(root, "src/domains/toy/domain.json", json.dumps(KIND))
     write(root, "src/core/limits.json", (REPO / "src/core/limits.json").read_text(encoding="utf-8"))
     build.build(root)
     return root
@@ -38,12 +38,12 @@ class ManifestsTest(unittest.TestCase):
     def test_passes_a_kind_with_a_surface_of_its_own(self):
         root = tree(self)
         surface = {"id": "kiosk", "label": "Kiosk", "walk": "At the kiosk."}
-        write(root, "src/kinds/toy/kind.json", json.dumps(dict(KIND, surfaces=[surface])))
+        write(root, "src/domains/toy/domain.json", json.dumps(dict(KIND, surfaces=[surface])))
         self.assertEqual([], manifests.run(root))
 
     def test_finds_a_wrong_shape_a_wrong_id_and_a_missing_name(self):
         root = tree(self)
-        write(root, "src/kinds/toy/kind.json", json.dumps(dict(
+        write(root, "src/domains/toy/domain.json", json.dumps(dict(
             KIND, id="other", fallsAway=[{"what": "A walk"}], surfaces=[{"id": "Ki osk"}],
             extra=1)))
         write(root, "name.json", '{"package": "demo"}')
@@ -98,7 +98,7 @@ class GeneratedTest(unittest.TestCase):
 
     def test_fails_a_name_typed_by_hand(self):
         root = tree(self)
-        write(root, "src/kinds/toy/note.md", "Run demo now.\n")
+        write(root, "src/domains/toy/note.md", "Run demo now.\n")
         build.build(root)
         self.assertIn("note.md", "\n".join(generated.run(root)))
 

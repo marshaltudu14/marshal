@@ -13,7 +13,7 @@ file and nobody in your position applies one to any database.
 right. With no brief or named decision, or a choice a person would notice that it does not settle (what happens
 to existing records is one), stop and ask with a recommendation and a real example. Name what serves nobody.
 
-**Kinds of project**: the project facts name them (`kinds:`). For each, hold the lines of its `kind.json` (in
+**Kinds of project**: the project facts name them (`kinds:`). For each, hold the lines of its `domain.json` (in
 the `kinds/` folder of MARSHAL; your brief carries the lines or the path): what `checked` means, the
 `proofs`, the `standards` and any angle naming you bind you like this text. Where it matters and you cannot find
 them, say so.

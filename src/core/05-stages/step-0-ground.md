@@ -30,9 +30,9 @@ part-of: {{command}}
 7. **Design**: when the project facts name a design skill, run its setup now; with none, the project's design
    rules and shipped screens are the standard.
 8. **Kinds of project.** `kinds:` in the project facts, confirmed by the user once, is not detected again. With
-   no `kinds:` line, find them from the `signs` of each `kinds/*/kind.json`, confirm them in one line and write
+   no `kinds:` line, find them from the `signs` of each `domains/*/domain.json`, confirm them in one line and write
    them there; when none fits, write `kinds: []`, say so, ask what "checked" means here and write it in the
-   project facts. Read `kinds/<id>/kind.json` of the package for each one:
+   project facts. Read `domains/<id>/domain.json` of the package for each one:
    - `checked` is what "checked" means here, `proofs` what must be shown, `readers` who reads besides the usual
      ones, `standards` what holds. Several kinds add up.
    - A look is owed on every surface of every kind, and falls away only when no kind has that surface;

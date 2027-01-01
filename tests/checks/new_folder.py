@@ -25,20 +25,19 @@ SKILL_ID = "made-up-zz-skill"
 ROLE_ID = "made-up-zz-planner"
 ROLE = ("---\nname: %s\ndescription: Made up. Not test-engineer.\nrole: other\ntier: default\n"
         "title: made-up planner\nstage: plan\n---\n\nMade up.\n" % ROLE_ID)
-DOMAIN = {"$schema": "../../../schema/domain.schema.json", "id": ID, "title": "Made-up zz domain",
-          "applies": "Made up.", "team": [{"agent": ROLE_ID, "step": "3", "when": "Made up."}], "readers": []}
 SKILL = ("---\nname: %s\ndescription: Made up.\nlicense: Apache-2.0\nmetadata:\n"
          "  agents: %s\n---\n\nMade up.\n" % (SKILL_ID, ROLE_ID))
 
 
 def made_up_kinds():
-    """One kind with no screen, and one with a surface no other kind has."""
+    """One kind with no screen and a role of its own, and one with a surface no other kind has."""
     return [{
-        "$schema": "../../../schema/kind.schema.json", "id": name, "title": "Made-up " + name,
-        "summary": "A made-up kind.", "signs": [{"file": "*.zz"}], "checked": [], "readers": [],
+        "$schema": "../../../schema/domain.schema.json", "id": name, "title": "Made-up " + name,
+        "applies": "A made-up kind.", "signs": [{"file": "*.zz"}], "checked": [], "readers": [], "team": team,
         "proofs": [], "surfaces": surfaces, "fallsAway": [], "questions": [], "standards": [],
         "skills": [SKILL_ID],
-    } for name, surfaces in ((ID, []), (OWN_ID, [SURFACE]))]
+    } for name, surfaces, team in ((ID, [], [{"agent": ROLE_ID, "step": "3", "when": "Made up."}]),
+                                   (OWN_ID, [SURFACE], []))]
 
 
 def _add(root):
@@ -53,9 +52,8 @@ def _add(root):
         "outputs": [], "install": "x", "update": "x", "forbiddenInCore": [], "sources": [],
         "notVerified": [],
     }
-    folders = [(root / "src" / "kinds" / kind["id"], {"kind.json": json.dumps(kind)})
+    folders = [(root / "src" / "domains" / kind["id"], {"domain.json": json.dumps(kind)})
                for kind in made_up_kinds()]
-    folders.append((root / "src" / "domains" / ID, {"domain.json": json.dumps(DOMAIN)}))
     folders.append((root / "src" / "domains" / ID / "roles", {ROLE_ID + ".md": ROLE}))
     folders.append((root / "src" / "library" / SKILL_ID, {"SKILL.md": SKILL}))
     folders.append((root / "src" / "tools" / ID,
@@ -92,7 +90,7 @@ def run(root):
             raise NotThere("no other tool builds yet")
         for other in others:
             for kind in (ID, OWN_ID):
-                if not (other / "kinds" / kind / "kind.json").is_file():
+                if not (other / "domains" / kind / "domain.json").is_file():
                     found.append("dist/%s does not carry the made-up kind %s" % (other.name, kind))
             if not (other / "library" / SKILL_ID / "SKILL.md").is_file():
                 found.append("dist/%s does not carry the made-up skill" % other.name)

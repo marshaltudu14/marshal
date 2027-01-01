@@ -20,7 +20,7 @@ def _kind_patterns(kind):
         if not text:
             continue
         name = re.escape(text)
-        yield re.compile(r"`%s`|\bkinds/%s(?![A-Za-z0-9-])|(?<![A-Za-z0-9-])%s (?:kind|project)s?\b"
+        yield re.compile(r"`%s`|\bdomains/%s(?![A-Za-z0-9-])|(?<![A-Za-z0-9-])%s (?:kind|project)s?\b"
                          % (name, name, name), re.I), False
         if re.search(r"[ -]", text):
             yield re.compile(word(text), re.I), True
@@ -34,8 +34,10 @@ def run(root):
     for path, _ in files(root, "src/tools", pattern="tool.json"):
         tools += [(re.compile(p), False) for p in json.loads(read(path)).get("forbiddenInCore", [])]
     kinds = []
-    for path, _ in files(root, "src/kinds", pattern="kind.json"):
-        kinds += _kind_patterns(json.loads(read(path)))
+    for path, _ in files(root, "src/domains", pattern="domain.json"):
+        manifest = json.loads(read(path))
+        if manifest.get("signs"):  # a domain a project can be found to be
+            kinds += _kind_patterns(manifest)
     found = []
     for folders, patterns in ((("src/core", "src/agents", "src/domains/software"), tools + kinds), (("src/library",), tools)):
         for path, name in files(root, *folders):

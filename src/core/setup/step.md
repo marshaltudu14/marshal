@@ -29,7 +29,7 @@ a request works without it, and it replaces no step of the run.
    routes, screens or commands; a few source and test files.
 4. Version history as numbers only: age, number of changes, number of people, busiest folders. No names.
 5. **Stop at** 40 files, 300 KB in all, 30 KB of one file. Say what you did not read.
-6. Compare with the signs in each `kinds/*/kind.json`. A project may be several kinds.
+6. Compare with the signs in each `domains/*/domain.json`. A project may be several kinds.
 
 Say what you found in at most eight lines.
 
@@ -44,9 +44,9 @@ Say what you found in at most eight lines.
 | 2 | Who uses it, and what do they do with it on an ordinary working day? | product |
 | 3 | What must it never do? | product, standards |
 | 4 | What is the first thing that has to work? | features |
-| 5 | Which of these is it, one or several? Offer each kind's `summary` with its surfaces' `label`s, from `kinds/*/kind.json`, and "none of these" (only when the files do not show it) | project facts |
+| 5 | Which of these is it, one or several? Offer each kind's `summary` with its surfaces' `label`s, from `domains/*/domain.json`, and "none of these" (only when the files do not show it) | project facts |
 
-If fewer than five were needed, a question from the kind (`questions` in `kind.json`) may follow.
+If fewer than five were needed, a question from the kind (`questions` in `domain.json`) may follow.
 
 ## 3. Draft
 

@@ -107,9 +107,9 @@ class Pages(Case):
         self.finish()
 
     def test_a_project_without_a_screen_is_looked_at_as_it_is_used(self):
-        package = self.base / "package" / "kinds" / "service"
+        package = self.base / "package" / "domains" / "service"
         package.mkdir(parents=True)
-        (package / "kind.json").write_text('{"surfaces": []}', encoding="utf-8")
+        (package / "domain.json").write_text('{"surfaces": []}', encoding="utf-8")
         head = "| page | use | touched by | waits for |\n|---|---|---|---|\n"
         with mock.patch.object(kinds, "root", lambda: self.base / "package"):
             for number, facts in enumerate(("kinds: service\n", "kinds: []\n")):

@@ -72,8 +72,8 @@ class Texts(Case):
     def test_a_reader_gets_the_full_path_of_the_kind_rules(self):
         for path in sorted((ROOT / "src" / "agents").glob("*.md")):
             text = path.read_text(encoding="utf-8")
-            if "role: reader" in text and "kind.json" in text:
-                self.has(path.name, words(path), "<!-- core -->/../kinds/<id>/kind.json")
+            if "role: reader" in text and "domain.json" in text:
+                self.has(path.name, words(path), "<!-- core -->/../domains/<id>/domain.json")
         self.finish()
 
 

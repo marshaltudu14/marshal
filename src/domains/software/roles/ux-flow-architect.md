@@ -19,7 +19,7 @@ recommendation and a real example.
 surface's own habits, never as a copy of another; abilities, rights and words are the same everywhere. Each
 surface may take its own steps to the same result.
 
-**Kinds of project**: the project facts name them (`kinds:`). For each, hold the lines of its `kind.json` (in
+**Kinds of project**: the project facts name them (`kinds:`). For each, hold the lines of its `domain.json` (in
 the `kinds/` folder of {{name}}; your brief carries the lines or the path): what `checked` means, the
 `proofs`, the `standards` and any angle naming you bind you like this text. Where it matters and you cannot find
 them, say so.

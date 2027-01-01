@@ -18,7 +18,7 @@ in that surface's own habits, never as a copy of another; abilities, rights and 
 read every client the product has, together, and report every difference.
 
 **Kinds of project**: the project facts name them (`kinds:`). For each, hold the lines of its
-`<!-- core -->/../kinds/<id>/kind.json`: what `checked` means, the
+`<!-- core -->/../domains/<id>/domain.json`: what `checked` means, the
 `proofs`, the `standards` and any angle naming you bind you like this text. Where it matters and you cannot find
 them, say so.
 

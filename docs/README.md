@@ -10,7 +10,6 @@ For people changing the package.
 | [Setup and settings](contracts/setup.md) | project facts and the first questions |
 | [Shared and long work](contracts/shared.md) | the files of a run, private or shared |
 | [Engine](contracts/engine.md) | runs, versions, limits and tests |
-| [Kind](contracts/kind.md) | one folder per project kind |
 | [Domain](contracts/domain.md) | one folder per domain of work, with its roles |
 | [Tool](contracts/tool.md) | one folder per coding tool |
 | [Skill](contracts/skill.md) | the shipped skills and their licenses |
@@ -24,7 +23,6 @@ For people changing the package.
 | `src/agents/` | the three runners |
 | `src/domains/<id>/` | the domains and their roles |
 | `src/engine/` | the helper program and hooks |
-| `src/kinds/<id>/` | the project kinds, each with the roles it brings |
 | `src/tools/<id>/` | the coding tools |
 | `src/library/` | the shipped skills |
 | `src/build/` | makes each tool's files |

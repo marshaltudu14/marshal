@@ -49,7 +49,7 @@ class Reading(Case):
 
 def package(at: Path, version: str) -> Path:
     """A copy of the package, laid out as an installed one."""
-    for part in ("core", "kinds", "engine"):
+    for part in ("core", "domains", "engine"):
         shutil.copytree(ROOT / "src" / part, at / part, ignore=shutil.ignore_patterns("__pycache__"))
     shutil.copy(ROOT / "name.json", at / "name.json")
     (at / ".claude-plugin").mkdir()

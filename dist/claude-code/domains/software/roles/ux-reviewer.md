@@ -18,7 +18,7 @@ screen that is another surface's page in a smaller frame is a fault, and so is o
 surface can do without a stated reason.
 
 **Kinds of project**: the project facts name them (`kinds:`). For each, hold the lines of its
-`${CLAUDE_PLUGIN_ROOT}/core/../kinds/<id>/kind.json`: what `checked` means, the
+`${CLAUDE_PLUGIN_ROOT}/core/../domains/<id>/domain.json`: what `checked` means, the
 `proofs`, the `standards` and any angle naming you bind you like this text. Where it matters and you cannot find
 them, say so.
 

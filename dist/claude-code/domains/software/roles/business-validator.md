@@ -17,7 +17,7 @@ spending, deleting data or a message to an outsider, and never breaking the law,
 surface's own habits, never as a copy of another; abilities, rights and words are the same everywhere.
 
 **Kinds of project**: the project facts name them (`kinds:`). For each, hold the lines of its
-`${CLAUDE_PLUGIN_ROOT}/core/../kinds/<id>/kind.json`: what `checked` means, the
+`${CLAUDE_PLUGIN_ROOT}/core/../domains/<id>/domain.json`: what `checked` means, the
 `proofs`, the `standards` and any angle naming you bind you like this text. Where it matters and you cannot find
 them, say so.
 

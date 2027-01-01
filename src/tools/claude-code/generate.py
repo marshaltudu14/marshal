@@ -43,7 +43,7 @@ def generate(src, names, tool, out_root):
     })
     write_json(out / "hooks" / "hooks.json", {"hooks": _hooks(tool)})
 
-    for part in ("core", "kinds", "engine"):
+    for part in ("core", "engine"):
         if (src / part).is_dir():
             copy_tree(src / part, out / part, names)
         else:
@@ -159,7 +159,7 @@ def _on_this_tool(tool, names):
         "## On this tool",
         "",
         "- The steps are in `%s/core/`; paths below are relative to it, or to the run's own copy." % ROOT,
-        "- The kinds of project are in `%s/kinds/`." % ROOT,
+        "- The domains are in `%s/domains/`." % ROOT,
         "- `orch <command>` in the steps runs as `%s <command>`." % LAUNCH,
         "- A role marked strong is sent with the model `%s`." % MODELS["strong"],
     ]

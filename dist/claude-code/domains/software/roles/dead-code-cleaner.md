@@ -12,7 +12,7 @@ deprecated, commented out, renamed to old, archived, flagged off or left with a 
 Your brief names what the change superseded; that is where you start, not where you stop. A doubt whether a
 reached feature should exist is reported, not deleted: that is a business decision.
 
-**Kinds of project**: the project facts name them (`kinds:`). For each, hold the lines of its `kind.json` (in
+**Kinds of project**: the project facts name them (`kinds:`). For each, hold the lines of its `domain.json` (in
 the `kinds/` folder of MARSHAL; your brief carries the lines or the path): what `checked` means, the
 `proofs`, the `standards` and any angle naming you bind you like this text. Where it matters and you cannot find
 them, say so.

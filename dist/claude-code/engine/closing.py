@@ -9,7 +9,7 @@ from edits import written
 import study
 from facts import Facts
 from kinds import surfaces
-from layout import done_text, is_record, norm
+from layout import done_text, head, is_record, norm
 from lesson_files import folders
 from pointers import doc
 from shellwords import mask
@@ -83,7 +83,7 @@ def unlooked(folder: Path, milestone: str, facts: Facts) -> list[str]:
     says the page has no such surface. A page that waits for a later milestone only has to open, so it
     holds nothing.
     """
-    wanted = surfaces()
+    wanted = surfaces(tuple(re.findall(r"[a-z0-9-]+", head(folder / "feature.md", "domains"))))
     owed, columns = [], ["page", "web", "phone", "touched by", "waits for"]
     for line in facts.text(folder / "pages.md").split("\n"):
         cells = [c.strip() for c in line.strip().strip("|").split("|")]

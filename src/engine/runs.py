@@ -16,7 +16,7 @@ from say import die
 from store import read_json, write_json
 
 FORMAT = 1  # the newest shape of project files this engine knows
-PARTS = ("core", "kinds", "domains", "library", "engine")
+PARTS = ("core", "domains", "library", "engine")
 NOT_COMMITTED = ("private/", "drafts/", "proposals/", "backup/")
 PLAN = ("work/", "skills/")  # committed only where the plan is shared
 

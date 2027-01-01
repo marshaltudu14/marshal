@@ -1,8 +1,8 @@
 {
-  "$schema": "../../../schema/kind.schema.json",
+  "$schema": "../../../schema/domain.schema.json",
   "id": "web-app",
   "title": "Web app",
-  "summary": "People use it on pages in a browser, and something keeps their data.",
+  "applies": "People use it on pages in a browser, and something keeps their data.",
   "signs": [
     { "file": "**/next.config.*" },
     { "file": "**/nuxt.config.*" },
@@ -25,6 +25,7 @@
     "The browser showed no new errors and no failed requests, and the server logs were read.",
     "Tests of the changed files pass, and the type check, lint and build of the changed packages pass."
   ],
+  "team": [],
   "readers": [
     { "agent": "security-auditor", "angle": "Sign-in, rights, personal data, money, uploads, outside visitors, cookie settings and cross-site request protection.", "when": "A change touches any of them." },
     { "agent": "database-migration-architect", "angle": "Stored data after ten years of use: queries, indexes, safe changes.", "when": "A change touches stored data or a query behind a list." },

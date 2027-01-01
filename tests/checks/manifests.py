@@ -1,4 +1,4 @@
-"""Manifests: each kind.json and tool.json matches its schema, name.json lacks no name, and each
+"""Manifests: each domain.json and tool.json matches its schema, name.json lacks no name, and each
 agent has a role."""
 
 import json
@@ -88,7 +88,7 @@ def path_domain(role):
 def run(root):
     root = Path(root)
     found = []
-    for folders, manifest in (("kinds", "kind"), ("tools", "tool")):
+    for folders, manifest in (("tools", "tool"),):
         need(root, "schema/%s.schema.json" % manifest)
         schema = json.loads(read(root / "schema" / (manifest + ".schema.json")))
         for folder in sorted(p for p in (root / "src" / folders).iterdir() if p.is_dir()):

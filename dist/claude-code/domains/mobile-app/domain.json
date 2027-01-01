@@ -1,8 +1,8 @@
 {
-  "$schema": "../../../schema/kind.schema.json",
+  "$schema": "../../../schema/domain.schema.json",
   "id": "mobile-app",
   "title": "Mobile app",
-  "summary": "People install it on a phone or tablet.",
+  "applies": "People install it on a phone or tablet.",
   "signs": [
     { "file": "**/app/src/main/AndroidManifest.xml" },
     { "file": "**/*.xcodeproj/project.pbxproj", "contains": "iphoneos" },
@@ -20,6 +20,7 @@
     "The device log showed no new errors or failed requests, and the server logs were read.",
     "Tests of the changed files pass, and the type check, lint and app build pass."
   ],
+  "team": [],
   "readers": [
     { "agent": "frontend-reviewer", "angle": "Phone platform habits: navigation, back, sheets, pickers, gestures, keyboard, safe areas, text size, permissions, background work, store rules.", "when": "A change touches screens or device features." },
     { "agent": "security-auditor", "angle": "What stays on the phone, sign-in, links into the app, permissions.", "when": "A change touches any of them." }

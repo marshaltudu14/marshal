@@ -104,7 +104,7 @@ the tool loads by itself, are not counted. The limits shape the files; they neve
 |---|---|
 | Refusals | recorded sessions, replayed against the old and the new hook (old folder paths rewritten), give a refusal or remark from the old one that the new one does not give |
 | Nothing lost | a file of today has no row in [the map](../map.md), or a rule's carrier is missing |
-| Manifests | a `kind.json` or `tool.json` does not match its schema, an id is not its folder, `name.json` lacks a name |
+| Manifests | a `domain.json` or `tool.json` does not match its schema, an id is not its folder, `name.json` lacks a name |
 | Neutral core | the core or an agent names a tool or a kind |
 | Team table | the README table differs from the agents' `title` and `stage` |
 | Generated | a rebuild changes a file, or `{{` remains, or a name is typed by hand in `src/` |

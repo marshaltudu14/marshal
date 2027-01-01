@@ -13,7 +13,7 @@ detail in `references/`.
 
 - `SKILL.md` is at most 8 KB. Shipped skills carry text only, no program.
 - Shipped skills live in `src/library/`, are built to `dist/<tool>/library/` and are pinned with a run. They
-  are not registered as the tool's own skills. A kind names them in `kind.json`: `"skills": ["id"]`.
+  are not registered as the tool's own skills. A domain names them in `domain.json`: `"skills": ["id"]`.
 - Another's work only under Apache-2.0, MIT or BSD, with `LICENSE.txt` and `metadata.source`, `commit` and
   `changed`.
 - `orch skills --agent X` prints id, description and path for the project's kinds.

@@ -12,3 +12,23 @@ A role is never registered, so it costs a session nothing. Only three agents are
 `planner`, one per value of `role`. The lead reads `orch roster <id>` and sends a runner whose brief starts
 `ROLE: <id>/<name>`; the runner reads its role with `orch role <id>/<name>`. The gates know it by the role's name,
 so a role's name is unique over all domains. A domain ships no code: a new kind of hold is an engine change.
+
+## A kind of project
+
+A domain with `signs` is also a kind of project: setup finds it by those files, and the `kinds:` line of the project
+facts takes it for every feature. A feature adds others with `domains:` in its head.
+
+- The user confirms the kind; it is written as `kinds:` in the project facts and not detected again.
+- Several add up. A look is owed on every surface of every domain taken, and falls away only when none has it.
+  `fallsAway` explains it; it removes nothing by itself. Domains that name one surface `id` share it.
+- A surface is `id` (its page-list column and its line in the QA record), `label` (what a person reads) and `walk`
+  (how it is walked and proven).
+- With no `kinds:` line, the surfaces are `web` and `phone`, and a page that has no such surface says `n/a`.
+- With `kinds: []`, or domains that have no screen, the one surface is `use`: the product is run as its user does.
+- A domain adds; it never removes the core (brief, decisions, delegation, reading the change, proof, review wave,
+  security where data, money or rights are touched, the user's word before a release).
+- No matching kind: say so, ask what "checked" means here, write it in the project facts.
+- A domain named in the facts but missing from the package: the run does not start and says why.
+- The check fails when the core or a software role uses the `id` or `title` of a domain with `signs`.
+
+Examples: [web app](../../src/domains/web-app/domain.json), [mobile app](../../src/domains/mobile-app/domain.json).
