@@ -177,6 +177,9 @@
         "type": "string"
       }
     },
+    "default": {
+      "type": "boolean"
+    },
     "holds": {
       "type": "array",
       "items": {

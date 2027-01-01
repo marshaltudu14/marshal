@@ -125,6 +125,9 @@ names become tokens in all of them.
 
 The router, `commands/orchestrate.md`, becomes `router.md`.
 
+The code angle pages of a review wave and the database scale ladder are in `src/domains/software/` (`review/`,
+`steps/`); which role holds each duty the steps name is in its `roster.md`.
+
 ## Looks obsolete: kept until the user decides
 
 | What | Why it may go | Until then |

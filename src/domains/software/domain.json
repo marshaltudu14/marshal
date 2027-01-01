@@ -4,5 +4,9 @@
   "title": "Software",
   "applies": "The work builds or changes software.",
   "team": [],
-  "readers": []
+  "readers": [],
+  "default": true,
+  "wave": [
+    "security"
+  ]
 }

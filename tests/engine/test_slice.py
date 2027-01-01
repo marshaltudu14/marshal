@@ -165,7 +165,8 @@ class Records(Case):
         repo.says("bind", "sid", run, me=run)
         out = repo.says("session-start", stdin=json.dumps({"session_id": "sid"}))
         self.has("a run of the package says the old copy is there", out, "hand-copied workflow")
-        self.has("a run of the package is held by it", repo.hook("Bash", "sid", push), '"deny"')
+        own = {"command": f"rm -rf {FOLDER}/private/runs/{run}/pinned"}
+        self.has("a run of the package is held by it", repo.hook("Bash", "sid", own), '"deny"')
         self.finish()
 
 

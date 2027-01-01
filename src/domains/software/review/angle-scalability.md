@@ -1,5 +1,5 @@
 ---
-id: 05-stages/review/angle-scalability
+id: domains/software/review/angle-scalability
 title: "Angle: scalability"
 read-when: "you are sent the scalability angle."
 part-of: {{command}}

@@ -1,8 +1,8 @@
 ---
-id: 05-stages/review/angle-client
+id: domains/software/review/angle-client
 title: "Angle: client"
 read-when: "you are sent the client angle."
-part-of: marshal
+part-of: {{command}}
 ---
 
 # Angle: client
@@ -11,7 +11,7 @@ part-of: marshal
 
 ## Read before you judge
 
-The feature's requirements and any plan or design spec; the project's design rules in full (in `.marshal/project.md`,
+The feature's requirements and any plan or design spec; the project's design rules in full (in `{{folder}}/project.md`,
 with the design skill it names, when you have it, whose critique is your lens); and at least three sibling screens
 of the same kind, to know the established composition. A review from the diff alone repeats the author's blind
 spots. Read the area whole, code nobody touched in this change included, or name what you did not. Check current

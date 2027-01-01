@@ -13,8 +13,8 @@ part-of: orchestrate
 
 ## Do
 
-1. `dead-code-cleaner` removes what the feature superseded or left unreachable, and what that search uncovers;
-   `refactor-optimizer` on its trigger, beside it on other paths, else after it. Quick mode narrows the radius,
+1. The cleaner removes what the feature superseded or left unreachable, and what that search uncovers;
+   the refiner on its trigger, beside it on other paths, else after it. Quick mode narrows the radius,
    never the evidence. What nobody needs on a real day goes too, with its texts and tests. Rules:
    [`../00-core/rules/craft-and-code.md`](../00-core/rules/craft-and-code.md).
 2. **Gate it harder:** every deletion carries proof that nothing reaches it (dynamic imports, string keys,

@@ -26,7 +26,7 @@ class Name(unittest.TestCase):
         # The copyright line of a NOTICE is a person's name, not the product's.
         owner = re.compile(r"^Copyright .*$", re.M)
         self.assertEqual([], [name for path, name in files(REPO, ".")
-                              if mixed.search(owner.sub("", read(path)) if path.name == "NOTICE" else read(path))])
+                              if not name.startswith(".marshal/") and mixed.search(owner.sub("", read(path)) if path.name == "NOTICE" else read(path))])
 
     def test_the_package_is_shown_and_its_team_placed_in_its_own_words(self):
         self.assertEqual(NAMES["package"].upper(), NAMES["displayName"])

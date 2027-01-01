@@ -28,9 +28,7 @@ the user is away.
 2. **Send a wave** of fresh readers for every angle of the unit: backend, database, security, scalability, every
    client's code, the screens as users meet them, business. Who reads and what each brief holds:
    [`review/brief.md`](review/brief.md). Readers never work while somebody writes in the feature they read. The
-   code angles a reader opens: [server](review/angle-server.md), [client](review/angle-client.md),
-   [database](review/angle-database.md), [scalability](review/angle-scalability.md),
-   [security](review/angle-security.md).
+   code angles a reader opens are the pages each domain's roster lists (`orch roster <domain>`).
 3. **Take in every report** to its end. See each finding in the code or try it
    ([`review/faults.md`](review/faults.md) says what a fault is), record it, and name wrong findings with the
    reason. Taste and an equal alternative are ledgered with one line why; nobody moves a fault into that list to

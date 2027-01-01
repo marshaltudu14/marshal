@@ -13,7 +13,7 @@ part-of: orchestrate
 
 ## Do
 
-1. When existing flows are touched, first audit them (`qa-technical-validator`, `security-auditor` on sensitive
+1. When existing flows are touched, first audit them (the walker, the security reader on sensitive
    surfaces) and plan the repairs before new work, usually as `M1`.
 2. Cut the PRD (`requirements.md`, read in full) into ordered phases and milestones
    ([`artifacts/plan-file.md`](artifacts/plan-file.md)). Each milestone is vertical, shippable and small enough to

@@ -1,5 +1,5 @@
 ---
-id: 05-stages/review/angle-server
+id: domains/software/review/angle-server
 title: "Angle: server"
 read-when: "you are sent the server angle."
 part-of: marshal

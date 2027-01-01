@@ -3,6 +3,7 @@ name: "pr-reviewer"
 description: "Send once a pull request is open: one reading of the whole change, comments on the pull request, GREEN or RED. Reading a unit of the feature before that belongs to the code and business readers."
 tier: default
 role: reader
+reread: yes
 title: "pull request reviewer"
 stage: review
 ---

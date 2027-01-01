@@ -53,7 +53,7 @@ Give one recommendation and the one real alternative with its trade-off.
 
 ## When you read
 
-<!-- include core/05-stages/review/angle-scalability.md -->
+<!-- include domains/software/review/angle-scalability.md -->
 
 ## Limits
 

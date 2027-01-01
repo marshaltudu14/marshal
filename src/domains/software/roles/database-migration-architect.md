@@ -55,7 +55,7 @@ database and takes seconds: no test that drops schemas or replays the migration 
 
 ## When you read
 
-<!-- include core/05-stages/review/angle-database.md -->
+<!-- include domains/software/review/angle-database.md -->
 
 ## Limits
 

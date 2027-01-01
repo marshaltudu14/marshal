@@ -24,10 +24,10 @@ them, say so.
 
 For each further angle your brief names, read its file, follow it, and report it as its own section with its own proof:
 
-- server side: `${CLAUDE_PLUGIN_ROOT}/core/05-stages/review/angle-server.md`;
-- database: `${CLAUDE_PLUGIN_ROOT}/core/05-stages/review/angle-database.md`;
-- scalability: `${CLAUDE_PLUGIN_ROOT}/core/05-stages/review/angle-scalability.md`;
-- security, when no security reader is sent: `${CLAUDE_PLUGIN_ROOT}/core/05-stages/review/angle-security.md`.
+- server side: `${CLAUDE_PLUGIN_ROOT}/core/../domains/software/review/angle-server.md`;
+- database: `${CLAUDE_PLUGIN_ROOT}/core/../domains/software/review/angle-database.md`;
+- scalability: `${CLAUDE_PLUGIN_ROOT}/core/../domains/software/review/angle-scalability.md`;
+- security, when no security reader is sent: `${CLAUDE_PLUGIN_ROOT}/core/../domains/software/review/angle-security.md`.
 
 Say plainly what you did not read. An angle too large to read properly is reported as not read, never skimmed; so
 is one whose file you cannot open.

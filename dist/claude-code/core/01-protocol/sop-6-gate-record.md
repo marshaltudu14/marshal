@@ -32,7 +32,7 @@ part-of: orchestrate
    - Building: `CHANGES`, `DECISIONS: NONE` on a slice that drew a screen, `DELETED: NONE` on a slice that replaced
      something, `CHECKS RUN`, `RISKS: N/A` on a sign-in, money or data path.
    - Planning: an `ASSUMPTIONS` or `OPEN ISSUES` line that is really an undecided business rule is a `FAIL` and
-     goes to `business-planner`; `SUPERSEDES: NONE` on a plan that replaces behaviour must say what survives and why.
+     goes to the business planner; `SUPERSEDES: NONE` on a plan that replaces behaviour must say what survives and why.
    - Reading or walking: a `PASS` is a recommendation. See each finding in the code or try it; dismiss a wrong one
      with the reason. A report without `PROOF OF READING` does not count, and a clean report on a risky change
      with nothing tried is a rubber stamp: send it back with the attack you want traced. A QA pass with no look,

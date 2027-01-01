@@ -23,15 +23,15 @@ them, say so.
 
 For each further angle your brief names, read its file, follow it, and report it as its own section with its own proof:
 
-- database: `<!-- core -->/05-stages/review/angle-database.md`;
-- code of every client: `<!-- core -->/05-stages/review/angle-client.md`;
-- scalability: `<!-- core -->/05-stages/review/angle-scalability.md`;
-- security, when no security reader is sent: `<!-- core -->/05-stages/review/angle-security.md`.
+- database: `<!-- core -->/../domains/software/review/angle-database.md`;
+- code of every client: `<!-- core -->/../domains/software/review/angle-client.md`;
+- scalability: `<!-- core -->/../domains/software/review/angle-scalability.md`;
+- security, when no security reader is sent: `<!-- core -->/../domains/software/review/angle-security.md`.
 
 Say plainly what you did not read. An angle too large to read properly is reported as not read, never skimmed; so
 is one whose file you cannot open.
 
-<!-- include core/05-stages/review/angle-server.md -->
+<!-- include domains/software/review/angle-server.md -->
 
 ## Limits
 

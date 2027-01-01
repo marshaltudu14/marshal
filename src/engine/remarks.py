@@ -5,7 +5,7 @@ import re
 
 from agentrules import DEFAULT_UNCOMMITTED
 from agents import BUILDERS, READERS, bare, is_dispatch
-from domains import role_of
+from domains import reread, role_of
 from facts import Facts
 from layout import private, work
 from names import FOLDER
@@ -41,7 +41,7 @@ def remarks(tool: str, call: dict, command: str, cwd: str, state: dict, facts: F
                         f"{limit}). Read {doc('05-stages/batch-build-and-check.md')}"))
     if tool == "SendMessage":
         agent = state["agents"].get(str(call.get("to") or ""))
-        if agent and agent["type"] in READERS - {"pr-reviewer"} and re.search(
+        if agent and agent["type"] in READERS and not reread(agent["type"]) and re.search(
                 r"(?i)\b(re-?review|read (it|them|the unit) again)\b", str(call.get("message") or "")[:150]):
             out.append(("reader", str(call.get("to")), f"A review wave has fresh readers: this agent "
                         f"read or built here before. Read {doc(REVIEW)}"))

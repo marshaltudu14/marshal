@@ -24,8 +24,8 @@ part-of: orchestrate
    ([`artifacts/milestone-file.md`](artifacts/milestone-file.md)); the agent brief and report go once committed.
 
 **Once per milestone:** the conformance table is the `ACCEPTANCE` of the code reader of the review wave
-([`review-rounds.md`](review-rounds.md)) or, where a milestone gets no wave of its own, of `backend-reviewer` and
-`frontend-reviewer`. Every gap is mended in this milestone; an unverifiable item gets a test or is walked by hand.
+([`review-rounds.md`](review-rounds.md)) or, where a milestone gets no wave of its own, of the server code reader and
+the screen code reader. Every gap is mended in this milestone; an unverifiable item gets a test or is walked by hand.
 
 ## Done when
 

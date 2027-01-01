@@ -25,7 +25,7 @@ internal, reason`. In doubt it is walked.
 
 1. Bring the app up and seed it ([`../03-surfaces/live-app-and-browser.md`](../03-surfaces/live-app-and-browser.md),
    [`step-6.5-seed.md`](step-6.5-seed.md)). Every route must open directly, by a role that exists.
-2. Walk it yourself, or give the whole walk, every surface, to one `qa-technical-validator`: never both, never
+2. Walk it yourself, or give the whole walk, every surface, to one walker: never both, never
    split by device. Its brief has the live addresses, a `ROLES` list with a sign-in per role (refused ones too), a
    `SEEDED STATE` list (which id reaches each state), the journeys of `role-flow.md`, the rulings for these
    screens, `DESIGN BAR: compare each screen with its siblings and judge it as a paying customer`, `COPY BAR: any

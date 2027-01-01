@@ -40,7 +40,7 @@ One owner per server, browser profile and device; two milestones use them one at
 ## 3 · Look
 
 One looker, **each page on every device side by side**, then the next page. By default you; you may give the
-whole of it to one `qa-technical-validator`. Builders and code readers never open a browser and report layout
+whole of it to one walker. Builders and code readers never open a browser and report layout
 as read from source. What is looked at and recorded:
 [`../05-stages/batch-build-and-check.md`](../05-stages/batch-build-and-check.md) and
 [`../05-stages/step-9-validate.md`](../05-stages/step-9-validate.md).

@@ -22,7 +22,7 @@ names no decision and mends nothing is refused by the hook; the other blocks are
 **0. MODE.** `MODE: DETAILED` or `MODE: QUICK` ([`../04-modes/README.md`](../04-modes/README.md)), never `AUTO`;
 before the mode is settled write `DETAILED` unless the request said quick.
 
-**1. TREE AND BRANCH.** The absolute path of the one tree and its branch. For `qa-technical-validator` only, add
+**1. TREE AND BRANCH.** The absolute path of the one tree and its branch. For the walker only, add
 **LIVE SURFACE**: the addresses of every surface and server **you brought up and fetched just now** · the changed
 routes · a sign-in for every role that reaches them and one that must not · where mailed links land · **seeded
 state**, one line per precondition with the row or route that reaches it. No other agent gets a live surface or

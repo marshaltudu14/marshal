@@ -10,43 +10,27 @@ part-of: orchestrate
 
 > **Read when:** you need an agent, or a question or directive landed.
 
-Every name below is a **role** of a domain, not an agent. Send it with its runner, `builder`, `reader` or
-`planner` (the package's name may stand in front), the brief's first line `ROLE: <domain>/<name>`; below, the
-domain is `software`. `orch roster <domain>` lists each role's runner, tier and step. A role marked strong goes
-with the tool's stronger model where it lets you. The hook refuses a runner without a known role, or a role on the
-wrong runner. A brief names the skills the role is to read (`orch skills --agent <name>`). Where the requirement or the project calls for a further domain, send also what its roster lists for
-each step, those whose condition holds, in order.
+The steps name **duties**. Which **role** holds each is in the roster of the domain: `orch domains` lists the
+domains, `orch roster <domain>` prints each role, its runner, tier and step, the duties it holds and the pages
+the domain adds to a step. Take every domain the requirement or the project calls for.
 
-| Work | Agent |
-|---|---|
-| Business case, any business question, what else should exist (one per domain) | `business-planner` |
-| Flows and every state | `ux-flow-architect` |
-| Sections, components, their states | `ui-architect` |
-| Art direction and design system (never the builder) | `design-director` |
-| Contracts, data models, modules | `architect-tech-lead` |
-| Schema, rights, indexes, migration and rollout (design and review) | `database-migration-architect` |
-| Server build, migration files, seed data, scale fixes | `backend-implementer` |
-| Screen build, exactly to the design system, on real contracts | `frontend-builder` |
-| Unit and integration tests, failing test first | `test-engineer` |
-| Review | `backend-reviewer`, `frontend-reviewer`, `ux-reviewer`, `security-auditor`, `business-validator` |
-| Live walk, when you do not look yourself | `qa-technical-validator` (finds and reports only) |
-| Cleanup | `dead-code-cleaner` (deletes), `refactor-optimizer` (quality, live code only) |
-| Whole pull request | `pr-reviewer` |
+A role is not an agent. Send it with its runner, `builder`, `reader` or `planner` (the package's name may stand
+in front), the brief's first line `ROLE: <domain>/<name>`. A role marked strong goes with the tool's stronger
+model where it lets you. The hook refuses a runner without a known role, or a role on the wrong runner. A brief
+names the skills the role is to read (`orch skills --agent <name>`). At each step send what the rosters list for
+it, those whose condition holds, in order.
 
 An agent is a person; a skill is know-how that person picks up, named in its brief
 ([`../01-protocol/sop-12-skills.md`](../01-protocol/sop-12-skills.md)).
-
-## Roles a kind brings
 
 ## Readers of a review wave
 
 Their brief: [`../05-stages/review-rounds.md`](../05-stages/review-rounds.md).
 
-Per unit one code reader (`backend-reviewer`, or `frontend-reviewer` for a unit that is mostly screens) and
-two `business-validator`s; `security-auditor` apart on a sensitive unit; one `ux-reviewer` per area in the
-crossing. `database-migration-architect` and `architect-tech-lead` read only when a brief says so.
-`pr-reviewer` reads what no unit reader could see: the seams between units, the order of migrations, the
-checks and the description.
+Per unit one code reader (the screen code reader for a unit that is mostly screens) and two business readers; the
+security reader apart on a sensitive unit; one page-set reader per area in the crossing. The data and contract
+architects read only when a brief says so. The pull request reader reads what no unit reader could see: the seams
+between units, the order of migrations, the checks and the description.
 
 ## Who answers a question
 
@@ -54,13 +38,10 @@ You answer none from your own taste, and a directive is routed like a question.
 
 | About | To |
 |---|---|
-| What should happen, who may, which number, whether to build it | `business-planner` |
-| Module boundaries, contracts, where behaviour belongs | `architect-tech-lead` |
-| Tables, constraints, policies, indexes, existing rows | `database-migration-architect` |
-| Look, hierarchy, the design system | `design-director` |
-| Journeys and states | `ux-flow-architect` |
-| Sign-in, rights, money, personal data, secrets, public surfaces | `security-auditor` |
-| Whether the built thing serves its purpose | `business-validator` |
+| What should happen, who may, which number, whether to build it | the business planner |
+| Sign-in, rights, money, personal data, secrets, public surfaces | the security reader |
+| Whether the built thing serves its purpose | a business reader |
+| Anything a domain owns | the role its roster names |
 
 The answer to anything a person would notice is a business brief. It reaches the user only after the
 specialist answered, as an informed choice with a recommendation. If the user holds to a wish over a

@@ -1,8 +1,8 @@
 ---
-id: 05-stages/review/angle-database
+id: domains/software/review/angle-database
 title: "Angle: database"
 read-when: "you are sent the database angle."
-part-of: marshal
+part-of: {{command}}
 ---
 
 # Angle: database

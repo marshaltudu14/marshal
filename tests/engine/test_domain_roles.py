@@ -79,6 +79,15 @@ class Roles(unittest.TestCase):
         self.assertEqual(["web", "phone"], kinds.surfaces(("software",)))
         self.assertIn("rerun", kinds.surfaces(("machine-learning",)))
 
+    def test_the_default_domain_names_the_readers_of_every_green_wave(self):
+        self.assertEqual(["security"], domains.wave())
+        self.assertTrue(domains.reread("pr-reviewer"))
+        self.assertFalse(domains.reread("security-auditor"))
+        shown = domains.roster("software")
+        self.assertIn("| security reader | `security-auditor` |", shown)
+        self.assertIn("angle-security.md", shown)
+        self.assertIn("database-scale.md", shown)
+
     def test_a_role_is_offered_its_domains_skills_also_under_other_kinds(self):
         import skills
         was, skills._of_kinds = skills._of_kinds, lambda: (["web-app"], set())

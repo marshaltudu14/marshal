@@ -95,7 +95,7 @@ def generate(src, names, tool, out_root):
             continue
         fields, body = front_matter(path)
         head, _ = head_of(fields, path)
-        more = "".join("%s: %s\n" % (key, fields[key]) for key in ("role", "tier", "brief") if key in fields)
+        more = "".join("%s: %s\n" % (key, fields[key]) for key in ("role", "tier", "brief", "reread") if key in fields)
         if reading and (fields.get("role") == "reader" or "When you read" in body):
             body = body.rstrip("\n") + "\n\n" + reading
         if building and fields.get("role") == "builder":

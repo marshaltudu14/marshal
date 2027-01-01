@@ -1,8 +1,8 @@
 ---
-id: 05-stages/review/angle-security
+id: domains/software/review/angle-security
 title: "Angle: security"
 read-when: "you are sent the security angle."
-part-of: {{command}}
+part-of: marshal
 ---
 
 # Angle: security

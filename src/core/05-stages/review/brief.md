@@ -11,14 +11,14 @@ part-of: {{command}}
 
 ## Who reads a unit
 
-| Reader | Reads | Definition to send |
+| Reader | Reads | Duty to send |
 |---|---|---|
-| One code reader | server side, database (integrity, rights, order of migrations, query plans at the largest real size), security, scalability, the code of every client | `backend-reviewer`, or `frontend-reviewer` when the unit is mostly screens |
-| Two business readers, with different points of view | the business of it, and the screens in pictures, as the people who use them | `business-validator` |
+| One code reader | server side, database (integrity, rights, order of migrations, query plans at the largest real size), security, scalability, the code of every client | the server code reader, or the screen code reader when the unit is mostly screens |
+| Two business readers, with different points of view | the business of it, and the screens in pictures, as the people who use them | The business reader |
 
 - The code reader takes every code angle of the unit. **Each angle is reported separately with its own proof; an
   angle without proof was not read.**
-- **Security has a reader of its own** (`security-auditor`) where the unit touches sign-in, rights, money,
+- **Security has a reader of its own** (the security reader) where the unit touches sign-in, rights, money,
   personal data, files or people from outside. Elsewhere it is one of the code reader's angles.
 - An angle the feature does not have is written `N/A, because…`. Business and security never are.
 
@@ -55,7 +55,7 @@ definition; the rest the reader finds in the project.
 ## The crossing
 
 Two business readers (P3 is always one; P1 and P2 take turns), one code reader for the seams between units (what
-one hands the next: calls, data, rights, states, order of migrations) and one `ux-reviewer` who looks at all pages
+one hands the next: calls, data, rights, states, order of migrations) and one page-set reader who looks at all pages
 of the area side by side for one look and one language. A simulated plan ([`../simulate.md`](../simulate.md)) has
 its cases played here.
 

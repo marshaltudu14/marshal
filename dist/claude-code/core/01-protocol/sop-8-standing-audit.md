@@ -24,7 +24,7 @@ VERIFIED: what I checked myself
 - A decision without a brief is `BLOCKED`; a brief whose reason names only code is a `FAIL`.
 - "Fine for now" is not an answer to SCALE. If you cannot name what breaks first, you have not looked. At
   §9.5 it is measured, not reasoned.
-- On a sensitive surface SECURE belongs to `security-auditor`; you verify its finding.
+- On a sensitive surface SECURE belongs to the security reader; you verify its finding.
 - An unowned id, or a planned deferral without its row, is `BLOCKED`.
 - "The agent said so" is not VERIFIED.
 

@@ -13,7 +13,7 @@ part-of: orchestrate
 
 ## Do
 
-1. Dispatch `business-planner` ([`../01-protocol/sop-4-delegation-template.md`](../01-protocol/sop-4-delegation-template.md))
+1. Dispatch the business planner ([`../01-protocol/sop-4-delegation-template.md`](../01-protocol/sop-4-delegation-template.md))
    with the brief template of [`../01-protocol/sop-10-business-brief.md`](../01-protocol/sop-10-business-brief.md)
    pasted in. Give it: the aim and the open doubts as you judged the message, never the user's sentence as a
    fixed solution; the product document and related paths; what `§1` found (block 5); the features on the Board it

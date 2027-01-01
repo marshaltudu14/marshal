@@ -72,6 +72,17 @@ class NeutralTest(unittest.TestCase):
             neutral.run(root)
 
 
+class NeutralRolesTest(unittest.TestCase):
+    def test_the_core_and_the_engine_name_no_role(self):
+        root = tree(self)
+        write(root, "src/domains/toy/roles/toy-maker.md", "---\nname: toy-maker\n---\n")
+        write(root, "src/core/05-stages/first.md", "Send `toy-maker` now.\n")
+        write(root, "src/engine/x.py", 'WHO = "toy-maker"\n')
+        found = "\n".join(neutral.run(root))
+        self.assertIn("first.md", found)
+        self.assertIn("x.py", found)
+
+
 class TeamTableTest(unittest.TestCase):
     def test_passes_the_built_table_and_fails_a_hand_change(self):
         root = tree(self)

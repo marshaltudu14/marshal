@@ -74,6 +74,22 @@ def manifest(domain: str) -> dict:
         return {}
 
 
+def wave() -> list[str]:
+    """Readers every green wave names: those of the domains taken by default."""
+    names: list = []
+    for path in sorted(root().glob("domains/*/domain.json")):
+        found = manifest(path.parent.name)
+        if found.get("default"):
+            names += [n for n in found.get("wave", []) if n not in names]
+    return names
+
+
+def reread(name: str) -> bool:
+    """A reader whose work is to read the same change again."""
+    path = find(name)
+    return bool(path) and head(path, "reread") == "yes"
+
+
 def roster(domain: str) -> str:
     """One domain's index: who there is, how each is sent, and at which step."""
     found = manifest(domain)
@@ -90,6 +106,13 @@ def roster(domain: str) -> str:
     if steps:
         lines += ["", "| Step | Send, in this order, those whose condition holds |", "|---|---|"]
         lines += [f"| {step} | {'; '.join(rows)} |" for step, rows in steps.items()]
+    folder = root() / "domains" / domain
+    own = folder / "roster.md"
+    if own.is_file():
+        lines += ["", own.read_text(encoding="utf-8").strip()]
+    pages = sorted([*folder.glob("review/*.md"), *folder.glob("steps/*.md")])
+    if pages:
+        lines += ["", "Pages of this domain:"] + [f"- {page.as_posix()}" for page in pages]
     return "\n".join(lines) + "\n"
 
 

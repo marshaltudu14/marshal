@@ -13,7 +13,7 @@ part-of: orchestrate
 
 ## Do
 
-1. One `business-planner` per business area the settled scope touches, in parallel
+1. One business planner per business area the settled scope touches, in parallel
    ([`../01-protocol/sop-4-delegation-template.md`](../01-protocol/sop-4-delegation-template.md)); the number
    follows the work, not the mode.
 2. Ask each, for its area: the neighbouring capability without which the feature is half a feature; what the

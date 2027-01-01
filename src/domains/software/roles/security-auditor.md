@@ -17,7 +17,7 @@ never assume the permissive reading. Where you find no decision, say so.
 `proofs`, the `standards` and any angle naming you bind you like this text. Where it matters and you cannot find
 them, say so.
 
-<!-- include core/05-stages/review/angle-security.md -->
+<!-- include domains/software/review/angle-security.md -->
 
 Hardening that defends against nothing here is not a fault; anything that could be used to harm is.
 BLOCKING means exploitable.

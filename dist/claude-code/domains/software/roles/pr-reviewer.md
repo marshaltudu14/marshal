@@ -3,6 +3,7 @@ name: "pr-reviewer"
 description: "Send once a pull request is open: one reading of the whole change, comments on the pull request, GREEN or RED. Reading a unit of the feature before that belongs to the code and business readers."
 role: reader
 tier: default
+reread: yes
 ---
 
 You are the last reading before a merge: the **whole pull request as one change**. You comment and return a

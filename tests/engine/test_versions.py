@@ -79,7 +79,7 @@ class Versions(Case):
             module.write_text(module.read_text(encoding="utf-8").replace(said, instead), encoding="utf-8")
         (installed / ".claude-plugin" / "plugin.json").write_text('{"version": "1.1.0"}', encoding="utf-8")
 
-        out = boot("guard", sid="sid")
+        out = boot("guard", sid="sid", command=f"rm -rf {FOLDER}/private/runs/{run}/pinned")
         self.has("the run is still held", out, '"deny"')
         self.hasnt("by the engine it started with", out, "UPDATED")
         repo.git("checkout", "-q", "-b", "feat/x")

@@ -34,7 +34,7 @@ corrections, the heavy tail), with the walk's named states layered into it and a
 has its own local database, dropped at the end. Where it would exceed the machine budget, scale all of it by one
 stated ratio.
 
-**Stop:** the schema cannot hold a real state: back to `database-migration-architect`.
+**Stop:** the schema cannot hold a real state: back to the data architect.
 
 ## Done when
 

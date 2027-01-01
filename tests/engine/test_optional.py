@@ -51,10 +51,11 @@ class Optional(Case):
 
     def test_another_sessions_run_holds_only_its_own_session(self):
         repo = self.project()
-        self.bind(repo)
+        run = self.bind(repo)
         out = self.hooks(repo, "plain")
         self.ok(out == [""] * 8, "the other session hears nothing", out)
-        self.has("the run's session is held", repo.hook("Bash", "sid", {"command": "git push origin main"}), "deny")
+        held = {"command": f"rm -rf {FOLDER}/private/runs/{run}/pinned"}
+        self.has("the run's session is held", repo.hook("Bash", "sid", held), "deny")
         repo.tx.add({"type": "user", "message": {"content": "hi"}})
         self.has("and its stop", repo.says("stopcheck", stdin=json.dumps(
             {"session_id": "sid", "transcript_path": posix(repo.tx.path)})), "block")
@@ -71,7 +72,7 @@ class Optional(Case):
     def test_leaving_on_the_users_word(self):
         repo = self.project()
         run = self.bind(repo)
-        push = lambda: repo.hook("Bash", "sid", {"command": "git push origin main"},
+        push = lambda: repo.hook("Bash", "sid", {"command": f"rm -rf {FOLDER}/private/runs/{run}/pinned"},
                                  transcript_path=posix(repo.tx.path))
         repo.says("allow", "leave", f"leave {COMMAND}", me=run)
         self.has("not on the lead's own word", push(), "deny")
