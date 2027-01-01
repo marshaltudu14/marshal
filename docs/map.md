@@ -30,6 +30,7 @@ run nothing is refused. An exception counts only in the user's own words.
 (`00-core/rules/enforcement.md`). Small work goes the way it goes today: `05-stages/review-rounds.md` ("a
 single repair or a production emergency: one wave with the angles it touches, business and security
 included") and `05-stages/batch-build-and-check.md`. No shorter way is added.
+| 13 | A number someone acts on passes only on a test set that chose nothing, looked at once (a domain that holds a study) | `05-stages/study.md`, `src/engine/study_rule.py` | `study`: a second scoring, a run past budget, naming the sealed path, closing or a pull request without a result |
 
 ## Every file of today
 

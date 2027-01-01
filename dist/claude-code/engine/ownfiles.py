@@ -9,6 +9,7 @@ from shelltargets import changed
 
 _PINNED = "/pinned/"
 _BINDING = "/orchestration/.sid-"
+_STUDY = "/studies/records/"  # written by the engine alone
 
 
 def _pinned(path: str) -> bool:
@@ -23,11 +24,11 @@ def touched(tool: str, call: dict, command: str, cwd: str, trees: list[str]) -> 
 
     if tool in ("Edit", "Write"):
         path = str(call.get("file_path") or "")
-        hit = (_pinned(path) or _BINDING in norm(path)) and inside(norm(path))
+        hit = (_pinned(path) or _BINDING in norm(path) or _STUDY in norm(path)) and inside(norm(path))
     else:
-        hit = bool(command) and ("pinned" in command or ".sid-" in command) and any(
+        hit = bool(command) and ("pinned" in command or ".sid-" in command or "records" in command) and any(
             changed(command, cwd, [], [], under=part, inside=inside)
-            for part in (_PINNED.rstrip("/") + "/", _BINDING))
+            for part in (_PINNED.rstrip("/") + "/", _BINDING, _STUDY))
     if not hit:
         return ""
     return f"This changes a file the checks of this run rest on. Read {doc(ENFORCEMENT)}"

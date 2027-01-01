@@ -93,6 +93,11 @@ def roster(domain: str) -> str:
     return "\n".join(lines) + "\n"
 
 
+def cmd_domains(args) -> None:
+    for path in sorted(root().glob("domains/*/domain.json")):
+        print(f"{path.parent.name} | {manifest(path.parent.name).get('applies', '')}")
+
+
 def cmd_role(args) -> None:
     path = find(args.name)
     if not path:

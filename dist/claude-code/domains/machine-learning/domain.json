@@ -155,5 +155,5 @@
     "split-data-without-leaks",
     "compare-two-results"
   ],
-  "holds": []
+  "holds": ["study", "wave"]
 }

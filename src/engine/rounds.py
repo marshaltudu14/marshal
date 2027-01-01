@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 from codestate import code_state
+import study
 from layout import open_milestones, work
 from ledger import (ROUNDS_NEEDED, add_wave, changed_at, counts, ledgers, read_ledger, scope_state,
                     scopes, unowned_files)
@@ -130,6 +131,11 @@ def cmd_rounds(args) -> None:
                     die("a green wave names security and two business readers (P1, P2, P3) with "
                         "their organizations; angles not read again go in --carried, and a fresh "
                         "business reader always reads")
+            feature = path.parent.parent
+            if args.clean and not args.milestone and study.registered(feature) and not any(
+                    judge in f"{readers} {carried}" for judge in study.judges(feature)):
+                die("a green wave of a feature with a study names who read the evidence: "
+                    + ", ".join(study.judges(feature)))
             if carried:
                 readers = f"{readers}; carried: {carried}"
             for scope in named:

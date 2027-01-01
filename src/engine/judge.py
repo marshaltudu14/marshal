@@ -19,6 +19,7 @@ from script_edits import MANY_FILES, script_edits
 from sessions import session_path
 from shellwords import changes_repository, git_calls
 from sizes import size_rule
+import study_rule
 from store import read_json
 from transcript import new_scan, scan
 
@@ -46,6 +47,9 @@ def judge(payload: dict, state: dict, facts: Facts, said: dict) -> tuple[str, st
     held, released = release_rule(tool, call, command, cwd, facts)
     if held:
         return "close", held, []
+    studied = study_rule.refusal(command, facts, state) if command else ""
+    if studied:
+        return "study", studied, []
     refused, learnt = lesson_rule(tool, call, command, str(payload.get("agent_id") or "lead"), facts, said)
     if refused:
         return "lesson", refused, []
@@ -112,6 +116,8 @@ def check(payload: dict, facts: Facts) -> tuple[str, str, list[str]]:
         want(facts.coord, facts.oid, kind, target)
     elif target:
         drop(facts.coord, facts.oid)
+    if command and not kind:
+        study_rule.record(command, facts)
     if said != before:
         memory.write_text(json.dumps(said), encoding="utf-8")
     if kind:

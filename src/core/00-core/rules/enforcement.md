@@ -29,6 +29,7 @@ typed. It is **not tamper-proof**.
 | `unread` | after a compaction: sending an agent, committing or writing outside the run files (`{{folder}}/work/`, `private/`). At any time: sending an agent, a pull request or closing a milestone before the file on the `NOW:` line was read | the named files are read |
 | `close` | ticking a batch check, QA walk, scale pass or review gate without its record; closing a milestone while a page it touched has no look; closing a finding with no `lesson:` line | the record is written |
 | `lesson` | a command or a write that a project's hook lesson names | the user's word |
+| `study` | a second scoring of a study's sealed set, a run past its budget, naming the sealed path, `met` before the judge reported, closing or a pull request without a result that counts ([`study.md`](../../05-stages/study.md)) | the study is settled, or the user's word |
 | `helper-git` | an agent changing this repository (commit, stash, switch, reset, push and the like) | never; you do it |
 | `script-edit` | an inline script, `sed -i` or a redirect that rewrites fewer than ten existing files of the repository, by you or an agent | never; read, then edit or write |
 | `brief` | a builder that carries no brief, names no decision and mends nothing; a brief without example or `BECAUSE` | the prompt says which |
