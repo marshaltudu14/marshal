@@ -13,9 +13,9 @@ part-of: orchestrate
 
 ## Do
 
-1. Dispatch in parallel, then reconcile yourself: `business-planner` (requirements, acceptance criteria, the map
-   from business requirements), `ux-flow-architect` (flows, states, entry points, the empty, failed, partial and
-   signed-out cases), `architect-tech-lead` (only which requirements shape a contract). A flow without a
+1. Dispatch in parallel, then reconcile yourself: the business planner (requirements, acceptance criteria, the map
+   from business requirements), the flow architect (flows, states, entry points, the empty, failed, partial and
+   signed-out cases), the contract architect (only which requirements shape a contract). A flow without a
    requirement, or a requirement in no flow, is a gap to close now.
 2. **Write** `<slug>-F<NN>/requirements.md` (the PRD) in the shape of [`artifacts/prd.md`](artifacts/prd.md),
    every requirement id in the short entrance `feature.md`, and `<slug>-F<NN>/role-flow.md`
@@ -25,6 +25,8 @@ part-of: orchestrate
    ([`artifacts/standing-rulings.md`](artifacts/standing-rulings.md)).
 4. **Stop:** a requirement cannot be made checkable:
    [`../00-core/rules/business-authority.md`](../00-core/rules/business-authority.md) first.
+
+Each name is a role, sent with its runner; send also what a further domain's roster lists for this step ([roster](../06-team/roster.md)).
 
 ## Done when
 

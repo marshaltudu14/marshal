@@ -25,7 +25,7 @@ part-of: orchestrate
 | | **Lived world** | **World of numbers** |
 |---|---|---|
 | Asks | Do the rules make sense to the people in them? | Does it hold when things go better or worse than assumed? |
-| How | two `business-validator`s play named cases month by month on paper | a small program lives many invented worlds |
+| How | two business readers play named cases month by month on paper | a small program lives many invented worlds |
 | Finds | paying twice, being stuck, no rule at all, misuse | what breaks first, how often, the range of the result |
 | Cannot find | how often it happens | that a rule is unfair or not understood |
 

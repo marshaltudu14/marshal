@@ -19,7 +19,7 @@ run, or close it, and the checks end.
 
 ## Copy (by hand installation only)
 
-The package's `core/`, `kinds/` and `engine/` folders, the router as the tool's command, and the agents into
+The package's `core/`, `domains/`, `library/` and `engine/` folders, the router as the tool's command, and the agents into
 the tool's agent folder. Nothing else. They hold nothing of one repository.
 
 ## Hooks (by hand installation only)

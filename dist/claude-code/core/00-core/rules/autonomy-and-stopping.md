@@ -14,7 +14,7 @@ part-of: orchestrate
 
 ## The only reasons to stop
 
-1. A business decision only the user can make, after `business-planner` found no evidence to settle it.
+1. A business decision only the user can make, after the business planner found no evidence to settle it.
 2. An act that is destructive, irreversible or outward-facing beyond what the procedure authorizes.
 3. A block you cannot clear: a missing credential, tool, browser or service.
 4. The user asked in words to be checked with there.

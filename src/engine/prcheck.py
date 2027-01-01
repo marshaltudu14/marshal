@@ -6,6 +6,7 @@ import os
 import re
 
 import gitfiles
+import study
 from allowing import log, take_allow, want
 from layout import norm
 from merging import selector
@@ -56,21 +57,22 @@ def pr_check(payload: dict) -> str | None:
                             f"name the branch instead. Read {doc(ENFORCEMENT)}")
         branch = branch.split(":")[-1] or git("rev-parse", "--abbrev-ref", "HEAD") or ""
         if branch and branch != "HEAD":
-            why = held(rounds_verdict(branch), branch, payload)
+            why = held(rounds_verdict(branch), branch, payload) or held(
+                study.branch_owed(branch, doc("05-stages/study.md")), branch, payload, "study")
             if why:
                 return why
     return None
 
 
-def held(why: str | None, branch: str, payload: dict) -> str | None:
+def held(why: str | None, branch: str, payload: dict, kind: str = "wave") -> str | None:
     """The refusal of a step that ships a branch with its wave owed, unless the user's word frees it."""
     if not why:
         return None
     target = f"branch {branch} in {norm(str(gitfiles.common(os.getcwd()) or os.getcwd()))}"
-    if take_allow(root(), "wave", str(payload.get("transcript_path") or ""), target):
+    if take_allow(root(), kind, str(payload.get("transcript_path") or ""), target):
         return None
     bound = sid_file(root(), str(payload.get("session_id") or "").strip())
     if bound.is_file():
-        want(root(), bound.read_text(encoding="utf-8").strip(), "wave", target)
-    log(root(), "", "wave", "refused", why)
+        want(root(), bound.read_text(encoding="utf-8").strip(), kind, target)
+    log(root(), "", kind, "refused", why)
     return why

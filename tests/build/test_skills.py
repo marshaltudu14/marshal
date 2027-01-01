@@ -51,12 +51,12 @@ class ShippedTest(unittest.TestCase):
 
 
 class RolesTest(unittest.TestCase):
-    def test_the_package_lists_builders_and_readers_also_those_a_kind_brings(self):
+    def test_the_package_lists_builders_and_readers_also_those_a_domain_brings(self):
         root = make_package(self)
         write(root, "src/agents/maker.md", with_role("maker", "builder"))
         write(root, "src/agents/judge.md", with_role("judge", "reader", "review"))
         write(root, "src/agents/thinker.md", with_role("thinker", "other", "plan"))
-        write(root, "src/kinds/toy/agents/painter.md", with_role("painter", "builder"))
+        write(root, "src/domains/toy/roles/painter.md", with_role("painter", "builder"))
         build.build(root)
 
         self.assertEqual({"builders": ["maker", "painter"], "readers": ["judge"]},
@@ -71,7 +71,7 @@ class RolesTest(unittest.TestCase):
 
     def test_the_check_wants_a_role_on_every_agent(self):
         root = tree(self)
-        write(root, "src/kinds/toy/agents/painter.md", with_role("painter", "", "review"))
+        write(root, "src/domains/toy/roles/painter.md", with_role("painter", "", "review"))
         write(root, "src/agents/maker.md", with_role("maker", "builder"))
         write(root, "src/agents/judge.md", with_role("judge", "reader", "review"))
         found = "\n".join(manifests.run(root))
@@ -86,7 +86,7 @@ class SkillsCheckTest(unittest.TestCase):
         for rel, content in extra:
             write(root, "src/library/dig/" + rel, content)
         if kind:
-            write(root, "src/kinds/toy/kind.json", json.dumps(dict(KIND, **kind)))
+            write(root, "src/domains/toy/domain.json", json.dumps(dict(KIND, **kind)))
         return "\n".join(skills.run(root))
 
     def test_passes_our_own_skill_named_by_a_kind(self):
@@ -149,7 +149,7 @@ class CommonWordKindTest(unittest.TestCase):
     def check(self, text):
         root = tree(self)
         for name, title in (("library", "Library"), ("cli", "Command line")):
-            write(root, "src/kinds/%s/kind.json" % name,
+            write(root, "src/domains/%s/domain.json" % name,
                   json.dumps(dict(KIND, id=name, title=title)))
         write(root, "src/core/05-stages/first.md", text)
         return neutral.run(root)
@@ -159,7 +159,7 @@ class CommonWordKindTest(unittest.TestCase):
             "Read the library documentation, [the tool](orch-cli.md) and `tools/orch-cli.py`.\n"))
 
     def test_naming_the_kind_is_still_found(self):
-        for text in ("For `library` only.", "See kinds/cli/kind.json.", "In a library project.",
+        for text in ("For `library` only.", "See domains/cli/domain.json.", "In a library project.",
                      "The cli kind.", "A Command line tool."):
             with self.subTest(text=text):
                 self.assertTrue(self.check(text + "\n"), text)

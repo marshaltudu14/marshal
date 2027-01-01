@@ -101,11 +101,17 @@ def front_matter(path):
 
 
 def agent_files(src):
-    """Every agent: the shared ones, then those a kind brings."""
-    src = Path(src)
-    files = sorted(src.glob("agents/*.md")) + sorted(src.glob("kinds/*/agents/*.md"))
-    return [p for p in files if p.name != "README.md"]
+    """Every agent the package registers."""
+    return [p for p in sorted(Path(src).glob("agents/*.md")) if p.name != "README.md"]
 
+
+def role_files(src):
+    """The roles of the domains: taken on by a runner, never registered as agents."""
+    return sorted(Path(src).glob("domains/*/roles/*.md"))
+
+
+# The only agents of the package: each takes on a role of a domain.
+RUNNERS = ("builder", "reader", "planner")
 
 ROLES = ("builder", "reader", "other")
 
@@ -113,11 +119,16 @@ ROLES = ("builder", "reader", "other")
 def roles(src):
     """Who builds and who reads, for the engine, from each agent's role."""
     found = {"builders": [], "readers": []}
-    for path, fields, _ in agents(src):
+    every = agents(src) + [(path, front_matter(path)[0], "") for path in role_files(src)]
+    taken = set()
+    for path, fields, _ in every:
+        if fields.get("name") in taken:
+            raise BuildError("two agents or roles are named %s" % fields.get("name"))
+        taken.add(fields.get("name"))
         role = fields.get("role")
         if role and role not in ROLES:
             raise BuildError("%s: unknown role %s" % (path, role))
-        if role in ("builder", "reader"):
+        if role in ("builder", "reader") and fields["name"] not in RUNNERS:
             found[role + "s"].append(fields["name"])
     return found
 

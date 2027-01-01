@@ -9,6 +9,7 @@ import time
 from pathlib import Path
 
 from agents import BUILDERS, READERS, bare
+from domains import role_of
 from layout import is_record, norm
 from shellwords import shell_reads
 
@@ -90,7 +91,7 @@ def _use(state: dict, block: dict, at: int) -> None:
         elif call.get("run_in_background"):
             state["pending"][ident] = ["shell", command[:300]]
     elif name in ("Agent", "Task"):
-        state["pending"][ident] = ["agent", bare(call.get("subagent_type"))]
+        state["pending"][ident] = ["agent", role_of(call) or bare(call.get("subagent_type"))]
     elif name == "SendMessage":
         state["pending"][ident] = ["send", str(call.get("to") or "")]
     elif name == "TaskStop":

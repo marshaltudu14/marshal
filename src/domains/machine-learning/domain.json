@@ -1,0 +1,159 @@
+{
+  "$schema": "../../../schema/domain.schema.json",
+  "id": "machine-learning",
+  "title": "Machine learning and AI",
+  "applies": "A requirement learns from data or uses a model, and someone acts on how good it is.",
+  "includes": [
+    "software"
+  ],
+  "signs": [
+    { "file": "**/*.ipynb" },
+    { "file": "**/dvc.yaml" },
+    { "file": "**/MLproject" },
+    { "file": "**/pyproject.toml", "contains": "torch" },
+    { "file": "**/pyproject.toml", "contains": "tensorflow" },
+    { "file": "**/pyproject.toml", "contains": "keras" },
+    { "file": "**/pyproject.toml", "contains": "jax" },
+    { "file": "**/pyproject.toml", "contains": "scikit-learn" },
+    { "file": "**/pyproject.toml", "contains": "xgboost" },
+    { "file": "**/pyproject.toml", "contains": "lightgbm" },
+    { "file": "**/pyproject.toml", "contains": "transformers" },
+    { "file": "**/pyproject.toml", "contains": "statsforecast" },
+    { "file": "**/pyproject.toml", "contains": "prophet" },
+    { "file": "**/pyproject.toml", "contains": "gymnasium" },
+    { "file": "**/pyproject.toml", "contains": "stable-baselines3" },
+    { "file": "**/requirements*.txt", "contains": "torch" },
+    { "file": "**/requirements*.txt", "contains": "tensorflow" },
+    { "file": "**/requirements*.txt", "contains": "keras" },
+    { "file": "**/requirements*.txt", "contains": "jax" },
+    { "file": "**/requirements*.txt", "contains": "scikit-learn" },
+    { "file": "**/requirements*.txt", "contains": "xgboost" },
+    { "file": "**/requirements*.txt", "contains": "lightgbm" },
+    { "file": "**/requirements*.txt", "contains": "transformers" },
+    { "file": "**/requirements*.txt", "contains": "statsforecast" },
+    { "file": "**/requirements*.txt", "contains": "prophet" },
+    { "file": "**/requirements*.txt", "contains": "gymnasium" },
+    { "file": "**/requirements*.txt", "contains": "stable-baselines3" }
+  ],
+  "team": [
+    { "agent": "problem-framer", "step": "1.5", "when": "Every requirement with a model or a data claim." },
+    { "agent": "research-scout", "step": "1.5", "when": "After framing, before an approach is chosen." },
+    { "agent": "labeling-lead", "step": "2.7", "when": "Labels are needed or disputed." },
+    { "agent": "data-explorer", "step": "3", "when": "The data is new or changed." },
+    { "agent": "data-quality-auditor", "step": "3", "when": "Before a split is fixed." },
+    { "agent": "tabular-specialist", "step": "3", "when": "The work is classification, regression, anomaly or fraud on records." },
+    { "agent": "time-series-specialist", "step": "3", "when": "The work is forecasting, sensor or event series." },
+    { "agent": "vision-specialist", "step": "3", "when": "The work is images or video." },
+    { "agent": "speech-audio-specialist", "step": "3", "when": "The work is speech or sound." },
+    { "agent": "language-model-specialist", "step": "3", "when": "The work is text or a language model." },
+    { "agent": "agent-retrieval-specialist", "step": "3", "when": "The work is retrieval, tools or agents." },
+    { "agent": "recommendation-specialist", "step": "3", "when": "The work is recommendation or search ranking." },
+    { "agent": "reinforcement-learning-specialist", "step": "3", "when": "The work is a policy learned from reward." },
+    { "agent": "generative-media-specialist", "step": "3", "when": "The work is generated images, video, audio or music." },
+    { "agent": "model-architect", "step": "3", "when": "An approach or model is chosen." },
+    { "agent": "experiment-designer", "step": "3", "when": "A claim will rest on a number." },
+    { "agent": "architect-tech-lead", "step": "3", "when": "A part is served or used by other software." },
+    { "agent": "data-collector", "step": "6-8", "when": "Data is missing or too little." },
+    { "agent": "data-engineer", "step": "6-8", "when": "Data must be moved, joined or split." },
+    { "agent": "feature-engineer", "step": "6-8", "when": "The study calls for inputs." },
+    { "agent": "evaluation-engineer", "step": "6-8", "when": "A study is run: the harness before training, the sealed scoring at the end." },
+    { "agent": "training-engineer", "step": "6-8", "when": "Model or training code is written." },
+    { "agent": "experiment-runner", "step": "6-8", "when": "The registered study is ready to run." },
+    { "agent": "inference-optimizer", "step": "6-8", "when": "A measured serving limit is missed." },
+    { "agent": "mlops-engineer", "step": "6-8", "when": "A model is to be used by anything." },
+    { "agent": "monitoring-engineer", "step": "6-8", "when": "A model is served." },
+    { "agent": "test-engineer", "step": "6-8", "when": "Data or metric code changes." },
+    { "agent": "reproduction-checker", "step": "9", "when": "A study has a result." },
+    { "agent": "qa-technical-validator", "step": "9", "when": "An application surface changed." },
+    { "agent": "inference-optimizer", "step": "9.5", "when": "Latency or cost has a limit." },
+    { "agent": "methods-reviewer", "step": "review", "when": "Every wave with a claim." },
+    { "agent": "ml-code-reviewer", "step": "review", "when": "Every wave with changed data, training, metric or serving code." },
+    { "agent": "tabular-specialist", "step": "review", "when": "The work is classification, regression, anomaly or fraud on records." },
+    { "agent": "time-series-specialist", "step": "review", "when": "The work is forecasting, sensor or event series." },
+    { "agent": "vision-specialist", "step": "review", "when": "The work is images or video." },
+    { "agent": "speech-audio-specialist", "step": "review", "when": "The work is speech or sound." },
+    { "agent": "language-model-specialist", "step": "review", "when": "The work is text or a language model." },
+    { "agent": "agent-retrieval-specialist", "step": "review", "when": "The work is retrieval, tools or agents." },
+    { "agent": "recommendation-specialist", "step": "review", "when": "The work is recommendation or search ranking." },
+    { "agent": "reinforcement-learning-specialist", "step": "review", "when": "The work is a policy learned from reward." },
+    { "agent": "generative-media-specialist", "step": "review", "when": "The work is generated images, video, audio or music." },
+    { "agent": "safety-fairness-reviewer", "step": "review", "when": "A model decides about or speaks to people." },
+    { "agent": "security-auditor", "step": "review", "when": "Data, weights or a model with tools is touched." },
+    { "agent": "business-validator", "step": "review", "when": "Every wave: two of them." },
+    { "agent": "research-writer", "step": "14.7", "when": "A study is settled." },
+    { "agent": "pr-reviewer", "step": "14.7", "when": "A pull request is open." }
+  ],
+  "readers": [
+    { "agent": "methods-reviewer", "angle": "The study against its result: leakage, baselines, seeds, statistics, claims beyond the evidence.", "when": "A claim rests on a number." },
+    { "agent": "ml-code-reviewer", "angle": "Silent faults in data, training, metric and serving code.", "when": "A change touches such code." },
+    { "agent": "safety-fairness-reviewer", "angle": "Harm by subgroup, misuse, unsafe output, privacy of training data, true cards.", "when": "A model decides about or speaks to people." },
+    { "agent": "security-auditor", "angle": "Personal data in data sets and logs, loading untrusted model files, prompt injection, keys in notebooks.", "when": "Data, weights or a model with tools is touched." }
+  ],
+  "wave": [
+    "methods-reviewer"
+  ],
+  "checked": [
+    "The question, the measure and the bar were written before the first result.",
+    "The result is compared with a simple baseline and with what is used today, on the same data.",
+    "Test items are in no training or tuning data; what is fitted on data is fitted on training data only.",
+    "Items that belong together (one person, one document, later in time) are on one side of the split.",
+    "The sealed set was scored once for this claim.",
+    "The spread over seeds or resamples is reported, and a gain inside it is called no gain.",
+    "The number was reproduced from a clean checkout with the committed command, or the report says why not.",
+    "Data licence and personal data were checked before data or weights were used or published.",
+    "When a model is served: quality on the evaluation set, cost and time per request, and the way back were seen.",
+    "When a model is served: training and serving compute the inputs the same way, and drift and quality are watched."
+  ],
+  "proofs": [
+    {
+      "evidence": "The study record.",
+      "when": "Before closing."
+    },
+    {
+      "evidence": "The table of baselines and results with their spread.",
+      "when": "Before the business readers are sent."
+    },
+    {
+      "evidence": "The rerun from a clean checkout.",
+      "when": "Before closing."
+    },
+    {
+      "evidence": "Money and hours spent against the budget.",
+      "when": "At the end."
+    }
+  ],
+  "surfaces": [
+    {
+      "id": "rerun",
+      "label": "Rerun",
+      "walk": "From a clean checkout, run the committed command with the recorded seed and data version; compare with the recorded number within the stated tolerance."
+    }
+  ],
+  "standards": [
+    "Data and split versions are recorded.",
+    "Seeds are set, and every run is logged, failures included.",
+    "A negative result is written up like a positive one.",
+    "Paid jobs and deployments are listed under Release commands in the project facts, and the lead asks before running one."
+  ],
+  "questions": [
+    {
+      "ask": "Which number would make you change what you do?",
+      "suggest": "The measure of your decision, against what you do today."
+    },
+    {
+      "ask": "What may experiments cost, in money and hours?",
+      "suggest": "Nothing paid without asking."
+    }
+  ],
+  "fallsAway": [
+    {
+      "what": "A walk of screens",
+      "why": "This kind has no screens of its own. They are walked when another kind of the project has that surface."
+    }
+  ],
+  "skills": [
+    "split-data-without-leaks",
+    "compare-two-results"
+  ],
+  "holds": ["study", "wave"]
+}

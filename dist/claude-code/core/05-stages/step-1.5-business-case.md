@@ -13,7 +13,7 @@ part-of: orchestrate
 
 ## Do
 
-1. Dispatch `business-planner` ([`../01-protocol/sop-4-delegation-template.md`](../01-protocol/sop-4-delegation-template.md))
+1. Dispatch the business planner ([`../01-protocol/sop-4-delegation-template.md`](../01-protocol/sop-4-delegation-template.md))
    with the brief template of [`../01-protocol/sop-10-business-brief.md`](../01-protocol/sop-10-business-brief.md)
    pasted in. Give it: the aim and the open doubts as you judged the message, never the user's sentence as a
    fixed solution; the product document and related paths; what `§1` found (block 5); the features on the Board it
@@ -37,6 +37,8 @@ part-of: orchestrate
    question appears; there is no point after which you answer one yourself.
 5. A case with money, limits, stock, capacity or rights that meet each other over time is lived through before
    anything of it is built: [`simulate.md`](simulate.md).
+
+Each name is a role, sent with its runner; send also what a further domain's roster lists for this step ([roster](../06-team/roster.md)).
 
 ## Done when
 

@@ -87,13 +87,13 @@ Those stay with the user.
 ## Business case before the grill
 
 For every requirement (the first, a feature added mid-session, a material change) dispatch
-**`business-planner`** before you interview the user, and gate its return. It reads the product document,
+**the business planner** before you interview the user, and gate its return. It reads the product document,
 the code and the live data first, so the interview opens on the `OPEN DECISIONS` only. Never `N/A`.
 
 ## Who answers a business question
 
 You never answer it from your own taste, never infer it from a neighbouring feature, never let a builder
-invent a rule. Dispatch `business-planner`, as often as needed: a new edge case, a stale answer, a
+invent a rule. Dispatch the business planner, as often as needed: a new edge case, a stale answer, a
 reader's or QA's question, two rules colliding.
 
 - **`ANSWERED` with a working day and evidence you checked:** decide, write the brief, show it.
@@ -106,7 +106,7 @@ the question goes to its owner.
 
 ## Recommend what was not asked for
 
-After the grill, dispatch `business-planner` again, one per domain: what else should exist, and what that
+After the grill, dispatch the business planner again, one per domain: what else should exist, and what that
 exists should go. [`../../05-stages/step-2.5-opportunity.md`](../../05-stages/step-2.5-opportunity.md).
 Never `N/A`.
 

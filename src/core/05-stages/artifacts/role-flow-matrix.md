@@ -9,7 +9,7 @@ part-of: orchestrate
 
 > **Read when:** roles, scope or journeys are written or used.
 
-Written with the PRD, before any milestone is cut, by `ux-flow-architect` and `business-planner`.
+Written with the PRD, before any milestone is cut, by the flow architect and the business planner.
 
 1. **Roles**, refused ones too (signed out, no access, read only, another tenant): how they arrive, the set of
    records they may touch, what they can never do, the permission key.

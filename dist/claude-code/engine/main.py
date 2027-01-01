@@ -8,6 +8,7 @@ import allowing
 import channel
 import claims
 import codestate
+import domains
 import guard
 import hooklimit
 import identity
@@ -22,6 +23,7 @@ import rounds
 import skills
 import starthooks
 import stop
+import study
 import summary
 from repo import home, root
 from say import utf8
@@ -68,6 +70,20 @@ def parser() -> argparse.ArgumentParser:
     sp.add_argument("--reading", default="", help="for: the feature a reader reads, whose lessons are left out")
     sp.add_argument("--private", action="store_true")
     sp.add_argument("--separate", action="store_true")
+
+    command("role", domains.cmd_role, "one domain role, for the runner that takes it on").add_argument("name")
+    command("roster", domains.cmd_roster, "the roles of domains and when to send them").add_argument(
+        "domains", nargs="+")
+
+    command("domains", domains.cmd_domains, "the domains of work and when a task needs each")
+    sp = command("study", study.cmd_study, "a study: register, result, reopen, show")
+    sp.add_argument("action", choices=["register", "result", "reopen", "show"])
+    sp.add_argument("feature")
+    sp.add_argument("id")
+    sp.add_argument("verdict", nargs="?", help="result: met, not-met or inconclusive")
+    for flag in ("value", "baseline-value", "seeds", "judge"):
+        sp.add_argument(f"--{flag}")
+    sp.add_argument("--scored-outside", action="store_true", help="result: scored by the user, on their word")
 
     command("who", lifecycle.cmd_who,"every session, liveness, unread counts")
     command("status", lifecycle.cmd_status, "who + queue + contracts + decisions + open questions")

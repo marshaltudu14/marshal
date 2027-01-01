@@ -9,6 +9,7 @@ from pathlib import Path
 from agentrules import needs_brief
 from agents import LOOKUP_AGENTS, bare
 from allowing import log, take_allow
+from domains import refusal as role_refusal
 from layout import norm
 from names import FOLDER
 from pointers import doc
@@ -88,6 +89,10 @@ def brief_check(payload: dict) -> tuple[str | None, str | None, str | None]:
             if bare(call.get("subagent_type")) in LOOKUP_AGENTS:
                 return nothing
             text = str(call.get("prompt") or "")
+            why = role_refusal(call)
+            if why and not take_allow(r, "brief", str(payload.get("transcript_path") or "")):
+                log(r, "", "brief", "refused", why)
+                return f"{why} Read {doc('06-team/roster.md')}", None, None
             if needs_brief(call) and not take_allow(r, "brief", str(payload.get("transcript_path") or "")):
                 log(r, "", "brief", "refused", "builder without a brief")
                 return (

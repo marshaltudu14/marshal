@@ -1,0 +1,12 @@
+{
+  "$schema": "../../../schema/domain.schema.json",
+  "id": "software",
+  "title": "Software",
+  "applies": "The work builds or changes software.",
+  "team": [],
+  "readers": [],
+  "default": true,
+  "wave": [
+    "security"
+  ]
+}

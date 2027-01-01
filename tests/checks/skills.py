@@ -92,7 +92,8 @@ def run(root):
     from common import agent_files, front_matter
 
     agents = {path.stem for path in agent_files(root / "src")}
-    kinds = sorted(p.parent for p in (root / "src" / "kinds").glob("*/kind.json"))
+    agents |= {path.stem for path in (root / "src" / "domains").glob("*/roles/*.md")}
+    kinds = sorted(p.parent for p in (root / "src" / "domains").glob("*/domain.json"))
     found = []
     for folder in folders:
         found += _one(folder, "src/library/" + folder.name, agents, [k.name for k in kinds],
@@ -100,9 +101,9 @@ def run(root):
     there = {folder.name for folder in folders}
     for kind in kinds:
         try:
-            named = json.loads(read(kind / "kind.json")).get("skills", [])
+            named = json.loads(read(kind / "domain.json")).get("skills", [])
         except ValueError:
             continue  # the manifest check says so
-        found += ["src/kinds/%s/kind.json: there is no skill %s" % (kind.name, s)
+        found += ["src/domains/%s/domain.json: there is no skill %s" % (kind.name, s)
                   for s in named if s not in there]
     return found

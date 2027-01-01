@@ -100,7 +100,7 @@ class Unchecked(Case):
                            repo.hook("Bash", "sid", {"command": "gh pr create"}), "deny")
         self.finish()
 
-    def test_a_git_too_slow_to_name_the_branch_holds_the_push(self):
+    def test_a_git_too_slow_to_name_the_branch_leaves_the_push_free(self):
         repo = self.repo("to")
         real = subprocess.run
 
@@ -111,7 +111,7 @@ class Unchecked(Case):
 
         with mock.patch.object(subprocess, "run", slow):
             out = repo.hook("Bash", "sid", {"command": "git push"})
-        self.has("the push of main", out, "a push to the release branch main")
+        self.hasnt("the push of main", out, '"deny"')
         self.finish()
 
     def test_a_renewal_that_could_not_be_checked_is_refused(self):

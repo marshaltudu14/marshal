@@ -22,7 +22,7 @@ run nothing is refused. An exception counts only in the user's own words.
 | 7 | Honest reports: done, not done, not checked | `src/agents/`, `01-protocol/sop-6-gate-record.md`, `07-ship/final-report.md` | Nothing |
 | 8 | Everything in files | `05-stages/board/board.md`, `05-stages/artifacts/00-overview.md`, `RESUME.md` | `unread`: after a reset, nothing goes on until the files are read |
 | 9 | Enforced where the tool allows | `00-core/rules/enforcement.md`, `src/engine/` | All refusals of this table |
-| 10 | No release without the owner's word | `00-core/rules/git-and-release.md` | `release`, also for a merge no person approved |
+| 10 | No release without the owner's word | `00-core/rules/git-and-release.md` | Nothing: the lead asks first |
 | 11 | Replaced code is deleted; nothing half finished | `00-core/rules/craft-and-code.md`, `05-stages/step-10-cleanup.md` | Nothing |
 | 12 | A fault that can happen again gets a lesson, held by a check where one can be made; know-how that recurs becomes a project skill, which wins over a shipped one and no update touches | `01-protocol/sop-11-lessons.md`, `01-protocol/sop-12-skills.md` | `close`: a finding without `lesson:`. `lesson`: what a hook lesson names. Skills: nothing |
 
@@ -30,6 +30,7 @@ run nothing is refused. An exception counts only in the user's own words.
 (`00-core/rules/enforcement.md`). Small work goes the way it goes today: `05-stages/review-rounds.md` ("a
 single repair or a production emergency: one wave with the angles it touches, business and security
 included") and `05-stages/batch-build-and-check.md`. No shorter way is added.
+| 13 | A number someone acts on passes only on a test set that chose nothing, looked at once (a domain that holds a study) | `05-stages/study.md`, `src/engine/study_rule.py` | `study`: a second scoring, a run past budget, naming the sealed path, closing or a pull request without a result |
 
 ## Every file of today
 
@@ -46,9 +47,9 @@ names become tokens in all of them.
 | `00-core/rules/enforcement.md` | |
 | `00-core/rules/git-and-release.md` | |
 | `00-core/rules/process-and-phases.md` | |
-| `01-protocol/returns/business-planner.md` | joined into `src/agents/business-planner.md` |
+| `01-protocol/returns/business-planner.md` | joined into `src/domains/software/roles/business-planner.md` |
 | `01-protocol/returns/implementation.md` | joined into `src/agents/` (each builder's return) and `01-protocol/sop-6-gate-record.md` |
-| `01-protocol/returns/opportunity-planner.md` | joined into `src/agents/business-planner.md` and `05-stages/step-2.5-opportunity.md` |
+| `01-protocol/returns/opportunity-planner.md` | joined into `src/domains/software/roles/business-planner.md` and `05-stages/step-2.5-opportunity.md` |
 | `01-protocol/returns/planning-design.md` | joined into `src/agents/` (each planner's return) and `01-protocol/sop-6-gate-record.md` |
 | `01-protocol/returns/review-audit.md` | joined into `src/agents/` (each reader's return) and `01-protocol/sop-6-gate-record.md` |
 | `01-protocol/sop-1-vocabulary.md` | |
@@ -123,6 +124,9 @@ names become tokens in all of them.
 | `RESUME.md` | |
 
 The router, `commands/orchestrate.md`, becomes `router.md`.
+
+The code angle pages of a review wave and the database scale ladder are in `src/domains/software/` (`review/`,
+`steps/`); which role holds each duty the steps name is in its `roster.md`.
 
 ## Looks obsolete: kept until the user decides
 

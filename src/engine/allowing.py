@@ -13,7 +13,7 @@ from userwords import said
 
 # `size` holds the reading limits of the files of a run.
 KINDS = ("unread", "brief", "close", "wave", "release", "helper-git",
-         "script-edit", "size", "lesson", "leave")
+         "script-edit", "size", "lesson", "study", "leave")
 
 LASTS = 600  # seconds an exception stays open
 _STEPS = ("release", "wave")  # dropped when their step is refused for something else

@@ -5,7 +5,7 @@ import time
 import unittest
 from unittest import mock
 
-from harness import FOLDER, Case, Repo, Transcript, posix
+from harness import FOLDER, Case, Repo, Transcript, posix, sent
 
 import judge
 import merging
@@ -31,6 +31,11 @@ class Allowances(Case):
     def allow(self, repo, kind="release"):
         return repo.says("allow", kind, "user: " + WORDS, me=repo.run)
 
+    def unbriefed(self, repo):
+        """A builder sent with no brief: a step the user's word can let through."""
+        return repo.hook("Agent", "sid", sent("backend-implementer", "add a page"),
+                         transcript_path=posix(repo.tx.path))
+
     def state(self, repo):
         return repo.says("state", me=repo.run)
 
@@ -38,27 +43,27 @@ class Allowances(Case):
         repo = self.project()
         now = time.time()
         with mock.patch.object(time, "time", return_value=now - 601):
-            self.allow(repo)
-        self.has("an old one frees nothing", self.sh(repo, "git push origin main"), "deny")
+            self.allow(repo, "brief")
+        self.has("an old one frees nothing", self.unbriefed(repo), "deny")
         with mock.patch.object(time, "time", return_value=now - 500):
-            self.allow(repo)
-        self.hasnt("a recent one does", self.sh(repo, "git push origin main"), "deny")
+            self.allow(repo, "brief")
+        self.hasnt("a recent one does", self.unbriefed(repo), "deny")
         self.finish()
 
     def test_a_new_one_replaces_the_old_and_state_shows_it(self):
         repo = self.project()
         self.hasnt("nothing open, nothing shown", self.state(repo), "allowed")
         for _ in range(3):
-            self.allow(repo)
+            self.allow(repo, "brief")
         rows = (repo.coord / "allow.jsonl").read_text(encoding="utf-8").splitlines()
         self.ok(len(rows) == 1, "one row", rows)
-        self.has("state shows it", self.state(repo), "allowed   release")
-        self.sh(repo, "git push origin main")
+        self.has("state shows it", self.state(repo), "allowed   brief")
+        self.unbriefed(repo)
         self.hasnt("spent, it is gone", self.state(repo), "allowed")
-        self.has("and frees no second step", self.sh(repo, "git push origin main"), "deny")
+        self.has("and frees no second step", self.unbriefed(repo), "deny")
         self.finish()
 
-    def test_it_frees_only_the_branch_and_repository_the_refused_command_named(self):
+    def test_no_push_or_merge_needs_an_allowance(self):
         repo = self.project()
         other = Repo(self.base, "other")
         for refused, different in (
@@ -72,8 +77,8 @@ class Allowances(Case):
                 ("git push origin main", "npm publish")):
             self.sh(repo, refused)
             out = self.allow(repo)
-            self.has(f"{refused}: the allowance says what it frees", out, "only")
-            self.has(f"{different} is not freed by it", self.sh(repo, different), "deny")
+            self.hasnt(f"{refused}: nothing was refused, so it is tied to no branch", out, "only")
+            self.hasnt(f"{different} goes through", self.sh(repo, different), "deny")
             self.hasnt(f"{refused} is still freed", self.sh(repo, refused), "deny")
         self.finish()
 
@@ -125,9 +130,9 @@ class Allowances(Case):
     def test_a_row_without_a_time_is_not_open(self):
         repo = self.project()
         repo.coord.mkdir(exist_ok=True)
-        row = {"kind": "release", "reason": WORDS, "by": repo.run, "used": False}
+        row = {"kind": "brief", "reason": WORDS, "by": repo.run, "used": False}
         (repo.coord / "allow.jsonl").write_text(json.dumps(row) + "\n", encoding="utf-8")
-        self.has("refused", self.sh(repo, "git push origin main"), "deny")
+        self.has("refused", self.unbriefed(repo), "deny")
         self.finish()
 
 

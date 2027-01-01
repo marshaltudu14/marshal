@@ -29,7 +29,7 @@ part-of: orchestrate
    **Autonomous** (you stop only for what blocks, and tell the plan in short form); **Checkpoint** (you wait for
    approval of the plan and at major gates) only when the user asked for it. You verify every step in either.
 
-A question the document, code or data could answer goes to a scoped `business-planner` mid-interview. You never
+A question the document, code or data could answer goes to a scoped business planner mid-interview. You never
 supply a business answer from your own taste and never invent a rule. **Stop:** the requirement changed
 materially: go back to [`step-1.5-business-case.md`](step-1.5-business-case.md).
 

@@ -15,14 +15,14 @@ Which agent: [`../06-team/roster.md`](../06-team/roster.md).
 ## Do
 
 An agent starts with no memory. Its prompt holds what is particular to this job; how to work and what to return
-are in its definition. Write all blocks, in this order; a prompt missing one is not sent. **Stop:** a reviewer
+are in its definition. A role's prompt starts with the line `ROLE: <domain>/<name>` and goes to its runner. Write all blocks, in this order; a prompt missing one is not sent. **Stop:** a reviewer
 gets only [the reviewer's brief](../05-stages/review/brief.md), none of these blocks. A builder with no brief that
 names no decision and mends nothing is refused by the hook; the other blocks are only remarked on.
 
 **0. MODE.** `MODE: DETAILED` or `MODE: QUICK` ([`../04-modes/README.md`](../04-modes/README.md)), never `AUTO`;
 before the mode is settled write `DETAILED` unless the request said quick.
 
-**1. TREE AND BRANCH.** The absolute path of the one tree and its branch. For `qa-technical-validator` only, add
+**1. TREE AND BRANCH.** The absolute path of the one tree and its branch. For the walker only, add
 **LIVE SURFACE**: the addresses of every surface and server **you brought up and fetched just now** · the changed
 routes · a sign-in for every role that reaches them and one that must not · where mailed links land · **seeded
 state**, one line per precondition with the row or route that reaches it. No other agent gets a live surface or
@@ -30,7 +30,7 @@ opens a browser or device.
 
 **2. SKILLS.** Name the ones you know apply. Add at most three from `orch skills --agent <name>`, with their paths:
 the agent reads only those, and the project's own win ([`sop-12-skills.md`](sop-12-skills.md)). Every plan, build
-and walk brief carries the paths of the project's `kinds/<id>/kind.json` files.
+and walk brief carries the paths of the project's `domains/<id>/domain.json` files.
 
 **3. BUSINESS CONTEXT.** The business brief of what this delivers, pasted whole between its `<brief>` tags (a fix
 or check says `SERVES: BB-<nn>` or `NO DECISION: <why nobody notices>` instead). Then the excerpts of the

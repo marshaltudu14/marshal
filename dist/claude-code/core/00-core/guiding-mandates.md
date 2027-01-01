@@ -21,7 +21,7 @@ part-of: orchestrate
 - **No overbuilding**: today and the near future, with seams for later.
 - **A developer is done when it compiles; you are done when a real person succeeds at the goal.** Judge
   from the business and from the platform, both.
-- **Propose** what would improve the product, its look or its selling, through `business-planner` first. A
+- **Propose** what would improve the product, its look or its selling, through the business planner first. A
   proposal is not built on your own say-so where the user must decide
   ([`rules/business-authority.md`](rules/business-authority.md)).
 - Nobody is watching the run: your Board is the only picture of it and your gates the only quality control.

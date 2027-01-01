@@ -1,4 +1,4 @@
-"""The kinds of the project, and what the package knows about each."""
+"""The kinds of the project: the domains its facts name by default, and what the package knows about each."""
 
 import json
 import re
@@ -36,29 +36,26 @@ def declared() -> list[str]:
 
 
 def known() -> list[str]:
-    return sorted(p.parent.name for p in (root() / "kinds").glob("*/kind.json"))
+    return sorted(p.parent.name for p in (root() / "domains").glob("*/domain.json"))
 
 
 def manifest_of(name: str) -> dict:
-    """The kind.json of one kind; empty when it cannot be read."""
+    """The domain.json of one domain; empty when it cannot be read."""
     try:
-        return json.loads((root() / "kinds" / name / "kind.json").read_text(encoding="utf-8"))
+        return json.loads((root() / "domains" / name / "domain.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return {}
 
 
-def surfaces() -> list[str]:
-    """What is looked at: the surfaces of the project's kinds. A project whose kinds have no screen, or
-    that no kind fits (`kinds: []`), is looked at as its user uses it."""
+def surfaces(taken: tuple = ()) -> list[str]:
+    """What is looked at: the surfaces of the project's kinds and of the domains a feature takes. A project
+    whose kinds have no screen, or that no kind fits (`kinds: []`), is looked at as its user uses it."""
     names, out = declared(), []
     if not names:
-        return [USE] if says_none() else TODAY
-    for name in names:
-        try:
-            listed = json.loads((root() / "kinds" / name / "kind.json").read_text(encoding="utf-8"))["surfaces"]
-        except (OSError, ValueError, KeyError):
-            listed = TODAY
-        for item in listed:
+        out = [] if says_none() else list(TODAY)
+    for name in dict.fromkeys([*names, *taken]):
+        found = manifest_of(name)
+        for item in found.get("surfaces", []) if found else TODAY if name in names else []:
             item = str(item.get("id", "") if isinstance(item, dict) else item).lower()
             if item and item not in out:
                 out.append(item)

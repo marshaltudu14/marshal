@@ -7,8 +7,8 @@ skills, plugins-reference, plugins/create-marketplace, plugins/marketplace-refer
 import json
 import re
 
-from common import (BuildError, agents, copy_tree, fill, front_matter, read_text, roles,
-                    write_json, write_text)
+from common import (BuildError, agents, copy_tree, fill, front_matter, read_text, role_files,
+                    roles, source_files, write_json, write_text)
 
 ROOT = "${CLAUDE_PLUGIN_ROOT}"
 LAUNCH = 'sh "%s/engine/launch"' % ROOT
@@ -43,7 +43,7 @@ def generate(src, names, tool, out_root):
     })
     write_json(out / "hooks" / "hooks.json", {"hooks": _hooks(tool)})
 
-    for part in ("core", "kinds", "engine"):
+    for part in ("core", "engine"):
         if (src / part).is_dir():
             copy_tree(src / part, out / part, names)
         else:
@@ -71,18 +71,37 @@ def generate(src, names, tool, out_root):
 
     reading = _shared(src, "reading.md")
     building = _shared(src, "building.md")
+
+    def head_of(fields, path):
+        model = MODELS.get(fields["tier"])
+        if not model:
+            raise BuildError("%s: unknown tier %s" % (path, fields["tier"]))
+        return {"name": fields["name"], "description": fill(fields["description"], names, path)}, model
+
+    # a runner carries only how to take a role on: the role carries the rest
     for path, fields, body in agents(src):
+        head, model = head_of(fields, path)
+        limits = "".join("%s: %s\n" % (key, fields[key]) for key in ("disallowedTools",) if key in fields)
+        write_text(out / "agents" / (fields["name"] + ".md"),
+                   _front(head, "model: %s\n%s" % (model, limits))
+                   + fill(body.replace("<!-- core -->", ROOT + "/core"), names, path))
+    roles_of = set(role_files(src))
+    for path in source_files(src / "domains") if (src / "domains").is_dir() else []:
+        relative = path.relative_to(src / "domains")
+        if "shared" in relative.parts:
+            continue  # brought into the roles
+        if path not in roles_of:
+            write_text(out / "domains" / relative, fill(read_text(path), names, path))
+            continue
+        fields, body = front_matter(path)
+        head, _ = head_of(fields, path)
+        more = "".join("%s: %s\n" % (key, fields[key]) for key in ("role", "tier", "brief", "reread") if key in fields)
         if reading and (fields.get("role") == "reader" or "When you read" in body):
             body = body.rstrip("\n") + "\n\n" + reading
         if building and fields.get("role") == "builder":
             body = body.rstrip("\n") + "\n\n" + building
         body = _included(src, body).replace("<!-- core -->", ROOT + "/core")
-        model = MODELS.get(fields["tier"])
-        if not model:
-            raise BuildError("%s: unknown tier %s" % (path, fields["tier"]))
-        head = {"name": fields["name"], "description": fill(fields["description"], names, path)}
-        write_text(out / "agents" / (fields["name"] + ".md"),
-                   _front(head, "model: %s\n" % model) + fill(body, names, path))
+        write_text(out / "domains" / relative, _front(head, more) + fill(body, names, path))
     return missing
 
 
@@ -140,8 +159,9 @@ def _on_this_tool(tool, names):
         "## On this tool",
         "",
         "- The steps are in `%s/core/`; paths below are relative to it, or to the run's own copy." % ROOT,
-        "- The kinds of project are in `%s/kinds/`." % ROOT,
+        "- The domains are in `%s/domains/`." % ROOT,
         "- `orch <command>` in the steps runs as `%s <command>`." % LAUNCH,
+        "- A role marked strong is sent with the model `%s`." % MODELS["strong"],
     ]
     for capability, entry in tool["capabilities"].items():
         line = "- %s: %s" % (capability, entry["how"])

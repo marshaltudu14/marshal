@@ -76,7 +76,7 @@ def make_package(case, names=NAMES):
     write(root, "NOTICE", "made-up notice\n")
     write(root, "src/core/router.md", ROUTER)
     write(root, "src/core/05-stages/first.md", "# First\r\n\r\nUse `{{package}}`.\r\n")
-    write(root, "src/kinds/toy/kind.json", '{"id": "toy"}\n')
+    write(root, "src/domains/toy/domain.json", '{"id": "toy"}\n')
     write(root, "src/engine/launch", "#!/bin/sh\necho {{package}}\n")
     write(root, "src/engine/__pycache__/x.pyc", "junk")
     write(root, "src/agents/README.md", "# Agents\n")

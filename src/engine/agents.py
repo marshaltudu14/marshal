@@ -18,10 +18,11 @@ def roles(base: Path) -> tuple[set, set]:
     except OSError:
         pass
     found = {"builder": set(), "reader": set()}
-    for path in [*base.glob("agents/*.md"), *base.glob("kinds/*/agents/*.md")]:
+    for path in [*base.glob("agents/*.md"), *base.glob("domains/*/roles/*.md")]:
         head = path.read_text(encoding="utf-8").replace("\r\n", "\n").split("\n---", 1)[0]
         name, role = (re.search(rf"^{key}:[ \t]*[\"']?([\w-]+)", head, re.M) for key in ("name", "role"))
-        if name and role and role.group(1) in found:
+        runner = path.parent.name == "agents" and name and name.group(1) in ("builder", "reader", "planner")
+        if name and role and role.group(1) in found and not runner:
             found[role.group(1)].add(name.group(1))
     return found["builder"], found["reader"]
 

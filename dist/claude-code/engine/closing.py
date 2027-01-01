@@ -1,12 +1,15 @@
 """A gate or a milestone closes only with its record and its page looks."""
 
+from __future__ import annotations
+
 import re
 from pathlib import Path
 
 from edits import written
+import study
 from facts import Facts
 from kinds import surfaces
-from layout import done_text, is_record, norm
+from layout import done_text, head, is_record, norm
 from lesson_files import folders
 from pointers import doc
 from shellwords import mask
@@ -80,7 +83,7 @@ def unlooked(folder: Path, milestone: str, facts: Facts) -> list[str]:
     says the page has no such surface. A page that waits for a later milestone only has to open, so it
     holds nothing.
     """
-    wanted = surfaces()
+    wanted = surfaces(tuple(re.findall(r"[a-z0-9-]+", head(folder / "feature.md", "domains"))))
     owed, columns = [], ["page", "web", "phone", "touched by", "waits for"]
     for line in facts.text(folder / "pages.md").split("\n"):
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
@@ -102,6 +105,19 @@ def unlooked(folder: Path, milestone: str, facts: Facts) -> list[str]:
     return owed
 
 
+def _study_owed(tool: str, call: dict, milestone: str, folder: Path | None, facts: Facts) -> str:
+    found = [folder] if folder else [d for d in facts.features() if any((d / "milestones").glob(f"*{milestone}.md"))]
+    for feature in found:
+        text = facts.board() + "".join(facts.text(p) for p in (feature / "milestones").glob(f"*{milestone}.md"))
+        if tool in ("Edit", "Write"):
+            path = Path(str(call.get("file_path") or ""))
+            text += "\n" + written(tool, call, facts.text(path))
+        why = study.owed(feature, milestone, text)
+        if why:
+            return f"{milestone} cannot close: {why}. Read {doc('05-stages/study.md')}"
+    return ""
+
+
 def close_refusal(tool: str, call: dict, cwd: str, facts: Facts) -> tuple[str, str]:
     """(why a gate or milestone may not be closed, a remark)."""
     ticks, closed = closing(tool, call, cwd, facts)
@@ -121,6 +137,9 @@ def close_refusal(tool: str, call: dict, cwd: str, facts: Facts) -> tuple[str, s
                 return (f"{ms}-{ident} is ticked while a review wave or a page look is owed: {owed[:120]}. "
                         f"Read {doc(MILESTONE)}"), ""
     for milestone, folder in closed:
+        why = _study_owed(tool, call, milestone, folder, facts)
+        if why:
+            return why, ""
         folders = [folder] if folder else [d for d in facts.features() if (d / "pages.md").is_file()]
         for f in folders:
             owed = unlooked(f, milestone, facts)

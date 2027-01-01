@@ -17,7 +17,7 @@ Every milestone walks the flows, roles and states **it** adds or changes, before
 deferred to a later one. The last milestone touching a surface also walks the finished surface. It is walked on
 every surface of the project's kinds, or with no screen on `use`: run it as its user does (the command with good
 and bad input, a small program that calls it, the game played), where "route" below reads as that act. Each
-kind's `checked` and `proofs` (`kind.json`) are owed here; the requirements are read in `requirements.md` in
+kind's `checked` and `proofs` (`domain.json`) are owed here; the requirements are read in `requirements.md` in
 full. Only a milestone with nothing reachable changed (no route, right, state, text or data) writes `QA: N/A —
 internal, reason`. In doubt it is walked.
 
@@ -25,7 +25,7 @@ internal, reason`. In doubt it is walked.
 
 1. Bring the app up and seed it ([`../03-surfaces/live-app-and-browser.md`](../03-surfaces/live-app-and-browser.md),
    [`step-6.5-seed.md`](step-6.5-seed.md)). Every route must open directly, by a role that exists.
-2. Walk it yourself, or give the whole walk, every surface, to one `qa-technical-validator`: never both, never
+2. Walk it yourself, or give the whole walk, every surface, to one walker: never both, never
    split by device. Its brief has the live addresses, a `ROLES` list with a sign-in per role (refused ones too), a
    `SEEDED STATE` list (which id reaches each state), the journeys of `role-flow.md`, the rulings for these
    screens, `DESIGN BAR: compare each screen with its siblings and judge it as a paying customer`, `COPY BAR: any
@@ -49,6 +49,8 @@ internal, reason`. In doubt it is walked.
    scratch folder until the unit is reviewed green.
 
 **Stop:** a question of intent: [`../00-core/rules/business-authority.md`](../00-core/rules/business-authority.md).
+
+Each name is a role, sent with its runner; send also what a further domain's roster lists for this step ([roster](../06-team/roster.md)).
 
 ## Done when
 

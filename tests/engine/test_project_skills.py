@@ -114,10 +114,12 @@ class Skills(Case):
 
 class Roles(Case):
     def test_builders_and_readers_come_from_the_agents_roles(self):
-        self.assertEqual({"backend-implementer", "frontend-builder", "test-engineer", "refactor-optimizer",
-                          "dead-code-cleaner"}, agents.BUILDERS)
-        self.assertEqual({"backend-reviewer", "frontend-reviewer", "ux-reviewer", "security-auditor",
-                          "business-validator", "pr-reviewer"}, agents.READERS)
+        # every domain role of that sort, and none of the three runners that take them on
+        self.assertLessEqual({"backend-implementer", "frontend-builder", "test-engineer", "refactor-optimizer",
+                              "dead-code-cleaner", "experiment-runner"}, agents.BUILDERS)
+        self.assertLessEqual({"backend-reviewer", "frontend-reviewer", "ux-reviewer", "security-auditor",
+                              "business-validator", "pr-reviewer", "methods-reviewer"}, agents.READERS)
+        self.assertFalse({"builder", "reader", "planner"} & (agents.BUILDERS | agents.READERS))
 
     def test_the_built_list_is_read(self):
         core = self.base / "core"
@@ -126,7 +128,7 @@ class Roles(Case):
         self.assertEqual(({"a"}, {"b"}), agents.roles(self.base))
 
     def test_an_unbuilt_tree_asks_the_agents(self):
-        for folder, name, role in (("agents", "one", "builder"), ("kinds/k/agents", "two", "reader"),
+        for folder, name, role in (("agents", "one", "builder"), ("domains/d/roles", "two", "reader"),
                                    ("agents", "three", "other")):
             path = self.base / folder / f"{name}.md"
             path.parent.mkdir(parents=True, exist_ok=True)

@@ -30,7 +30,7 @@
     "dist/codex/skills/{{command}}/SKILL.md : the one skill, from the core router",
     "dist/codex/agents/{{package}}-<agent>.toml : from src/agents; put in place by the installer",
     "dist/codex/hooks/hooks.json : from enforcement.hooks, with a Windows command",
-    "dist/codex/{core,kinds,engine,library}/ : copied, names filled in",
+    "dist/codex/{core,domains,engine,library}/ : copied, names filled in",
     "dist/codex/core/roles.json : builders and readers, from each agent's role"
   ],
   "install": "codex plugin marketplace add, then install the plugin; the installer adds the agents.",

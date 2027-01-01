@@ -28,7 +28,7 @@ class Texts(Case):
         for name in ("05-stages/step-0-ground.md", "05-stages/step-9-validate.md",
                      "05-stages/artifacts/00-overview.md"):
             self.says(name, "`use`")
-        walker = words(ROOT / "src" / "agents" / "qa-technical-validator.md")
+        walker = words(ROOT / "src" / "domains" / "software" / "roles" / "qa-technical-validator.md")
         self.has("the walker too", walker, "`use`")
         self.hasnt("never nothing to look at", walker, "N/A - no screen")
         self.finish()
@@ -72,8 +72,8 @@ class Texts(Case):
     def test_a_reader_gets_the_full_path_of_the_kind_rules(self):
         for path in sorted((ROOT / "src" / "agents").glob("*.md")):
             text = path.read_text(encoding="utf-8")
-            if "role: reader" in text and "kind.json" in text:
-                self.has(path.name, words(path), "<!-- core -->/../kinds/<id>/kind.json")
+            if "role: reader" in text and "domain.json" in text:
+                self.has(path.name, words(path), "<!-- core -->/../domains/<id>/domain.json")
         self.finish()
 
 

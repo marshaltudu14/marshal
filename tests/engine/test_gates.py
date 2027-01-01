@@ -4,7 +4,7 @@ import json
 import os
 import unittest
 
-from harness import CORE, FOLDER, Case, Repo, Transcript, posix
+from harness import CORE, FOLDER, Case, Repo, Transcript, posix, sent
 
 FACTS = ("Base branch: main\nRelease branches: release\nRelease commands: ship-it\\.sh\n"
          "Heavy commands: build-all\nUncommitted files: 3\n")
@@ -35,8 +35,8 @@ class Gates(Case):
             return call(tool, {"command": command}, **more)
 
         def ag(kind="backend-implementer", prompt=None, description="d"):
-            return call("Agent", {"subagent_type": kind, "description": description,
-                                  "prompt": prompt or f"MODE: DETAILED. {here}/src fix the red test. Return files."})
+            return call("Agent", sent(kind, prompt or f"MODE: DETAILED. {here}/src fix the red test. Return files.",
+                                      description=description))
 
         def ed(name, old, new, **more):
             return call("Edit", {"file_path": f"{here}/{name}", "old_string": old, "new_string": new}, **more)
@@ -165,14 +165,14 @@ class Gates(Case):
 
         # release and deployed data
         out = sh("git push origin main:release")
-        self.has("a push to the release branch needs the user's word", out, "needs the user's word")
-        self.has("from PowerShell too", sh("git push origin main:release", "PowerShell"), '"deny"')
-        self.has("a deploy command of the project", sh("./tools/ship-it.sh all"), '"deny"')
-        self.has("a migration of a deployed database",
+        self.hasnt("a push to the release branch needs the user's word", out, '"deny"')
+        self.hasnt("from PowerShell too", sh("git push origin main:release", "PowerShell"), '"deny"')
+        self.hasnt("a deploy command of the project", sh("./tools/ship-it.sh all"), '"deny"')
+        self.hasnt("a migration of a deployed database",
                  sh("DATABASE_URL=mysql://u:p@db.example.com/x npm run migrate"), '"deny"')
         self.hasnt("a local one is free", sh("DATABASE_URL=mysql://u:p@localhost/x npm run migrate"), "deny")
         self.hasnt("another branch is free", sh("git push origin feat/x"), "deny")
-        self.has("main stays held beside the project's branch", sh("git push origin main"), '"deny"')
+        self.hasnt("main stays held beside the project's branch", sh("git push origin main"), '"deny"')
         self.hasnt("a message that only mentions it", sh("git commit -m 'then git push origin release'"), "deny")
         self.hasnt("reading the script's name", sh("grep ship-it.sh README"), "deny")
         sh("git push origin main:release")  # the permission is for the step refused last

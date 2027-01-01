@@ -20,7 +20,7 @@ part-of: orchestrate
    ([`step-11-targeted-tests.md`](step-11-targeted-tests.md)).
 5. Mend by cause; small faults yourself, larger ones back to their author; rerun only what was red.
 6. **The look** ([`step-9-validate.md`](step-9-validate.md)): one pair of eyes, by default one
-   `qa-technical-validator`, each page on every device side by side, then the next. You read its pictures of new
+   walker, each page on every device side by side, then the next. You read its pictures of new
    pages. Take the servers and the device by message first. Keep one picture of each page, on every surface and
    size, light and dark, in the scratch folder for the business readers.
 7. Mend what it found, looking again only at what code cannot prove.

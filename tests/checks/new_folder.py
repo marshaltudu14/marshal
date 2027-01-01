@@ -1,4 +1,4 @@
-"""New folder: a made-up kind (with its own agent and skill) and tool, added to a copy, build with
+"""New folder: a made-up kind (a made-up domain with its role, a skill) and tool, added to a copy, build with
 no other change."""
 
 import json
@@ -22,21 +22,22 @@ GENERATOR = (
 
 
 SKILL_ID = "made-up-zz-skill"
-AGENT_ID = "made-up-zz-builder"
-AGENT = ("---\nname: %s\ndescription: Made up.\nrole: builder\ntier: default\n"
-         "title: made-up builder\nstage: develop\n---\n\nMade up.\n" % AGENT_ID)
+ROLE_ID = "made-up-zz-planner"
+ROLE = ("---\nname: %s\ndescription: Made up. Not test-engineer.\nrole: other\ntier: default\n"
+        "title: made-up planner\nstage: plan\n---\n\nMade up.\n" % ROLE_ID)
 SKILL = ("---\nname: %s\ndescription: Made up.\nlicense: Apache-2.0\nmetadata:\n"
-         "  agents: %s\n---\n\nMade up.\n" % (SKILL_ID, AGENT_ID))
+         "  agents: %s\n---\n\nMade up.\n" % (SKILL_ID, ROLE_ID))
 
 
 def made_up_kinds():
-    """One kind with no screen, and one with a surface no other kind has."""
+    """One kind with no screen and a role of its own, and one with a surface no other kind has."""
     return [{
-        "$schema": "../../../schema/kind.schema.json", "id": name, "title": "Made-up " + name,
-        "summary": "A made-up kind.", "signs": [{"file": "*.zz"}], "checked": [], "readers": [],
+        "$schema": "../../../schema/domain.schema.json", "id": name, "title": "Made-up " + name,
+        "applies": "A made-up kind.", "signs": [{"file": "*.zz"}], "checked": [], "readers": [], "team": team,
         "proofs": [], "surfaces": surfaces, "fallsAway": [], "questions": [], "standards": [],
         "skills": [SKILL_ID],
-    } for name, surfaces in ((ID, []), (OWN_ID, [SURFACE]))]
+    } for name, surfaces, team in ((ID, [], [{"agent": ROLE_ID, "step": "3", "when": "Made up."}]),
+                                   (OWN_ID, [SURFACE], []))]
 
 
 def _add(root):
@@ -51,9 +52,9 @@ def _add(root):
         "outputs": [], "install": "x", "update": "x", "forbiddenInCore": [], "sources": [],
         "notVerified": [],
     }
-    folders = [(root / "src" / "kinds" / kind["id"], {"kind.json": json.dumps(kind)})
+    folders = [(root / "src" / "domains" / kind["id"], {"domain.json": json.dumps(kind)})
                for kind in made_up_kinds()]
-    folders.append((root / "src" / "kinds" / ID / "agents", {AGENT_ID + ".md": AGENT}))
+    folders.append((root / "src" / "domains" / ID / "roles", {ROLE_ID + ".md": ROLE}))
     folders.append((root / "src" / "library" / SKILL_ID, {"SKILL.md": SKILL}))
     folders.append((root / "src" / "tools" / ID,
                     {"tool.json": json.dumps(tool), "generate.py": GENERATOR}))
@@ -89,13 +90,14 @@ def run(root):
             raise NotThere("no other tool builds yet")
         for other in others:
             for kind in (ID, OWN_ID):
-                if not (other / "kinds" / kind / "kind.json").is_file():
+                if not (other / "domains" / kind / "domain.json").is_file():
                     found.append("dist/%s does not carry the made-up kind %s" % (other.name, kind))
             if not (other / "library" / SKILL_ID / "SKILL.md").is_file():
                 found.append("dist/%s does not carry the made-up skill" % other.name)
-            listed = other / "core" / "roles.json"
-            if not listed.is_file() or AGENT_ID not in json.loads(listed.read_text("utf-8"))["builders"]:
-                found.append("dist/%s does not count the made-up kind's builder" % other.name)
+            if not (other / "domains" / ID / "roles" / (ROLE_ID + ".md")).is_file():
+                found.append("dist/%s does not carry the made-up domain's role" % other.name)
+            if (other / "agents" / (ROLE_ID + ".md")).exists():
+                found.append("dist/%s registers a domain's role as an agent" % other.name)
         if report.missing:
             found += [line for line in report.missing if line.startswith(ID)]
         return found
