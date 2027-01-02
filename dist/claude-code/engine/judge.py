@@ -15,7 +15,7 @@ from release import release_act, release_target
 from releasing import release_rule
 from remarks import remarks
 from resetrules import step_owed, unread
-from script_edits import MANY_FILES, script_edits
+from script_edits import MANY_FILES, editable, script_edits
 from sessions import session_path
 from shellwords import changes_repository, git_calls
 from sizes import size_rule
@@ -37,8 +37,10 @@ def judge(payload: dict, state: dict, facts: Facts, said: dict) -> tuple[str, st
 
     if command:
         named = script_edits(command, cwd, facts)
-        if 0 < len(named) < MANY_FILES:
-            shown = ", ".join(os.path.basename(p) for p in named[:4])
+        held = [p for p in named if editable(p)] if len(named) < MANY_FILES else []
+        if held:
+            names = [os.path.basename(p) for p in held]
+            shown = ", ".join(p if names.count(n) > 1 else n for p, n in zip(held[:4], names))
             return "script-edit", (f"This changes {shown} by script, and a script is for one same change across "
                                    f"{MANY_FILES} files or more. Read {doc(ENFORCEMENT)}"), []
     full, sized = size_rule(tool, call, facts)
