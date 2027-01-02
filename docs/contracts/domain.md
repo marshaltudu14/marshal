@@ -10,10 +10,10 @@ A domain is one folder, `src/domains/<id>/`, self-contained. Adding it changes n
 | `review/`, `steps/` | pages the domain adds to a review wave or a step; `orch roster` lists them |
 | `shared/` | text its roles bring in with an include line |
 
-A role is never registered, so it costs a session nothing. Only three agents are: `builder`, `reader` and
-`planner`, one per value of `role`. The lead reads `orch roster <id>` and sends a runner whose brief starts
-`ROLE: <id>/<name>`; the runner reads its role with `orch role <id>/<name>`. The gates know it by the role's name,
-so a role's name is unique over all domains. The core and the engine name no domain and no role. `default: true` takes a domain
+Every role is an agent of its own, registered under the role's name, so a role's name is unique over all domains.
+A tool's build puts them where that tool looks for agents; `role: reader` takes the editing tools away. Every
+session lists every agent, and each description takes context in it: the check caps all of them together. The lead
+reads `orch roster <id>` and sends the agent it names. The core and the engine name no domain and no role. `default: true` takes a domain
 on every feature, and its `wave` names the readers every green wave names. A role with `reread: yes` may read the
 same change again. A domain ships no code: a new kind of hold is an engine change.
 

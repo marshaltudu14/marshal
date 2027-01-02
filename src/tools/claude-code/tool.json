@@ -28,7 +28,7 @@
     ".claude-plugin/marketplace.json : marketplace list at the repository root, pointing to dist/claude-code",
     "dist/claude-code/.claude-plugin/plugin.json : manifest with the released version",
     "dist/claude-code/skills/{{command}}/SKILL.md : the one command and skill, from the core router",
-    "dist/claude-code/agents/<agent>.md : from src/agents",
+    "dist/claude-code/agents/<agent>.md : one per role of src/domains, and per file of src/agents",
     "dist/claude-code/hooks/hooks.json : from enforcement.hooks, each starting the launcher with shell bash",
     "dist/claude-code/{core,domains,engine,library}/ : copied, names filled in",
     "dist/claude-code/{LICENSE,NOTICE} : copied from the repository root",
@@ -43,10 +43,11 @@
     "https://code.claude.com/docs/en/plugins/loading",
     "https://code.claude.com/docs/en/hooks",
     "https://code.claude.com/docs/en/sub-agents",
-    "https://code.claude.com/docs/en/commands"
+    "https://code.claude.com/docs/en/commands",
+    "https://code.claude.com/docs/en/plugins/components"
   ],
   "notVerified": [
-    "Nothing was tried with this package.",
+    "No session was run with this package: that its agents are listed and can be sent is from the documentation.",
     "Whether a short command name can clash with a bundled skill.",
     "Two projects on one computer are expected to run the same installed version."
   ]

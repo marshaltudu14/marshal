@@ -3,7 +3,7 @@
 import re
 
 from agents import bare
-from domains import find, head, taken
+from domains import find, head
 from facts import Facts
 
 DEFAULT_UNCOMMITTED = 60
@@ -17,7 +17,7 @@ _MENDING = re.compile(r"\b(fix(es|ing)?|mend\w*|repair\w*|bug\w*|fault\w*|findin
 def needs_brief(call: dict) -> bool:
     """A builder sent to make something that names no decision and mends nothing."""
     prompt = str(call.get("prompt") or "")
-    role = taken(call) or find(bare(call.get("subagent_type")))  # a role named outright is held too
+    role = find(bare(call.get("subagent_type")))
     return (bool(role) and head(role, "brief") == "required"
             and not _DECIDED.search(prompt)
             and not _MENDING.search(f"{call.get('description', '')}\n{prompt[:2500]}"))

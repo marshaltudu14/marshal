@@ -1,5 +1,4 @@
-"""The domains of the package and their roles. No role is a registered agent: one of three runners takes it on,
-and the first line of its brief, `ROLE: <domain>/<name>`, says which. The gates then know it by that name."""
+"""The domains of the package and their roles. Each role is an agent of its own, named `<package>:<role>`."""
 
 from __future__ import annotations
 
@@ -9,18 +8,7 @@ import re
 from names import PACKAGE
 from package import root
 
-# runner -> the sort of role it may take on; the tool holds a runner's limits
-RUNNERS = {"builder": "builder", "reader": "reader", "planner": "other"}
-_LINE = re.compile(r"\A\s*ROLE:[ \t]*([a-z0-9-]+)/([a-z0-9-]+)[ \t]*\r?$", re.M)
-
-
-def runner(call: dict) -> str:
-    """The runner a dispatch names, "" for any other agent. Only this package's own counts."""
-    sent = str(call.get("subagent_type") or "").strip().lower()
-    for prefix in (f"{PACKAGE}:", f"{PACKAGE}-"):
-        if sent.startswith(prefix) and sent[len(prefix):] in RUNNERS:
-            return sent[len(prefix):]
-    return ""
+_OLD_LINE = re.compile(r"\A\s*ROLE:[ \t]*([a-z0-9-]+)/([a-z0-9-]+)[ \t]*\r?$", re.M)
 
 
 def head(path, key: str) -> str:
@@ -39,32 +27,15 @@ def find(ref: str):
     return found[0] if found else None
 
 
-def taken(call: dict):
-    """The role file a runner is sent with, else None."""
-    found = _LINE.match(str(call.get("prompt") or "")) if runner(call) else None
-    return find("/".join(found.groups())) if found else None
-
-
 def role_of(call: dict) -> str:
-    """The name of the role a runner is sent with, "" when there is none."""
-    path = taken(call)
-    return path.stem if path else ""
-
-
-def refusal(call: dict) -> str:
-    """Why a runner may not be sent like this, "" when it may."""
-    sent = runner(call)
-    if not sent:
+    """The role in a dispatch an earlier version made: a general agent of this package, with the role named in
+    the first line of its brief. A session of an open run holds such calls. "" for any other."""
+    sent = str(call.get("subagent_type") or "").strip().lower()
+    if sent not in {f"{PACKAGE}{sign}{general}" for sign in ":-" for general in ("builder", "reader", "planner")}:
         return ""
-    path = taken(call)
-    if not path:
-        return (f"The {sent} takes on a role: the brief's first line is 'ROLE: <domain>/<name>', "
-                f"a role of that domain's roster.")
-    wanted = head(path, "role")
-    if wanted != RUNNERS[sent]:
-        right = next(r for r, sort in RUNNERS.items() if sort == wanted)
-        return f"The role {path.stem} is sent with the {right}, which holds what it may do."
-    return ""
+    found = _OLD_LINE.match(str(call.get("prompt") or ""))
+    path = find("/".join(found.groups())) if found else None
+    return path.stem if path else ""
 
 
 def manifest(domain: str) -> dict:
@@ -95,10 +66,9 @@ def roster(domain: str) -> str:
     found = manifest(domain)
     if not found:
         return ""
-    sends = {sort: name for name, sort in RUNNERS.items()}
-    lines = [f"# {domain}: {found.get('applies', '')}", "", "| Role | Runner | Tier | When to send |", "|---|---|---|---|"]
+    lines = [f"# {domain}: {found.get('applies', '')}", "", "| Role | Agent | Tier | When to send |", "|---|---|---|---|"]
     for path in sorted((root() / "domains" / domain / "roles").glob("*.md")):
-        lines.append(f"| {path.stem} | {sends.get(head(path, 'role'), '?')} | {head(path, 'tier')} "
+        lines.append(f"| {path.stem} | {PACKAGE}:{path.stem} | {head(path, 'tier')} "
                      f"| {head(path, 'description')} |")
     steps: dict = {}
     for row in found.get("team", []):

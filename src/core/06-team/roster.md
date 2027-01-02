@@ -11,12 +11,11 @@ part-of: orchestrate
 > **Read when:** you need an agent, or a question or directive landed.
 
 The steps name **duties**. Which **role** holds each is in the roster of the domain: `orch domains` lists the
-domains, `orch roster <domain>` prints each role, its runner, tier and step, the duties it holds and the pages
+domains, `orch roster <domain>` prints each role, its agent, tier and step, the duties it holds and the pages
 the domain adds to a step. Take every domain the requirement or the project calls for.
 
-A role is not an agent. Send it with its runner, `builder`, `reader` or `planner` (the package's name may stand
-in front), the brief's first line `ROLE: <domain>/<name>`. A role marked strong goes with the tool's stronger
-model where it lets you. The hook refuses a runner without a known role, or a role on the wrong runner. A brief
+Each role is an agent of its own, named as the roster's Agent column says, with its own model and limits. Never
+send a general agent in its place. A brief
 names the skills the role is to read (`orch skills --agent <name>`). At each step send what the rosters list for
 it, those whose condition holds, in order.
 

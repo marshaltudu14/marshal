@@ -114,7 +114,7 @@ class Skills(Case):
 
 class Roles(Case):
     def test_builders_and_readers_come_from_the_agents_roles(self):
-        # every domain role of that sort, and none of the three runners that take them on
+        # every domain role of that sort, and no general agent
         self.assertLessEqual({"backend-implementer", "frontend-builder", "test-engineer", "refactor-optimizer",
                               "dead-code-cleaner", "experiment-runner"}, agents.BUILDERS)
         self.assertLessEqual({"backend-reviewer", "frontend-reviewer", "ux-reviewer", "security-auditor",

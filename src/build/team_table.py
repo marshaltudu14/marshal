@@ -3,7 +3,7 @@
 import re
 from pathlib import Path
 
-from common import RUNNERS, BuildError, agents, front_matter, load_json
+from common import BuildError, agents, front_matter, load_json
 
 START = "<!-- team table: generated from src/agents, do not edit -->\n"
 END = "<!-- end of team table -->"
@@ -52,7 +52,7 @@ def render(src, readme=""):
     """The table. Within a step the titles keep the order the readme shows now, so that a
     maintainer can put them in the order a reader expects; a new one goes last."""
     team = {stage: [] for _, stages, _ in STEPS for stage in stages}
-    registered = [(path, fields) for path, fields, _ in agents(src) if fields["name"] not in RUNNERS]
+    registered = [(path, fields) for path, fields, _ in agents(src)]
     for path, fields in registered + _roles(Path(src) / "domains" / MAIN):
         if fields["stage"] not in team:
             raise BuildError("%s: unknown stage %s" % (path, fields["stage"]))

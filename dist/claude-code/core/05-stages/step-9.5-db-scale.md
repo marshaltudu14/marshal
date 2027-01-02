@@ -19,7 +19,7 @@ the page returned, not with the table. Measured, never argued.
 Each domain taken says how its data is grown and what fails: `orch roster <domain>` lists its scale pages. Read
 them and follow them. A domain without one owes nothing here.
 
-Each name is a role, sent with its runner; send also what a further domain's roster lists for this step ([roster](../06-team/roster.md)).
+Each name is a role, sent as its own agent; send also what a further domain's roster lists for this step ([roster](../06-team/roster.md)).
 
 ## Done when
 

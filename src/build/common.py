@@ -106,12 +106,9 @@ def agent_files(src):
 
 
 def role_files(src):
-    """The roles of the domains: taken on by a runner, never registered as agents."""
+    """The roles of the domains: each is an agent of its own."""
     return sorted(Path(src).glob("domains/*/roles/*.md"))
 
-
-# The only agents of the package: each takes on a role of a domain.
-RUNNERS = ("builder", "reader", "planner")
 
 ROLES = ("builder", "reader", "other")
 
@@ -128,7 +125,7 @@ def roles(src):
         role = fields.get("role")
         if role and role not in ROLES:
             raise BuildError("%s: unknown role %s" % (path, role))
-        if role in ("builder", "reader") and fields["name"] not in RUNNERS:
+        if role in ("builder", "reader"):
             found[role + "s"].append(fields["name"])
     return found
 

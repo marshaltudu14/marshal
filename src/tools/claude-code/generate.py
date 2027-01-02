@@ -1,7 +1,9 @@
 """The Claude Code package: plugin manifest, marketplace list, one skill, agents and hooks.
 
 Sources, read 2026-12-28, all under https://code.claude.com/docs/en/ :
-skills, plugins-reference, plugins/create-marketplace, plugins/marketplace-reference, hooks, sub-agents.
+skills, plugins-reference, plugins/create-marketplace, plugins/marketplace-reference, hooks, sub-agents,
+and read 2027-01-02: plugins/manifest-reference, plugins/components, sub-agents (a subfolder of agents/ becomes
+part of a plugin agent's name, so agents/ is flat).
 """
 
 import json
@@ -78,12 +80,12 @@ def generate(src, names, tool, out_root):
             raise BuildError("%s: unknown tier %s" % (path, fields["tier"]))
         return {"name": fields["name"], "description": fill(fields["description"], names, path)}, model
 
-    # a runner carries only how to take a role on: the role carries the rest
+    sent = _shared(src, "sent.md")
+    # an agent of no domain
     for path, fields, body in agents(src):
         head, model = head_of(fields, path)
-        limits = "".join("%s: %s\n" % (key, fields[key]) for key in ("disallowedTools",) if key in fields)
         write_text(out / "agents" / (fields["name"] + ".md"),
-                   _front(head, "model: %s\n%s" % (model, limits))
+                   _front(head, "model: %s\n" % model)
                    + fill(body.replace("<!-- core -->", ROOT + "/core"), names, path))
     roles_of = set(role_files(src))
     for path in source_files(src / "domains") if (src / "domains").is_dir() else []:
@@ -94,14 +96,22 @@ def generate(src, names, tool, out_root):
             write_text(out / "domains" / relative, fill(read_text(path), names, path))
             continue
         fields, body = front_matter(path)
-        head, _ = head_of(fields, path)
+        head, model = head_of(fields, path)
         more = "".join("%s: %s\n" % (key, fields[key]) for key in ("role", "tier", "brief", "reread") if key in fields)
         if reading and (fields.get("role") == "reader" or "When you read" in body):
             body = body.rstrip("\n") + "\n\n" + reading
         if building and fields.get("role") == "builder":
             body = body.rstrip("\n") + "\n\n" + building
-        body = _included(src, body).replace("<!-- core -->", ROOT + "/core")
-        write_text(out / "domains" / relative, _front(head, more) + fill(body, names, path))
+        body = _included(src, body)
+        write_text(out / "domains" / relative,
+                   _front(head, more) + fill(body.replace("<!-- core -->", ROOT + "/core"), names, path))
+        # The same role as an agent of its own. A reader edits nothing: the tool holds that.
+        limits = "disallowedTools: Edit, NotebookEdit\n" if fields.get("role") == "reader" else ""
+        if sent:
+            body = body.rstrip("\n") + "\n\n" + sent.replace("<agent>", fields["name"])
+        write_text(out / "agents" / (fields["name"] + ".md"),
+                   _front(head, "model: %s\n%s" % (model, limits))
+                   + fill(body.replace("<!-- core -->", ROOT + "/core"), names, path))
     return missing
 
 
@@ -161,7 +171,7 @@ def _on_this_tool(tool, names):
         "- The steps are in `%s/core/`; paths below are relative to it, or to the run's own copy." % ROOT,
         "- The domains are in `%s/domains/`." % ROOT,
         "- `orch <command>` in the steps runs as `%s <command>`." % LAUNCH,
-        "- A role marked strong is sent with the model `%s`." % MODELS["strong"],
+        "- A role is the agent `{{package}}:<name>` and carries its own model and limits.",
     ]
     for capability, entry in tool["capabilities"].items():
         line = "- %s: %s" % (capability, entry["how"])

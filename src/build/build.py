@@ -17,7 +17,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import team_table  # noqa: E402
-from common import BuildError, agent_files, fill, load_json, load_names, read_text  # noqa: E402
+from common import BuildError, agent_files, fill, load_json, load_names, read_text, role_files  # noqa: E402
 
 
 class Report:
@@ -80,7 +80,7 @@ def _check_outputs(staging, tools, names):
 
 
 def _readme(root, src, report):
-    if not agent_files(src):
+    if not agent_files(src) and not role_files(src):
         report.missing.append("src/agents: no agent, so the README team table is left as it is")
         return None
     readme = read_text(root / "README.md")

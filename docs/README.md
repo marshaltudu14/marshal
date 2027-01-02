@@ -20,8 +20,8 @@ For people changing the package.
 |---|---|
 | `name.json` | every name |
 | `src/core/` | the steps, naming no tool or kind; reading limits |
-| `src/agents/` | the three runners |
-| `src/domains/<id>/` | the domains and their roles |
+| `src/agents/` | the parts added to agents |
+| `src/domains/<id>/` | the domains and their roles, each an agent |
 | `src/engine/` | the helper program and hooks |
 | `src/tools/<id>/` | the coding tools |
 | `src/library/` | the shipped skills |

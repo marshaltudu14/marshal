@@ -9,7 +9,7 @@ argument-hint: "[quick|detailed|auto] <feature, change or bug, however rough>"
 - The steps are in `${CLAUDE_PLUGIN_ROOT}/core/`; paths below are relative to it, or to the run's own copy.
 - The domains are in `${CLAUDE_PLUGIN_ROOT}/domains/`.
 - `orch <command>` in the steps runs as `sh "${CLAUDE_PLUGIN_ROOT}/engine/launch" <command>`.
-- A role marked strong is sent with the model `opus`.
+- A role is the agent `marshal:<name>` and carries its own model and limits.
 - read: The Read tool, or a shell command that prints the file.
 - edit: The Write and Edit tools.
 - run: The Bash tool, or PowerShell on Windows.
