@@ -8,7 +8,7 @@ from pathlib import Path
 
 import kinds
 from layout import run_dir, run_features
-from names import FOLDER, RENEW, TITLE
+from names import FOLDER, PACKAGE, RENEW, TITLE
 from package import manifest, root
 from project import values
 from repo import root as coord
@@ -120,10 +120,19 @@ def kept_note(run: Path, kept: str, version: str) -> str:
     """Said while a run keeps another version than the installed one."""
     said = (f"{TITLE}: this run keeps version {kept}; the installed one is {version}. Agent definitions "
             f"follow the installed version after a restart.")
-    if (run / "pinned").is_dir() and not (run / "pinned" / "domains").is_dir():
-        return said + (f" This run's steps send agents that the installed version no longer has: before going "
-                       f"on, type `git {RENEW}` in your own terminal, then restart the session.")
+    if _sends_general_agents(run / "pinned"):
+        return said + (f" This run's steps send agents that the installed version no longer has (builder, reader, "
+                       f"planner): send each role's own agent, `{PACKAGE}:<role>`, with no ROLE line. To update "
+                       f"this run's steps too, type `git {RENEW}` in your own terminal, then restart the session.")
     return said + f" To give the run the installed version, type `git {RENEW}` in your own terminal."
+
+
+def _sends_general_agents(pinned: Path) -> bool:
+    """Is the run's copy from a version that sent each role with one of three general agents?"""
+    try:
+        return bool(re.search(r"^RUNNERS =", (pinned / "engine" / "domains.py").read_text(encoding="utf-8"), re.M))
+    except OSError:
+        return False
 
 
 def start(home: Path, oid: str) -> list[str]:

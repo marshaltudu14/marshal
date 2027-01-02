@@ -38,7 +38,7 @@ part-of: orchestrate
 5. A case with money, limits, stock, capacity or rights that meet each other over time is lived through before
    anything of it is built: [`simulate.md`](simulate.md).
 
-Each name is a role, sent with its runner; send also what a further domain's roster lists for this step ([roster](../06-team/roster.md)).
+Each name is a role, sent as its own agent; send also what a further domain's roster lists for this step ([roster](../06-team/roster.md)).
 
 ## Done when
 

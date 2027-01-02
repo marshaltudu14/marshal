@@ -61,6 +61,11 @@ flowchart LR
 
 The lead sends every agent and checks every report. Agents stacked in one stage can work side by side.
 
+Each specialist is an agent of its own, such as `marshal:backend-implementer`, with its own instructions, model
+and limits; a reviewer is sent without the Edit and NotebookEdit tools, and can still write its report with Write
+or a shell. One plugin holds them all, grouped by domain in the source, and every session lists all of them, so any project can use any domain. Their one-line descriptions
+take a little of each session's context: about 2,500 tokens for the 48 there are now.
+
 ## The whole run
 
 ```mermaid
@@ -116,6 +121,9 @@ In a terminal, then restart your session:
 claude plugin marketplace update marshal
 claude plugin update marshal@marshal
 ```
+
+From 0.3, the agents `builder`, `reader` and `planner` are gone and each role is an agent of its own. An open run
+keeps its checks, and they know the new agents; its steps still name the old three until you renew it.
 
 An open run keeps the checks it started with until you renew it (below). If the lead says its run lost its checks (a run an earlier version closed while still in use), tell it:
 "start this run again", and it restores them.

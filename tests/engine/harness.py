@@ -43,18 +43,10 @@ def _remove(function, path, _):
     function(path)
 
 
-def sort_of(name: str) -> str:
-    found = domains.find(name)
-    return {v: k for k, v in domains.RUNNERS.items()}[domains.head(found, "role")] if found else ""
-
-
 def sent(name: str, prompt: str, **more) -> dict:
-    """A dispatch as a lead makes it: a role goes with its runner, any other agent by its own name."""
-    found = domains.find(name)
-    if not found:
-        return {"subagent_type": name, "prompt": prompt, **more}
-    return {"subagent_type": f"{PACKAGE}:{sort_of(name)}",
-            "prompt": f"ROLE: {found.parent.parent.name}/{name}\n{prompt}", **more}
+    """A dispatch as a lead makes it: a role is its own agent of the package, any other goes by its own name."""
+    agent = f"{PACKAGE}:{name}" if domains.find(name) else name
+    return {"subagent_type": agent, "prompt": prompt, **more}
 
 
 class Repo:

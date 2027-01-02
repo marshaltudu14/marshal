@@ -96,8 +96,8 @@ def run(root):
                 found.append("dist/%s does not carry the made-up skill" % other.name)
             if not (other / "domains" / ID / "roles" / (ROLE_ID + ".md")).is_file():
                 found.append("dist/%s does not carry the made-up domain's role" % other.name)
-            if (other / "agents" / (ROLE_ID + ".md")).exists():
-                found.append("dist/%s registers a domain's role as an agent" % other.name)
+            if not (other / "agents" / (ROLE_ID + ".md")).is_file():
+                found.append("dist/%s does not register the made-up domain's role as an agent" % other.name)
         if report.missing:
             found += [line for line in report.missing if line.startswith(ID)]
         return found

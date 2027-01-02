@@ -64,7 +64,10 @@ class BuildTest(unittest.TestCase):
         self.assertIn("You do maker work.", maker)
         self.assertIn("model: opus", read(root, DIST + "agents/judge.md"))
         self.assertTrue((root / DIST / "domains/toy/roles/painter.md").is_file())
-        self.assertFalse((root / DIST / "agents/painter.md").exists())
+        painter = read(root, DIST + "agents/painter.md")  # a domain's role is an agent of its own
+        self.assertIn('name: "painter"', painter)
+        self.assertIn("You do painter work.", painter)
+        self.assertNotIn("stage", painter)
         self.assertFalse((root / DIST / "agents/README.md").exists())
 
     def test_two_agents_of_one_name_fail(self):

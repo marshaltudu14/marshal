@@ -15,7 +15,7 @@ sys.dont_write_bytecode = True
 
 HOOKS = ("guard", "stopcheck", "after-reset")
 INSTALLED_ONLY = ("init", "install", "session-start", "renew-pins")
-# The runners read roles with these; a copy made before there were domains cannot answer them.
+# Roles and rosters are read with these; a copy made before there were domains cannot answer them.
 OF_DOMAINS = ("role", "roster", "domains")
 
 

@@ -29,7 +29,7 @@ part-of: orchestrate
 
 The green wave is held by the hook on `gh pr create` and `gh pr merge` only; the rest, nobody but you.
 
-Each name is a role, sent with its runner; send also what a further domain's roster lists for this step ([roster](../06-team/roster.md)).
+Each name is a role, sent as its own agent; send also what a further domain's roster lists for this step ([roster](../06-team/roster.md)).
 
 ## Done when
 

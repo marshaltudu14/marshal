@@ -71,7 +71,7 @@ def parser() -> argparse.ArgumentParser:
     sp.add_argument("--private", action="store_true")
     sp.add_argument("--separate", action="store_true")
 
-    command("role", domains.cmd_role, "one domain role, for the runner that takes it on").add_argument("name")
+    command("role", domains.cmd_role, "print one domain role").add_argument("name")
     command("roster", domains.cmd_roster, "the roles of domains and when to send them").add_argument(
         "domains", nargs="+")
 
