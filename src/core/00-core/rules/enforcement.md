@@ -30,7 +30,7 @@ typed. It is **not tamper-proof**.
 | `lesson` | a command or a write that a project's hook lesson names | the user's word |
 | `study` | a second scoring of a study's sealed set, a run past its budget, naming the sealed path, `met` before the judge reported, closing or a pull request without a result that counts ([`study.md`](../../05-stages/study.md)) | the study is settled, or the user's word |
 | `helper-git` | an agent changing this repository (commit, stash, switch, reset, push and the like) | never; you do it |
-| `script-edit` | an inline script, `sed -i` or a redirect that rewrites fewer than ten existing files of the repository, by you or an agent | never; read, then edit or write |
+| `script-edit` | an inline script, `sed -i` or a redirect that rewrites fewer than ten existing files of the repository, by you or an agent; a file the editor tools cannot take (a NUL byte) is free | never; read, then edit or write |
 | `brief` | a builder that carries no brief, names no decision and mends nothing; a brief without example or `BECAUSE` | the prompt says which |
 
 ## What the review gate reads
@@ -50,7 +50,8 @@ A refusal names what was refused and the file that covers it; what to do stands 
 - `close`: write the owed record first (milestone file, Board, `pages.md`), then tick. A feature the user
   drops gets `dropped: <their words, date>` in the head of `feature.md`, in the edit that closes it. A
   record of a feature that owes work is changed with Edit or Write, never a shell command.
-- `script-edit`: read, then edit or write. A script is for one same change across ten files or more.
+- `script-edit`: read, then edit or write. A script is for one same change across ten files or more,
+  or for a file with a NUL byte, which the editor tools cannot take.
 - `helper-git`: the agent leaves the files as they are and reports what is to be committed or undone.
 - `own-files`: leave the file as it is. The checks end when the user asks to leave the run or it is closed.
 - A call that could not be checked: run it again. Refused again, ask the user to run it in their own

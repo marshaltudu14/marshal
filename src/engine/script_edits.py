@@ -37,13 +37,13 @@ def script_edits(command: str, cwd: str, facts: Facts) -> list[str]:
             if os.path.isfile(path) and not facts.in_trees(path) and os.path.getsize(path) < 400_000:
                 texts.append(Path(path).read_text(encoding="utf-8", errors="replace"))
                 break
-    found: list[str] = []
+    found: dict[str, str] = {}  # one entry per file, however its folder is written
 
     def add(names, folders):
         for name in names:
             for path in _places(name, folders):
-                if path not in found and os.path.isfile(path) and facts.in_trees(path):
-                    found.append(path)
+                if os.path.isfile(path) and facts.in_trees(path):
+                    found.setdefault(os.path.normcase(os.path.realpath(path)), path)
 
     for text in dict.fromkeys(texts):
         folders = bases + [d for d in LITERAL.findall(text) if d.endswith("/")][:12]
@@ -68,7 +68,16 @@ def script_edits(command: str, cwd: str, facts: Facts) -> list[str]:
         words = [t for w in re.findall(r"\$\{?\w+\}?[^\s;&|\"']*", part) for t in expand(w, values)]
         unknown = any(t.startswith(UNKNOWN) for t in words)
         add(_PATHLIKE.findall(command if unknown else part) + words, bases)
-    return found
+    return list(found.values())
+
+
+def editable(path: str) -> bool:
+    """Can the editor tools take this file? Not one with a NUL byte, unless its mark says UTF-16."""
+    try:
+        data = Path(path).read_bytes()
+    except OSError:
+        return True
+    return data.startswith((b"\xff\xfe", b"\xfe\xff")) or b"\0" not in data
 
 
 def _places(name: str, folders: list[str]) -> list[str]:
