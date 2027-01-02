@@ -122,8 +122,8 @@ def kept_note(run: Path, kept: str, version: str) -> str:
             f"follow the installed version after a restart.")
     if _sends_general_agents(run / "pinned"):
         return said + (f" This run's steps send agents that the installed version no longer has (builder, reader, "
-                       f"planner): send each role's own agent, `{PACKAGE}:<role>`, with no ROLE line. For steps "
-                       f"that say so, type `git {RENEW}` in your own terminal, then restart the session.")
+                       f"planner): send each role's own agent, `{PACKAGE}:<role>`, with no ROLE line. To update "
+                       f"this run's steps too, type `git {RENEW}` in your own terminal, then restart the session.")
     return said + f" To give the run the installed version, type `git {RENEW}` in your own terminal."
 
 

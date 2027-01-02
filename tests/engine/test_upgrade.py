@@ -72,6 +72,7 @@ class Upgrade(Case):
         out = self.started(boot)
         self.hasnt("so none is said to be gone", out, "no longer has")
         self.has("the person is told what to type", out, f"git {RENEW}")
+        self.has("init of the same run says it too", boot("init", run), f"git {RENEW}")
         self.has("its role can still be read", boot("role", "software/backend-reviewer", run=run),
                  'name: "backend-reviewer"')
         with mock.patch("atterminal.at_terminal", return_value=True):
